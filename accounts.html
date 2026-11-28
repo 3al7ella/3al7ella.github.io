@@ -558,7 +558,7 @@ $("closeLaborMonth").onclick=async()=>{const button=$("closeLaborMonth");try{con
 
 $("exportBackup").onclick=()=>{const obj={meta:{system:"حسابات ع الحلة",exported_at:new Date().toISOString(),record_counts:records.reduce((a,x)=>(a[x.collection]=(a[x.collection]||0)+1,a),{})},collections:{}};for(const x of records)(obj.collections[x.collection]??=[]).push({id:x.record_id,data:x.data});const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alhella-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href)};
 (async()=>{const {data:{session:s}}=await sb.auth.getSession();if(s)showApp(s)})();
-const ACCOUNTS_VERSION="2026-11-28-6";
+const ACCOUNTS_VERSION="2026-11-28-7";
 async function checkAccountsVersion(){try{const r=await fetch("accounts.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/ACCOUNTS_VERSION="([^"]+)"/);const ae=document.activeElement||{};if(m&&m[1]!==ACCOUNTS_VERSION&&document.visibilityState==="visible"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||""))location.reload()}catch(e){}}
 setInterval(checkAccountsVersion,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkAccountsVersion()});
@@ -602,6 +602,6 @@ function openDrill(kind){
  $("drillBody").innerHTML=h;$("cardDrill").style.display="block";document.body.style.overflow="hidden";window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-drill]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();openDrill(b.dataset.drill)}));
-$("drillBack").onclick=()=>{$("cardDrill").style.display="none";document.body.style.overflow=""};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#drillBack")){$("cardDrill").style.display="none";document.body.style.overflow=""}});
 </script><div id="cardDrill" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99;background:#f7f3ed;overflow-y:auto;padding:16px"><div style="max-width:640px;margin:0 auto"><button type="button" id="drillBack" class="ghost" style="margin-bottom:10px">‹ رجوع</button><div id="drillBody"></div></div></div></body></html>
 <!-- publish-retry-2026-11-11 -->
