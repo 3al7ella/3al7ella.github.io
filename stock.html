@@ -85,8 +85,8 @@ function getStockRows(limit){
  return [...map.values()].map(it=>{
   const related=grouped.get(it.id)||[];
   const counts=related.filter(m=>m.type==="count").sort((a,b)=>(String(a.date||"")+" "+String(a.createdAt||"")).localeCompare(String(b.date||"")+" "+String(b.createdAt||"")));
-  const base0=null;const appBase=base0?null:counts.filter(m=>String(m.note||"").startsWith("جرد من التطبيق")).slice(-1)[0]||null;const base=base0||appBase;
-  let balance=null,lastDate=base?.date||"",invalidMovement=false;
+  const base0=null;const appBase=base0?null:counts.filter(m=>String(m.note||"").startsWith("جرد من التطبيق")).slice(-1)[0]||null;const base=base0||appBase||(related.some(m=>m.type==="in"||m.type==="out"||m.type==="waste"||m.type==="production")?{qty:0,date:"0000-00-00",createdAt:"",virtual:true}:null);
+  let balance=null,lastDate=(base&&!base.virtual?base.date:"")||"",invalidMovement=false;
   if(base){
    balance=Number(base.qty)||0;
    const bd=String(base.date||"").slice(0,10);const postBase=related.filter(m=>m.type!=="count"&&(String(m.date||"").slice(0,10)>bd||(appBase&&String(m.date||"").slice(0,10)===bd&&String(m.createdAt||"")>String(base.createdAt||""))));
@@ -113,7 +113,7 @@ function renderStockDashboard(){
  const canEdit=isToday||isOwner(),dis=canEdit?"":" disabled",inp=(t,x,ph)=>'<input'+dis+' class="sh-i sh-'+t+'" type="number" inputmode="decimal" min="0" step="any" data-sheet="'+t+'" data-qid="'+esc(x.id)+'" placeholder="'+ph+'">',tn=v=>v?'<div class="sh-t">اليوم: '+nf(v)+'</div>':"";
  const dl=new Date(D+"T12:00:00Z").toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
  $("stockList").innerHTML='<div class="dbar"><button data-day="-1"'+(addDays(D,-1)<FRESH_START?" disabled":"")+'>◀ اليوم اللي قبله</button><b>'+dl+'</b><button data-day="1"'+(isToday?" disabled":"")+'>اليوم اللي بعده ▶</button></div>'+(isToday?"":(canEdit?'<div class="dclosed" style="background:#fff6e0;color:#8a5a00">✏️ ده يوم سابق. إنت صاحب الحساب فتقدر تعدّل عليه.</div>':'<div class="dclosed">🔒 اليوم ده مقفول، للعرض بس. ارجع لليوم الحالي عشان تكتب.</div>'))+'<div class="sh-wrap"><table class="sh"><thead><tr><th>الصنف</th><th>الموجود<br>في المخزن</th><th>دخل المخزن<br>النهارده</th><th>خرج من المخزن<br>النهارده</th></tr></thead><tbody>'+(rows.filter(x=>!q||x.name.toLowerCase().includes(q)).map(x=>{const unknown=x.status==="unknown",o=tot.get(x.id)||{in:0,out:0},ob=openMap.get(x.id);
-  const bal=unknown?(canEdit?inp("count",x,"الموجود"):'<span class="sh-dash">—</span>'):'<b class="sh-bal'+(x.status==="empty"?" sh-zero":"")+'">'+nf(x.balance||0)+'</b>'+(ob!==null&&ob!==undefined?'<div class="sh-t">أول اليوم: '+nf(ob)+'</div>':'<div class="sh-t">بدأ النهارده</div>');
+  const bal=unknown?(canEdit?inp("count",x,"الموجود"):'<span class="sh-dash">—</span>'):'<b class="sh-bal'+(x.status==="empty"?" sh-zero":"")+'">'+nf(x.balance||0)+'</b>'+(ob!==null&&ob!==undefined?'<div class="sh-t">أول اليوم: '+nf(ob)+'</div>':'<div class="sh-t">بدأ النهارده</div>')+(canEdit?'<div style="margin-top:6px">'+inp("count",x,"عدّ الموجود")+'</div>':'');
   return '<tr><td class="sh-name"><b>'+esc(x.name)+'</b><small>'+esc(x.unit||"")+'</small></td><td>'+bal+'</td><td>'+(unknown&&!canEdit?'<span class="sh-dash">—</span>':inp("in",x,"دخل")+tn(o.in))+'</td><td>'+(unknown&&!canEdit?'<span class="sh-dash">—</span>':inp("out",x,"خرج")+tn(o.out))+'</td></tr>'}).join("")||'<tr><td colspan="4" class="muted">مفيش أصناف.</td></tr>')+'</tbody></table></div>';
  renderTodayStock(rowsNow);renderCosts();renderAtt();
 }
