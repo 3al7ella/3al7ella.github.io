@@ -119,7 +119,24 @@ let archiveState=null;
 const frozenViewer=location.pathname.endsWith('/accounts-archive-v1.html');
 async function archiveRpc(action,p={}){const {data,error}=await sb.rpc('inv_archive_api',{action,p});if(error)throw error;return data}
 function displayArchive(value,preview=false){if(value.view_version!=='accounts-v1')throw Error('نسخة عرض الأرشيف غير مدعومة هنا');archiveState={...value,preview};records=value.snapshot;collectionCache.clear();selectedMonth=value.month;$('globalMonth').dataset.ready='1';for(const id of ['laborMonth','purchaseMonth','purchaseMonthDetail'])$(id).value=value.month;render();$('archivePanel').open=true}
+function officialCloseView(){
+ const home=$('home'),legacy=!!archiveState?.legacy;let box=$('officialClose');
+ const hideEls=[home.querySelector('.account-main-cards'),$('profitExpensesOnly')?.closest('.panel'),$('hamzaCard')].filter(Boolean);
+ hideEls.forEach(el=>el.classList.toggle('hidden',legacy));
+ if(!legacy){if(box)box.classList.add('hidden');return}
+ if(!box){box=document.createElement('div');box.id='officialClose';box.className='panel';home.insertBefore(box,home.firstChild)}
+ box.classList.remove('hidden');
+ const m=archiveState.month,rec=collection('months').find(x=>x._id===m),z=rec?.closeSummary||{};
+ const row=(l,v,b)=>v==null?'':'<div class="item"'+(b?' style="border-top:1px solid var(--line);padding-top:10px"':'')+'><span>'+(b?'<b>'+l+'</b>':l)+'</span><b>'+money(v)+'</b></div>';
+ box.innerHTML='<b>قفلة شهر '+esc(m)+' الرسمية</b><div class="muted" style="margin:4px 0 8px">الأرقام دي هي القفلة الأصلية المحفوظة. مفيش إعادة حساب.</div>'
+  +row('المبيعات',z.sales)+row('تكلفة البضاعة',z.cogs)+row('العمالة',z.labor)+row('التوصيل',z.delivery)+row('إيجار وإهلاك أكياس',z.rentDep)
+  +row('صافي الربح الرسمي',z.net,true)+row('حصة أم حمزة 10%',z.hamza)+row('الباقي بعد حصة أم حمزة',z.owner)
+  +(z.orders!=null?'<div class="item"><span>عدد الأوردرات</span><b>'+esc(String(z.orders))+'</b></div>':'')
+  +(rec?.note?'<p class="muted" style="margin:8px 0 0">'+esc(rec.note)+'</p>':'')
+  +'<p class="muted" style="margin:8px 0 0">أي أوردرات أو مصروفات تحت دي سجلات خام للمراجعة فقط، وليست بديلًا عن القفلة.</p>'
+}
 function renderArchiveControls(){
+ officialCloseView();
  const active=!!archiveState;
  $('archiveBanner').classList.toggle('hidden',!active);
  $('archiveBanner').textContent=active?(archiveState.legacy?'أرشيف '+archiveState.month+' · للعرض فقط، لا تعديل ولا إعادة فتح. أرقام القفلة الأصلية محفوظة كما هي (الصافي الرسمي 10,510 ج).':archiveState.preview?'معاينة شهر '+archiveState.month+' قبل الحفظ. لم يُقفل الشهر بعد. راجع الحسابات ثم أكد الأرشفة للعرض فقط.':'أرشيف '+archiveState.month+' · للعرض فقط، لا تعديل ولا إعادة فتح.')+(archiveState.legacy?'':' البيانات والسياق محفوظان كما كانا بتاريخ '+archiveState.as_of_date+'.'):'';
@@ -592,7 +609,7 @@ $("closeLaborMonth").onclick=async()=>{const button=$("closeLaborMonth");try{con
 
 $("exportBackup").onclick=()=>{const obj={meta:{system:"حسابات ع الحلة",exported_at:new Date().toISOString(),record_counts:records.reduce((a,x)=>(a[x.collection]=(a[x.collection]||0)+1,a),{})},collections:{}};for(const x of records)(obj.collections[x.collection]??=[]).push({id:x.record_id,data:x.data});const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alhella-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href)};
 (async()=>{const {data:{session:s}}=await sb.auth.getSession();if(s)showApp(s)})();
-const ACCOUNTS_VERSION="2026-12-01-3";
+const ACCOUNTS_VERSION="2026-12-01-4";
 async function checkAccountsVersion(){try{const r=await fetch("accounts.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/ACCOUNTS_VERSION="([^"]+)"/);const ae=document.activeElement||{};if(m&&m[1]!==ACCOUNTS_VERSION&&document.visibilityState==="visible"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||""))location.reload()}catch(e){}}
 setInterval(checkAccountsVersion,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkAccountsVersion()});
