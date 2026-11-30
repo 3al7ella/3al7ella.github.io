@@ -239,12 +239,12 @@ function renderDailyOrders(){
  if(!host)return;
  host.innerHTML=[[d0,"أوردرات النهارده"],[d2,"أوردرات بكرة"]].map(([date,label])=>{
   const rows=all.filter(x=>orderDeliveryDate(x)===date).sort((a,b)=>String(a.customer||"").localeCompare(String(b.customer||""),"ar"));
-  const counts={wardian:0,outside:0,unknown:0},totalValue=rows.reduce((s,x)=>s+(Number(x.total)||0),0);
+  const counts={wardian:0,outside:0,unknown:0,pickup:0},totalValue=rows.reduce((s,x)=>s+(Number(x.total)||0),0);
   const details=rows.map(x=>{
-   const area=deliveryAreaOf(x);counts[area]=(counts[area]||0)+1;
+   const mode=deliveryModeOf(x),area=deliveryAreaOf(x);if(mode==="pickup")counts.pickup++;else counts[area]=(counts[area]||0)+1;
    return '<div class="daily-order-row"><b>'+esc(x.customer||"عميل غير محدد")+'</b><small>'+esc(x.address||"منطقة غير محددة")+' · '+money(x.total)+'</small><div>'+esc(x.details||"")+'</div></div>';
   }).join("");
-  return '<details class="daily-order-card"><summary><h4>'+label+' · '+rows.length+' أوردر</h4><div class="daily-order-stats"><span>إجمالي الأوردرات: '+money(totalValue)+'</span></div></summary><div class="daily-order-body"><div class="daily-order-stats"><span>الورديان: '+counts.wardian+'</span><span>خارج الورديان: '+counts.outside+'</span><span>غير محدد: '+counts.unknown+'</span></div>'+(details||'<p class="muted">لا توجد أوردرات مسجلة لهذا اليوم.</p>')+'</div></details>';
+  return '<details class="daily-order-card"><summary><h4>'+label+' · '+rows.length+' أوردر</h4><div class="daily-order-stats"><span>إجمالي الأوردرات: '+money(totalValue)+'</span></div></summary><div class="daily-order-body"><div class="daily-order-stats"><span>الورديان: '+counts.wardian+'</span><span>خارج الورديان: '+counts.outside+'</span><span>غير محدد: '+counts.unknown+'</span><span>استلام من المطبخ: '+counts.pickup+'</span></div>'+(details||'<p class="muted">لا توجد أوردرات مسجلة لهذا اليوم.</p>')+'</div></details>';
  }).join("");
 }
 function crmPhoneParts(raw){
@@ -386,7 +386,7 @@ function renderBusinessIntel(){
  $("biAreas").innerHTML=[...areas.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([n,v])=>'<div class="item"><b>'+esc(n)+'</b><b>'+v+' أوردر</b></div>').join("")||'<p class="muted">لا توجد عناوين مسجلة.</p>';
  const now=new Date(today()+"T12:00:00"),dormant=clients.filter(c=>c.last&&Math.floor((now-new Date(c.last+"T12:00:00"))/86400000)>=30).sort((a,b)=>a.last.localeCompare(b.last)).slice(0,10);
  $("biCustomerLeads").innerHTML=repeat.sort((a,b)=>b.total-a.total).slice(0,8).map(c=>'<div class="item"><div><b>'+esc(c.name)+'</b><div class="muted">'+c.orders+' أوردر · آخر طلب '+esc(c.last||"غير محدد")+'</div></div><b>'+money(c.total)+'</b></div>').join("")+(dormant.length?'<p class="muted">عملاء لم يطلبوا منذ 30 يومًا أو أكثر:</p>'+dormant.map(c=>'<div class="item"><div><b>'+esc(c.name)+'</b><div class="muted">آخر طلب '+esc(c.last)+'</div></div><b>'+c.orders+' أوردر</b></div>').join(""):"")||'<p class="muted">لا توجد بيانات كافية بعد.</p>';
- const noAddress=rows.filter(x=>!String(x.address||"").trim()).length,missingItems=rows.filter(x=>!Array.isArray(x.items)&&!Array.isArray(x.products)).length,unknownDelivery=rows.filter(x=>deliveryAreaOf(x)==="unknown").length;
+ const noAddress=rows.filter(x=>!String(x.address||"").trim()).length,missingItems=rows.filter(x=>!Array.isArray(x.items)&&!Array.isArray(x.products)).length,unknownDelivery=rows.filter(x=>deliveryModeOf(x)!=="pickup"&&deliveryAreaOf(x)==="unknown").length;
  const alerts=[];
  if(missingItems)alerts.push("تفاصيل الأصناف غير منظمة في "+missingItems+" أوردر؛ لا يصح بناء قرار شراء أو إنتاج منها.");
  if(noAddress)alerts.push(noAddress+" أوردر بدون عنوان واضح؛ استكمال العنوان يحسّن تحليل المناطق والتوصيل.");
