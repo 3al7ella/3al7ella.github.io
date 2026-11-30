@@ -499,7 +499,7 @@ function render(){
  const expenses=scopedCollection("expenses").sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b._id||"").localeCompare(String(a._id||"")));
  const moves=scopedCollection("stockMoves").sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
  const stock=collection("stockItems");
- const preserveHistorical=!!archiveState||selectedMonth==="2026-10";
+ const preserveHistorical=selectedMonth==="2026-10";
  const profitExpenseRows=expenses.filter(x=>!x.excluded&&!(preserveHistorical&&/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")))&&!(expenseCategoryLabel(x)==="أجور العمالة"&&scopedCollection("labor").some(l=>monthOf(l)===monthOf(x))));
  const validOrders=orders.filter(x=>orderStatusLabel(x)!=="ملغي"), sales=validOrders.reduce((s,x)=>s+(Number(x.total)||0),0), recordedExpenseTotal=profitExpenseRows.reduce((s,x)=>s+(Number(x.amount)||0),0);
  const rentRows=profitExpenseRows.filter(x=>/إيجار/.test(String(x.item||"")+" "+String(x.category||"")+" "+String(x.note||""))),bagRows=profitExpenseRows.filter(x=>/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")));
@@ -592,7 +592,7 @@ $("closeLaborMonth").onclick=async()=>{const button=$("closeLaborMonth");try{con
 
 $("exportBackup").onclick=()=>{const obj={meta:{system:"حسابات ع الحلة",exported_at:new Date().toISOString(),record_counts:records.reduce((a,x)=>(a[x.collection]=(a[x.collection]||0)+1,a),{})},collections:{}};for(const x of records)(obj.collections[x.collection]??=[]).push({id:x.record_id,data:x.data});const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alhella-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href)};
 (async()=>{const {data:{session:s}}=await sb.auth.getSession();if(s)showApp(s)})();
-const ACCOUNTS_VERSION="2026-11-29-3";
+const ACCOUNTS_VERSION="2026-12-01-1";
 async function checkAccountsVersion(){try{const r=await fetch("accounts.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/ACCOUNTS_VERSION="([^"]+)"/);const ae=document.activeElement||{};if(m&&m[1]!==ACCOUNTS_VERSION&&document.visibilityState==="visible"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||""))location.reload()}catch(e){}}
 setInterval(checkAccountsVersion,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkAccountsVersion()});
@@ -606,7 +606,7 @@ function openDrill(kind){
   h='<h2 style="margin:4px 0">الإيراد</h2><div class="drill-total">'+$("mainSalesValue").textContent+'</div><div class="drill-sec">حسب طريقة الدفع</div>'+drillRows(rows)+'<div class="drill-note">'+orders.length+' أوردر مسجل للشهر (بدون الملغي).</div>';
  }
  if(kind==="expenses"){
-  const preserveHistorical=!!archiveState||selectedMonth==="2026-10";
+  const preserveHistorical=selectedMonth==="2026-10";
   const expRows=scopedCollection("expenses").filter(x=>!x.excluded&&!(preserveHistorical&&/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")))&&!(expenseCategoryLabel(x)==="أجور العمالة"&&scopedCollection("labor").some(l=>monthOf(l)===monthOf(x))));
   const g={};expRows.forEach(x=>{const k=expenseCategoryLabel(x);g[k]=(g[k]||0)+(Number(x.amount)||0)});
   const rentRows=expRows.filter(x=>/إيجار/.test(String(x.item||"")+" "+String(x.category||"")+" "+String(x.note||""))),bagRows=expRows.filter(x=>/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")));
