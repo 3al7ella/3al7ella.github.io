@@ -45,23 +45,26 @@
   }
   function offerBlock(offer, stacked) {
     const block = el('div');
-    if (stacked) block.style.cssText = 'border-top:1px dashed #E7C6B8;margin-top:12px;padding-top:10px';
+    block.style.cssText = 'padding:10px 0' + (stacked ? ';border-top:1px dashed #E7C6B8;margin-top:6px' : '');
+    const row = el('div');
+    row.style.cssText = 'display:flex;gap:10px;align-items:flex-start';
     if (offer.image) {
-      const img = el('img', 'story-photo');
+      const img = el('img');
       img.alt = offer.title;
-      img.style.height = '150px';
+      img.style.cssText = 'width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none;background:#f0dfcd';
       img.decoding = 'async';
       img.addEventListener('error', () => img.remove(), { once: true });
       img.src = offer.image;
-      block.append(img);
+      row.append(img);
     }
     const content = el('div', 'story-content');
+    content.style.cssText = 'flex:1;min-width:0;padding:0';
     content.append(el('div', 'story-brand', 'عرض اليوم · ع الحلة'));
     const h = el('h2', '', offer.title);
-    h.style.cssText = 'font-size:22px;margin:3px 0 8px';
+    h.style.cssText = 'font-size:17px;margin:2px 0 4px';
     content.append(h);
     const ing = el('div', 'story-ingredients');
-    ing.style.fontSize = '13.5px';
+    ing.style.cssText = 'font-size:11.5px;line-height:1.55;padding:7px 9px;border-radius:10px';
     offer.items.forEach((item, i) => {
       if (i) ing.append(document.createElement('br'));
       ing.append(document.createTextNode('• ' + item));
@@ -69,16 +72,17 @@
     content.append(ing);
     const priced = offer.terms && offer.terms.indexOf(String(offer.price)) !== -1;
     const line = el('p', '', offer.terms ? (priced ? offer.terms : money.format(offer.price) + ' جنيه · ' + offer.terms) : ('العرض بـ ' + money.format(offer.price) + ' جنيه'));
-    line.style.cssText = 'margin:10px 0 12px;font-weight:900;color:#8E0F16;font-size:16.5px';
+    line.style.cssText = 'margin:6px 0 0;font-weight:900;color:#8E0F16;font-size:14px';
     content.append(line);
+    row.append(content);
+    block.append(row);
     const order = el('a', '', 'اطلب العرض واتساب');
     order.href = offer.orderLink;
     order.target = '_blank';
     order.rel = 'noopener';
-    order.style.cssText = 'display:block;background:#B5161E;color:#fff;border-radius:12px;padding:11px 8px;font-weight:900;text-align:center;text-decoration:none;font-size:14.5px';
+    order.style.cssText = 'display:block;margin-top:7px;background:#B5161E;color:#fff;border-radius:10px;padding:8px;font-weight:900;text-align:center;text-decoration:none;font-size:13px';
     order.addEventListener('click', closePop);
-    content.append(order);
-    block.append(content);
+    block.append(order);
     return block;
   }
   let shownKey = '';
@@ -107,16 +111,19 @@
       const backdrop = el('div', 'story-backdrop');
       backdrop.addEventListener('click', closePop);
       const panel = el('div', 'story-panel');
-      panel.style.maxWidth = '380px';
+      panel.style.maxWidth = '330px';
+      panel.style.maxHeight = '58vh';
+      panel.style.borderRadius = '18px';
       const x = el('button', 'story-close', '×');
       x.type = 'button';
       x.setAttribute('aria-label', 'إغلاق');
+      x.style.cssText = 'width:30px;height:30px;font-size:21px;top:7px;left:7px';
       x.addEventListener('click', closePop);
       panel.append(x);
       live.forEach((offer, index) => panel.append(offerBlock(offer, index > 0)));
       const cont = el('button', '', 'كمّل المنيو');
       cont.type = 'button';
-      cont.style.cssText = 'display:block;width:100%;margin-top:10px;background:#FFE7D6;color:#8E0F16;border:0;border-radius:12px;padding:11px 8px;font-weight:900;font-family:inherit;font-size:14.5px';
+      cont.style.cssText = 'display:block;width:100%;margin-top:6px;background:#FFE7D6;color:#8E0F16;border:0;border-radius:10px;padding:8px;font-weight:900;font-family:inherit;font-size:13px';
       cont.addEventListener('click', closePop);
       panel.append(cont);
       pop.append(backdrop, panel);
