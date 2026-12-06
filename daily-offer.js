@@ -67,7 +67,8 @@
       ing.append(document.createTextNode('• ' + item));
     });
     content.append(ing);
-    const line = el('p', '', offer.terms || ('العرض بـ ' + money.format(offer.price) + ' جنيه'));
+    const priced = offer.terms && offer.terms.indexOf(String(offer.price)) !== -1;
+    const line = el('p', '', offer.terms ? (priced ? offer.terms : money.format(offer.price) + ' جنيه · ' + offer.terms) : ('العرض بـ ' + money.format(offer.price) + ' جنيه'));
     line.style.cssText = 'margin:10px 0 12px;font-weight:900;color:#8E0F16;font-size:16.5px';
     content.append(line);
     const order = el('a', '', 'اطلب العرض واتساب');
@@ -80,12 +81,15 @@
     block.append(content);
     return block;
   }
+  let shownKey = '';
   function renderPop(list) {
-    closePop();
-    if (!list || !list.length) return;
+    if (!list || !list.length) { closePop(); shownKey = ''; return; }
     const seenKey = list.map(offer => offer.title + '|' + offer.startTime).join('~');
+    // A re-render must not close a popup the visitor is already looking at.
+    if (shownKey === seenKey) return;
+    shownKey = seenKey;
     let seen = '';
-    try { seen = sessionStorage.getItem(POP_KEY) || ''; } catch (_) { return; }
+    try { seen = sessionStorage.getItem(POP_KEY) || ''; } catch (_) { seen = ''; }
     if (seen === seenKey) return;
     setTimeout(() => {
       if (document.getElementById('dailyOfferPop')) return;
