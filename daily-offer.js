@@ -37,24 +37,61 @@
     if (content !== undefined) node.textContent = content;
     return node;
   }
-  // Offer popup: same validated entry as the banner, once per visit per offer.
+  // Offer popup: same validated entries as the banner, once per visit per offer set.
   const POP_KEY = 'alhella-offer-pop';
   function closePop() {
     const pop = document.getElementById('dailyOfferPop');
     if (pop) pop.remove();
   }
-  function renderPop(offer) {
+  function offerBlock(offer, stacked) {
+    const block = el('div');
+    if (stacked) block.style.cssText = 'border-top:1px dashed #E7C6B8;margin-top:12px;padding-top:10px';
+    if (offer.image) {
+      const img = el('img', 'story-photo');
+      img.alt = offer.title;
+      img.style.height = '150px';
+      img.decoding = 'async';
+      img.addEventListener('error', () => img.remove(), { once: true });
+      img.src = offer.image;
+      block.append(img);
+    }
+    const content = el('div', 'story-content');
+    content.append(el('div', 'story-brand', 'عرض اليوم · ع الحلة'));
+    const h = el('h2', '', offer.title);
+    h.style.cssText = 'font-size:22px;margin:3px 0 8px';
+    content.append(h);
+    const ing = el('div', 'story-ingredients');
+    ing.style.fontSize = '13.5px';
+    offer.items.forEach((item, i) => {
+      if (i) ing.append(document.createElement('br'));
+      ing.append(document.createTextNode('• ' + item));
+    });
+    content.append(ing);
+    const line = el('p', '', offer.terms || ('العرض بـ ' + money.format(offer.price) + ' جنيه'));
+    line.style.cssText = 'margin:10px 0 12px;font-weight:900;color:#8E0F16;font-size:16.5px';
+    content.append(line);
+    const order = el('a', '', 'اطلب العرض واتساب');
+    order.href = offer.orderLink;
+    order.target = '_blank';
+    order.rel = 'noopener';
+    order.style.cssText = 'display:block;background:#B5161E;color:#fff;border-radius:12px;padding:11px 8px;font-weight:900;text-align:center;text-decoration:none;font-size:14.5px';
+    order.addEventListener('click', closePop);
+    content.append(order);
+    block.append(content);
+    return block;
+  }
+  function renderPop(list) {
     closePop();
-    if (!offer) return;
-    const seenKey = offer.title + '|' + offer.startTime;
+    if (!list || !list.length) return;
+    const seenKey = list.map(offer => offer.title + '|' + offer.startTime).join('~');
     let seen = '';
     try { seen = sessionStorage.getItem(POP_KEY) || ''; } catch (_) { return; }
     if (seen === seenKey) return;
     setTimeout(() => {
       if (document.getElementById('dailyOfferPop')) return;
       const now = Date.now();
-      const still = offers.some(o => o.startTime <= now && now < o.endTime && (o.title + '|' + o.startTime) === seenKey);
-      if (!still) return;
+      const live = list.filter(offer => offer.startTime <= now && now < offer.endTime);
+      if (!live.length) return;
       // A visitor who landed deep-linked inside a category, offers or reviews
       // view came for that content; don't cover it with the popup.
       if (/^#(?:c-|offers|reviews)/.test(location.hash)) return;
@@ -72,45 +109,12 @@
       x.setAttribute('aria-label', 'إغلاق');
       x.addEventListener('click', closePop);
       panel.append(x);
-      if (offer.image) {
-        const img = el('img', 'story-photo');
-        img.alt = offer.title;
-        img.style.height = '170px';
-        img.decoding = 'async';
-        img.addEventListener('error', () => img.remove(), { once: true });
-        img.src = offer.image;
-        panel.append(img);
-      }
-      const content = el('div', 'story-content');
-      content.append(el('div', 'story-brand', 'عرض اليوم · ع الحلة'));
-      const h = el('h2', '', offer.title);
-      h.style.cssText = 'font-size:24px;margin:3px 0 8px';
-      content.append(h);
-      const ing = el('div', 'story-ingredients');
-      ing.style.fontSize = '13.5px';
-      offer.items.forEach((item, i) => {
-        if (i) ing.append(document.createElement('br'));
-        ing.append(document.createTextNode('• ' + item));
-      });
-      content.append(ing);
-      const line = el('p', '', offer.terms || ('العرض بـ ' + money.format(offer.price) + ' جنيه'));
-      line.style.cssText = 'margin:10px 0 12px;font-weight:900;color:#8E0F16;font-size:16.5px';
-      content.append(line);
-      const row = el('div');
-      row.style.cssText = 'display:flex;gap:8px';
-      const order = el('a', '', 'اطلب العرض واتساب');
-      order.href = offer.orderLink;
-      order.target = '_blank';
-      order.rel = 'noopener';
-      order.style.cssText = 'flex:1.2;background:#B5161E;color:#fff;border-radius:12px;padding:11px 8px;font-weight:900;text-align:center;text-decoration:none;font-size:14.5px';
-      order.addEventListener('click', closePop);
+      live.forEach((offer, index) => panel.append(offerBlock(offer, index > 0)));
       const cont = el('button', '', 'كمّل المنيو');
       cont.type = 'button';
-      cont.style.cssText = 'flex:1;background:#FFE7D6;color:#8E0F16;border:0;border-radius:12px;padding:11px 8px;font-weight:900;font-family:inherit;font-size:14.5px';
+      cont.style.cssText = 'display:block;width:100%;margin-top:10px;background:#FFE7D6;color:#8E0F16;border:0;border-radius:12px;padding:11px 8px;font-weight:900;font-family:inherit;font-size:14.5px';
       cont.addEventListener('click', closePop);
-      row.append(order, cont);
-      content.append(row);
-      panel.append(content);
+      panel.append(cont);
       pop.append(backdrop, panel);
       document.body.append(pop);
       try { sessionStorage.setItem(POP_KEY, seenKey); } catch (_) {}
@@ -120,47 +124,50 @@
   function render() {
     clearTimeout(timer);
     const now = Date.now();
-    const active = offers.filter(offer => offer.startTime <= now && now < offer.endTime);
-    // Ambiguous overlapping entries fail closed instead of picking an offer.
-    const offer = active.length === 1 ? active[0] : null;
+    // More than one offer can run at the same time (the owner's two entry offers);
+    // every active offer is shown, earliest first.
+    const shown = offers.filter(offer => offer.startTime <= now && now < offer.endTime)
+      .sort((a, b) => a.startTime - b.startTime).slice(0, 3);
     mounts.forEach(mount => {
       mount.replaceChildren();
-      mount.hidden = !offer;
-      if (!offer) return;
-      const article = el('article', offer.compact === true ? 'daily-offer daily-offer--compact' : 'daily-offer');
-      article.setAttribute('aria-label', 'عرض اليوم');
-      const copy = el('div', 'daily-offer__copy');
-      copy.append(el('span', 'daily-offer__badge', 'عرض اليوم'));
-      copy.append(el('h2', 'daily-offer__title', offer.title));
-      const list = el('ul', 'daily-offer__items');
-      offer.items.forEach(item => list.append(el('li', '', item)));
-      copy.append(list);
-      const price = el('p', 'daily-offer__price', money.format(offer.price));
-      price.append(el('span', '', ' جنيه'));
-      copy.append(price);
-      if (offer.terms) copy.append(el('p', 'daily-offer__terms', offer.terms));
-      const contact = el('a', 'daily-offer__contact', 'اطلب العرض');
-      contact.href = offer.orderLink;
-      contact.target = '_blank'; contact.rel = 'noopener';
-      contact.addEventListener('click', event => {
-        if (Date.now() < offer.startTime || Date.now() >= offer.endTime) { event.preventDefault(); render(); }
+      mount.hidden = !shown.length;
+      shown.forEach((offer, index) => {
+        const article = el('article', offer.compact === true ? 'daily-offer daily-offer--compact' : 'daily-offer');
+        if (index) article.style.marginTop = '14px';
+        article.setAttribute('aria-label', 'عرض اليوم');
+        const copy = el('div', 'daily-offer__copy');
+        copy.append(el('span', 'daily-offer__badge', 'عرض اليوم'));
+        copy.append(el('h2', 'daily-offer__title', offer.title));
+        const list = el('ul', 'daily-offer__items');
+        offer.items.forEach(item => list.append(el('li', '', item)));
+        copy.append(list);
+        const price = el('p', 'daily-offer__price', money.format(offer.price));
+        price.append(el('span', '', ' جنيه'));
+        copy.append(price);
+        if (offer.terms) copy.append(el('p', 'daily-offer__terms', offer.terms));
+        const contact = el('a', 'daily-offer__contact', 'اطلب العرض');
+        contact.href = offer.orderLink;
+        contact.target = '_blank'; contact.rel = 'noopener';
+        contact.addEventListener('click', event => {
+          if (Date.now() < offer.startTime || Date.now() >= offer.endTime) { event.preventDefault(); render(); }
+        });
+        copy.append(contact);
+        article.append(copy);
+        if (offer.image) {
+          const image = el('img', 'daily-offer__image');
+          image.alt = offer.title;
+          image.width = 360; image.height = 280;
+          image.decoding = 'async';
+          image.addEventListener('error', () => image.remove(), { once: true });
+          image.src = offer.image;
+          article.append(image);
+        }
+        mount.append(article);
       });
-      copy.append(contact);
-      article.append(copy);
-      if (offer.image) {
-        const image = el('img', 'daily-offer__image');
-        image.alt = offer.title;
-        image.width = 360; image.height = 280;
-        image.decoding = 'async';
-        image.addEventListener('error', () => image.remove(), { once: true });
-        image.src = offer.image;
-        article.append(image);
-      }
-      mount.append(article);
     });
-    renderPop(offer);
+    renderPop(shown);
     const next = offers.flatMap(offer => [offer.startTime, offer.endTime]).filter(time => time > now);
-    if (next.length) timer = setTimeout(render, Math.min(Math.min(...next) - now + 25, 2147483647));
+    if (next.length) timer = setTimeout(render, Math.min(Math.min(next) - now + 25, 2147483647));
   }
   async function refresh() {
     if (loading) return;
