@@ -16,7 +16,7 @@
         (offer.compact !== undefined && typeof offer.compact !== 'boolean')) return null;
     const start = timestamp(offer.start), end = timestamp(offer.end);
     if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start ||
-        end - start > 25 * 3600000) return null;
+        end - start > 366 * 24 * 3600000) return null;
     // Local raster paths, plus the one reviewed self-contained offer-card asset.
     const image = typeof offer.image === 'string' && (/^(?:assets\/menu\/)?[a-zA-Z0-9_-]+\.(?:webp|jpg|jpeg|png)$/.test(offer.image) || offer.image === 'daily-offer-approved.svg') ? offer.image : '';
     // The canonical link is generated when the daily data entry is prepared.
@@ -135,10 +135,11 @@
   function render() {
     clearTimeout(timer);
     const now = Date.now();
-    // More than one offer can run at the same time (the owner's two entry offers);
-    // every active offer is shown, earliest first.
-    const shown = offers.filter(offer => offer.startTime <= now && now < offer.endTime)
-      .sort((a, b) => a.startTime - b.startTime).slice(0, 3);
+    // One offer at a time on the site (owner's decision Dec 7): the newest active
+    // offer wins, so a scheduled weekend offer takes over and the standing one returns after.
+    const active = offers.filter(offer => offer.startTime <= now && now < offer.endTime)
+      .sort((a, b) => a.startTime - b.startTime);
+    const shown = active.length ? [active[active.length - 1]] : [];
     mounts.forEach(mount => {
       mount.replaceChildren();
       mount.hidden = !shown.length;
