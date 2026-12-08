@@ -342,7 +342,7 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
     stationProps(d.kind, g);
 
     const lab = labelSprite(d.name, { bg: 'rgba(255,253,249,.96)', border: d.color, w: 2.35, h: 0.46 });
-    lab.position.set(0, 2.95, -0.75);
+    lab.position.set(0, 2.62, -0.1);
     g.add(lab);
 
     g.position.set(pos.x, 0, pos.z);
