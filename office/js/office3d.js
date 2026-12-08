@@ -144,10 +144,10 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
   const logoTex = new THREE.TextureLoader().load('../logo.webp');
   logoTex.colorSpace = THREE.SRGBColorSpace;
   const logoPanel = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.1, 3.1),
+    new THREE.PlaneGeometry(2.7, 2.7),
     new THREE.MeshBasicMaterial({ map: logoTex, transparent: true })
   );
-  logoPanel.position.set(-11.5, 3.7, -D / 2 + 0.26);
+  logoPanel.position.set(-2.6, 3.5, -D / 2 + 0.26);
   scene.add(logoPanel);
 
   // نباتات
