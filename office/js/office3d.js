@@ -140,15 +140,59 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
   winGroup.scale.set(0.8, 1, 1);
   scene.add(winGroup);
 
-  // لوحة اللوجو على الحيطة
-  const logoTex = new THREE.TextureLoader().load('../logo.webp');
-  logoTex.colorSpace = THREE.SRGBColorSpace;
-  const logoPanel = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.7, 2.7),
-    new THREE.MeshBasicMaterial({ map: logoTex, transparent: true })
-  );
-  logoPanel.position.set(-2.6, 3.5, -D / 2 + 0.26);
-  scene.add(logoPanel);
+  // لوحة اللوجو على الحيطة (كارت مرسوم على canvas)
+  const signCanvas = document.createElement('canvas');
+  signCanvas.width = 640; signCanvas.height = 640;
+  const signTex = new THREE.CanvasTexture(signCanvas);
+  const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 2.9), new THREE.MeshBasicMaterial({ map: signTex }));
+  signMesh.position.set(-2.7, 3.4, -D / 2 + 0.3);
+  scene.add(signMesh);
+
+  (function drawSign() {
+    const ctx = signCanvas.getContext('2d');
+    const paint = (img) => {
+      ctx.clearRect(0, 0, 640, 640);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.strokeStyle = '#E8A33D';
+      ctx.lineWidth = 10;
+      const r = 40;
+      ctx.beginPath();
+      ctx.moveTo(r, 6); ctx.lineTo(640 - r, 6); ctx.quadraticCurveTo(634, 6, 634, 6 + r);
+      ctx.lineTo(634, 634 - r); ctx.quadraticCurveTo(634, 634, 634 - r, 634);
+      ctx.lineTo(r, 634); ctx.quadraticCurveTo(6, 634, 6, 634 - r);
+      ctx.lineTo(6, 6 + r); ctx.quadraticCurveTo(6, 6, r, 6);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      if (img && img.width) {
+        const size = 470;
+        const x = (640 - size) / 2;
+        const y = (640 - size) / 2 - 10;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(320, y + size / 2, size / 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(img, x, y, size, size);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#D9381E';
+        ctx.font = '800 180px "Noto Sans Arabic", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ع', 320, 380);
+      }
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#87350D';
+      ctx.font = '700 44px "Noto Sans Arabic", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('مطبخ ع الحلة', 320, 596);
+      signTex.needsUpdate = true;
+    };
+    const img = new Image();
+    img.onload = () => paint(img);
+    img.onerror = () => paint(null);
+    img.src = '../logo.webp';
+    paint(null);
+  })();
 
   // نباتات
   function plant(x, z, scale = 1) {
