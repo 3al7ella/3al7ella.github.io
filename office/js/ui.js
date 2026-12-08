@@ -591,6 +591,12 @@ export function openLeadForm(id) {
   );
 }
 
+export function personOptions(state, deptId) {
+  const inDept = state.people.filter((p) => (p.roles || []).includes(deptId));
+  const list = inDept.length ? inDept : state.people;
+  return list.map((p) => '<option value="' + p.id + '">' + esc(p.name) + ' — ' + esc(p.title || '') + '</option>').join('');
+}
+
 export function openHandoffForm(id) {
   const state = S.get();
   const t = state.tasks.find((x) => x.id === id);
@@ -601,10 +607,10 @@ export function openHandoffForm(id) {
     '<div class="modal-head"><h3>تسليم: ' + esc(t.title) + '</h3><button class="close" data-act="close-modal" aria-label="إغلاق">×</button></div>' +
     '<form data-form="handoff" data-id="' + t.id + '">' +
       '<p class="small muted">هنحفظ مين سلّم، إيه اللي اتسلّم، ومين عليه الخطوة الجاية.</p>' +
-      '<div class="field"><label for="h-dept">القسم المستلم</label><select id="h-dept" name="toDeptId">' +
+      '<div class="field"><label for="h-dept">القسم المستلم</label><select id="h-dept" name="toDeptId" data-act="handoff-dept">' +
         targets.map((d) => '<option value="' + d.id + '">' + esc(d.name) + '</option>').join('') + '</select></div>' +
-      '<div class="field"><label for="h-person">مين عليه الخطوة الجاية</label><select id="h-person" name="toPersonId">' +
-        state.people.map((p) => '<option value="' + p.id + '">' + esc(p.name) + ' — ' + esc(p.title || '') + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="h-person">مين عليه الخطوة الجاية</label><select id="h-person" name="toPersonId" data-act="handoff-person">' +
+        personOptions(state, targets[0].id) + '</select></div>' +
       '<div class="field"><label for="h-delivered">إيه اللي اتسلّم *</label><input id="h-delivered" name="delivered" required placeholder="مثال: ملف الأسعار النهائي"></div>' +
       '<div class="field"><label for="h-note">ملاحظة</label><textarea id="h-note" name="note"></textarea></div>' +
       '<div class="modal-foot"><button class="btn btn-primary" type="submit">سلّم</button><button class="btn" type="button" data-act="close-modal">إلغاء</button></div>' +

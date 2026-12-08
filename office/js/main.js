@@ -150,6 +150,10 @@ function bind() {
     if (act === 'floor') S.updateSettings({ floorColor: el.value });
     if (act === 'wall') S.updateSettings({ wallColor: el.value });
     if (act === 'show-leads') S.updateSettings({ showLeads: el.checked });
+    if (act === 'handoff-dept') {
+      const personSel = document.getElementById('h-person');
+      if (personSel) personSel.innerHTML = UI.personOptions(S.get(), el.value);
+    }
   });
 
   document.addEventListener('input', (ev) => {
