@@ -186,7 +186,10 @@ function renderMap() {
 
   return '<div class="section-head"><h2>لوحة المقر (2D)</h2>' +
     '<span class="sub">نفس الوظائف، أخف للموبايل والأجهزة البطيئة</span>' +
-    (perm.mode === 'owner' ? '<div class="row"><button class="btn btn-sm" data-act="new-person">+ شخص</button><button class="btn btn-sm btn-primary" data-act="new-task">+ مهمة</button></div>' : '') +
+    '<div class="row">' +
+      '<button class="btn btn-sm" data-act="poster-4k">تنزيل صورة 4K</button>' +
+      (perm.mode === 'owner' ? '<button class="btn btn-sm" data-act="new-person">+ شخص</button><button class="btn btn-sm btn-primary" data-act="new-task">+ مهمة</button>' : '') +
+    '</div>' +
     '</div>' +
     '<div class="plan">' + zones + '</div>' +
     '<div class="plan-special">' +

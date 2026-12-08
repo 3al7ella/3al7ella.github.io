@@ -405,3 +405,17 @@ table.data tr:last-child td { border-bottom: 0; }
   .modal { padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
   .section-head h2 { font-size: 16px; }
 }
+
+/* شاشات كبيرة / 4K: نفس التخطيط المتجه بمساحة أوسع بدل تكبير صورة */
+@media (min-width: 2000px) {
+  main { max-width: 2300px; padding: 12px 28px 32px; }
+  body { font-size: 17px; }
+  .section-head h2 { font-size: 22px; }
+  .plan { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .board { grid-template-columns: repeat(4, minmax(320px, 1fr)); gap: 16px; }
+  .task-title { font-size: 15.5px; }
+  .stage { height: clamp(520px, 64vh, 900px); }
+  .office-grid { grid-template-columns: minmax(0, 1fr) 380px; }
+  .tabs { padding: 12px 28px 6px; }
+  .tab { font-size: 15px; padding: 9px 18px; }
+}

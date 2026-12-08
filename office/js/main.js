@@ -122,6 +122,14 @@ function bind() {
       case 'clear-filters': S.setUI({ filters: { dept: '', person: '', project: '' } }); break;
       case 'focus-dept': focusDept(id); break;
       case 'cam-reset': if (office) office.resetCamera(); break;
+      case 'poster-4k': {
+        const perm = S.permissionsFor(S.getUI());
+        import('./poster.js')
+          .then((m) => m.downloadPoster(S.get(), perm))
+          .then((r) => UI.toast('اتنزلت صورة ' + r.width + '×' + r.height))
+          .catch(() => UI.toast('مش قدرنا نعمل الصورة'));
+        break;
+      }
       case 'dismiss-intro': localStorage.setItem('alhella.office.intro.v1', '1'); UI.renderView(); break;
       case 'export': exportData(); break;
       case 'import': importData(); break;
