@@ -63,6 +63,9 @@
 <div class="field"><label>نوع الحركة</label><select id="mtype"><option value="in">وارد للمخزن</option><option value="out">منصرف من المخزن / خامات تصنيع</option><option value="production">تصنيع – ناتج نهائي</option><option value="waste">هالك / تالف</option><option value="count">جرد فعلي (تثبيت الرصيد)</option></select></div>
 <div class="field"><label>الكمية</label><input id="mqty" type="number" min="0" step="0.01"></div><div class="field"><label>التكلفة (جنيه)</label><input id="mcost" type="number" min="0" step="0.01"></div></div>
 <div class="field"><label>ملاحظات / سبب الحركة</label><input id="mnote"></div><p class="muted">في التصنيع: سجّل الخامات المستخدمة كمنصرف، والناتج النهائي كتصنيع. سجّل الهالك/التالف منفصلًا مع السبب.</p><button id="addMove">حفظ حركة المخزن</button></div>
+<div class="panel" style="margin-top:12px"><div class="row"><div><h3 style="margin:0">هالك اليوم</h3><p class="muted">سجّل التالف: الصنف والكمية والسبب. بيتسجل حركة هالك في المخزن، ومش بيدخل حسابات الربح.</p></div><span class="muted" id="wasteSummary"></span></div><div class="formgrid"><div class="field"><label>الصنف</label><input id="witem" list="stockItemOptions" placeholder="اختار الصنف"></div><div class="field"><label>الكمية</label><input id="wqty" type="number" min="0" step="any"></div><div class="field"><label>السبب</label><select id="wreason"><option>تلف</option><option>انتهاء صلاحية</option><option>كسر</option><option>تلف أثناء التحضير</option><option>مرتجع من عميل</option><option>أخرى</option></select></div></div><div class="field"><label>تفاصيل (اختياري)</label><input id="wnote"></div><button id="addWaste">تسجيل الهالك</button><div id="wasteToday" class="list" style="margin-top:10px"></div></div>
+<div class="panel" style="margin-top:12px"><div class="row"><div><h3 style="margin:0">استلام مشتريات (أصناف)</h3><p class="muted">سجّل الفاتورة أصناف مش إجمالي: كل صنف بكميته وسعره. بيتسجل مصروف واحد + وارد مخزن لكل صنف.</p></div><span class="muted" id="prTotal">0 ج</span></div><div class="formgrid"><div class="field"><label>المورد</label><input id="prSupplier" placeholder="اسم المورد"></div><div class="field"><label>التاريخ</label><input id="prDate" type="date"></div></div><div id="prLines"></div><div class="row" style="margin-top:8px"><button id="prAddLine" class="ghost" type="button">+ سطر صنف</button><button id="prSave" type="button">حفظ الاستلام</button></div><div id="prMsg" class="muted"></div></div>
+<div class="panel" style="margin-top:12px"><div class="row"><div><h3 style="margin:0">ربط أصناف المنيو بالمخزن</h3><p class="muted">حدّد لكل صنف منيو مكوناته من المخزن والكمية المستهلكة لكل وحدة بتتباع. الخصم بيتم أوتوماتيك لما الأوردر يتسجل بأصنافه.</p></div><span class="muted" id="recipeSummary"></span></div><div class="formgrid"><div class="field"><label>بحث عن صنف منيو</label><input id="recipeSearch" placeholder="اسم الصنف..."></div><div class="field"><label>الحالة</label><select id="recipeFilter"><option value="all">كل الأصناف</option><option value="linked">مربوط</option><option value="unlinked">غير مربوط</option></select></div></div><div id="recipeList" style="margin-top:8px"></div></div>
 <div class="panel" style="margin-top:12px"><div class="row"><b>آخر حركات المخزن</b><span class="muted">الوارد والمنصرف والتصنيع والهالك والجرد</span></div><div id="movesList" class="list"></div></div>
 </section>
 <section id="labor" class="section">
@@ -547,7 +550,7 @@ const expenseGroups={};profitExpenseRows.forEach(x=>{const raw=String(x.item||""
  $("ordersList").innerHTML=orders.map(x=>recordItem(x,"orders",x.customer||"عميل",x.date+" · "+(x.method||"") ,money(x.total))).join("")||'<p class="muted">لا توجد بيانات.</p>';
  $("ordersLabel").textContent=orders.length+" أوردر";
  $("expensesList").innerHTML=expenses.map(x=>recordItem(x,"expenses",x.item||x.category||"مصروف",x.date+" · "+expenseCategoryLabel(x)+(Number(x.quantity)>0?" · "+x.quantity+" "+(x.unit||""):""),money(x.amount))).join("")||'<p class="muted">لا توجد مصروفات.</p>';
- renderStockDashboard();
+ renderStockDashboard();renderRecipes();renderWasteToday();
  $("movesList").innerHTML=collection("stockMoves").sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,80).map(x=>recordItem(x,"stockMoves",x.name||x.item||"حركة",x.date+" · "+stockMoveLabel(x.type),String(x.qty??"")+" "+(x.unit||""))).join("")||'<p class="muted">لا توجد حركات.</p>';
  const monthSum=m=>orders.filter(x=>String(x.date||"").startsWith(m)).reduce((s,x)=>s+(Number(x.total)||0),0);
  $("octSales").textContent=selectedMonth==="all"?money(orders.reduce((s,x)=>s+(Number(x.total)||0),0)):money(monthSum(selectedMonth));$("novSales").textContent=selectedMonth==="all"?"كل الشهور":selectedMonth;$("expReport").textContent=money(exp);$("laborReport").textContent=laborCost===null?"غير متاح":money(laborCost);
@@ -587,7 +590,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.query
 document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>document.querySelector('[data-tab="'+b.dataset.goto+'"]').click());
 $("odate").value=today();$("edate").value=today();$("purchaseMonthDetail").value=today().slice(0,7);$("purchaseMonthDetail").addEventListener("change",renderHistoryAndAudit);
  let crmRenderTimer=null;$("crmSearch").addEventListener("input",()=>{clearTimeout(crmRenderTimer);crmRenderTimer=setTimeout(renderCustomerDatabase,180)});$("crmFilter").addEventListener("change",renderCustomerDatabase);
-$("addOrder").onclick=async()=>{try{const customer=$("ocustomer").value.trim(),total=Number($("ototal").value),date=$("odate").value||today();assertMonthOpen(date,"الأوردر");if(!customer||!total)throw Error("اكتب اسم العميل والإجمالي");const deliveryMode=$("odeliveryMode").value;if(!["delivery","pickup"].includes(deliveryMode))throw Error("اختار طريقة الاستلام: توصيل أو استلام من المطبخ");const deliveryArea=deliveryMode==="delivery"?$("odeliveryArea").value:"";const delivery=deliveryMode==="delivery"?(Number($("odelivery").value)||0):0;const deliveryCost=deliveryMode==="delivery"?(deliveryArea==="wardian"?30:75):0;const data={customer,date,phone:$("ophone").value.trim(),total,subtotal:total-delivery,delivery,deliveryMode,deliveryArea,deliveryCost,method:$("omethod").value,details:$("odetails").value.trim(),paid:$("omethod").value!=="آجل",createdAt:new Date().toISOString(),month:($("odate").value||today()).slice(0,7),source:"لوحة إدارة ع الحلة"};await api({action:"save",collection:"orders",data});await load();$("ocustomer").value=$("ophone").value=$("ototal").value=$("odetails").value="";$("odeliveryMode").value="";$("odeliveryArea").value="";alert("تم حفظ الأوردر");}catch(e){alert(e.message)}};
+$("addOrder").onclick=async()=>{try{const customer=$("ocustomer").value.trim(),total=Number($("ototal").value),date=$("odate").value||today();assertMonthOpen(date,"الأوردر");if(!customer||!total)throw Error("اكتب اسم العميل والإجمالي");const deliveryMode=$("odeliveryMode").value;if(!["delivery","pickup"].includes(deliveryMode))throw Error("اختار طريقة الاستلام: توصيل أو استلام من المطبخ");const deliveryArea=deliveryMode==="delivery"?$("odeliveryArea").value:"";const delivery=deliveryMode==="delivery"?(Number($("odelivery").value)||0):0;const deliveryCost=deliveryMode==="delivery"?(deliveryArea==="wardian"?30:75):0;const data={customer,date,phone:$("ophone").value.trim(),total,subtotal:total-delivery,delivery,deliveryMode,deliveryArea,deliveryCost,method:$("omethod").value,details:$("odetails").value.trim(),paid:$("omethod").value!=="آجل",createdAt:new Date().toISOString(),month:($("odate").value||today()).slice(0,7),source:"لوحة إدارة ع الحلة"};const _oj=await api({action:"save",collection:"orders",data});try{const dd=await applyOrderDeduction(data,(_oj&&_oj.record&&_oj.record.record_id)||"");if(dd&&dd.wrote)console.info("خصم مخزن: "+dd.wrote+" صنف");if(dd&&dd.missing&&dd.missing.length)console.warn("أصناف بدون ربط: "+dd.missing.join(", "))}catch(er){console.warn("deduct failed",er)}await load();$("ocustomer").value=$("ophone").value=$("ototal").value=$("odetails").value="";$("odeliveryMode").value="";$("odeliveryArea").value="";alert("تم حفظ الأوردر");}catch(e){alert(e.message)}};
 $("addExpense").onclick=async()=>{try{const item=$("eitem").value.trim(),amount=Number($("eamount").value),date=$("edate").value||today();assertMonthOpen(date,"المصروف");if(!item||!amount)throw Error("اكتب البند والمبلغ");const category=$("ecat").value,quantity=$("equantity").value===""?null:Number($("equantity").value),unit=$("eunit").value.trim();if(category==="مشتريات"&&(!(quantity>0)||!unit))throw Error("في المشتريات لازم تسجل الكمية والوحدة عشان نعرف إجمالي اللي اشتريته آخر الشهر");const data={item,amount,date,category,quantity,unit,note:$("enote").value.trim(),createdAt:new Date().toISOString(),month:date.slice(0,7),source:"لوحة إدارة ع الحلة"};await api({action:"save",collection:"expenses",data});await load();$("eitem").value=$("eamount").value=$("equantity").value=$("eunit").value=$("enote").value="";alert("تم حفظ المصروف");}catch(e){alert(e.message)}};
 $("importBackup").onclick=async()=>{try{const f=$("backupFile").files[0];if(!f)throw Error("اختار ملف النسخة الاحتياطية الأول");const d=JSON.parse(await f.text()),cs=d.collections||{},allowed=["orders","expenses","income","stockMoves","stockItems","labor","attendance","custody","months","catalog","staff","config"],rows=[];for(const c of allowed)for(const x of (cs[c]||[])){const id=String(x.id);if(isLockedRecord(c,id,x.data)){continue}rows.push({collection:c,id,data:x.data})}if(!rows.length)throw Error("الملف مفيهوش سجلات قابلة للاستيراد");if(!confirm("هيتم استيراد "+rows.length+" سجل. السجلات بنفس المعرف هتتحدث بدون تكرار. نكمل؟"))return;const j=await api({action:"import",records:rows,source_file:f.name,exported_at:d.meta?.exported_at});msg("importMsg","تم استيراد "+j.imported+" سجل. سجلات أكتوبر 2026 المقفولة تم تخطيها وحمايتها.");await load()}catch(e){msg("importMsg",e.message)}};
 
@@ -596,7 +599,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-qm]");if(!
 $("todaySearch").addEventListener("input",()=>renderStockDashboard());
 $("costSearch").addEventListener("input",renderCosts);$("costCat").addEventListener("change",renderCosts);
 $("stockSearch").addEventListener("input",renderStockDashboard);
-$("stockFilter").addEventListener("change",renderStockDashboard);
+$("stockFilter").addEventListener("change",renderStockDashboard);$("recipeSearch").addEventListener("input",renderRecipes);$("recipeFilter").addEventListener("change",renderRecipes);
 $("refreshStock").onclick=()=>load().catch(e=>alert(e.message));
 $("refreshAccountsData").onclick=async()=>{const b=$("refreshAccountsData"),st=$("financeRefreshStatus");b.disabled=true;b.textContent="جارٍ التحديث...";try{await load();st.textContent="تم تحديث المصروفات والفواتير والأوردرات والمخزن من قاعدة البيانات الآن."}catch(e){st.textContent="تعذر تحديث الحسابات: "+e.message;alert(e.message)}finally{b.disabled=false;b.textContent="تحديث الحسابات"}};
 $("refreshDailyOrders").onclick=async()=>{const b=$("refreshDailyOrders"),st=$("dailyOrdersStatus");b.disabled=true;b.textContent="جارٍ التحديث...";try{await load();st.textContent="تم تحديث الأوردرات من قاعدة البيانات الآن."}catch(e){st.textContent="تعذر تحديث الأوردرات: "+e.message;alert(e.message)}finally{b.disabled=false;b.textContent="تحديث الأوردرات"}};
@@ -614,7 +617,144 @@ $("closeLaborMonth").onclick=async()=>{const button=$("closeLaborMonth");try{con
 
 $("exportBackup").onclick=()=>{const obj={meta:{system:"حسابات ع الحلة",exported_at:new Date().toISOString(),record_counts:records.reduce((a,x)=>(a[x.collection]=(a[x.collection]||0)+1,a),{})},collections:{}};for(const x of records)(obj.collections[x.collection]??=[]).push({id:x.record_id,data:x.data});const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alhella-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href)};
 (async()=>{const {data:{session:s}}=await sb.auth.getSession();if(s)showApp(s)})();
-const ACCOUNTS_VERSION="2026-12-08-1";
+
+/* ===== المخزن: الوصفات + الهالك + استلام المشتريات ===== */
+function recipeRecords(){const m=new Map();collection("config").filter(x=>x.kind==="recipe").forEach(x=>m.set(x.item,x));return m}
+function catalogUses(pid){
+ const cat=collection("catalog").find(x=>x._id==="main")||collection("catalog")[0];
+ if(!cat||!Array.isArray(cat.items))return null;
+ const it=cat.items.find(x=>String(x.id)===String(pid));
+ return it&&Array.isArray(it.uses)&&it.uses.length?it.uses.map(u=>({s:u.s,q:Number(u.q)||0})):null;
+}
+function recipeUses(pid){
+ const r=recipeRecords().get(pid);
+ if(r&&Array.isArray(r.uses))return r.uses.map(u=>({s:u.s,q:Number(u.q)||0}));
+ const c=catalogUses(pid);
+ return c||[];
+}
+function recipeSource(pid){const r=recipeRecords().get(pid);if(r&&Array.isArray(r.uses))return "محدد يدويًا";const c=catalogUses(pid);return c?"من كتالوج الأصناف":"غير مربوط"}
+async function saveRecipe(r,uses){
+ const clean=uses.filter(u=>u&&u.s&&Number(u.q)>0).map(u=>({s:String(u.s),q:Number(u.q)}));
+ await api({action:"save",collection:"config",id:"recipe-"+r.id,data:{kind:"recipe",item:r.id,name:r.name,unit:r.unit,uses:clean,updatedAt:new Date().toISOString()}});
+ await load();
+}
+function renderRecipes(){
+ if(!$("recipeList"))return;
+ if(!menuRows){$("recipeList").innerHTML='<p class="muted">بيحمّل المنيو...</p>';loadMenuRows();return}
+ const rm=recipeRecords(),q=($("recipeSearch").value||"").trim().toLowerCase(),f=$("recipeFilter").value;
+ const all=getStockRows(),byId=new Map(all.map(x=>[x.id,x]));
+ const rows=menuRows.filter(r=>(!q||(r.name+r.cat).toLowerCase().includes(q))&&(f==="all"||(f==="linked"&&recipeUses(r.id).length>0)||(f==="unlinked"&&!recipeUses(r.id).length)));
+ const linked=menuRows.filter(r=>recipeUses(r.id).length).length;
+ $("recipeSummary").textContent="مربوط "+linked+" من "+menuRows.length;
+ const opts=all.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' ('+esc(x.unit||"")+')</option>').join("");
+ $("recipeList").innerHTML=rows.slice(0,80).map(r=>{
+  const uses=recipeUses(r.id);
+  const lines=uses.map((u,i)=>{const s=byId.get(u.s);return '<div class="row" style="gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)"><b style="flex:1">'+esc(s?s.name:u.s)+'</b><input type="number" min="0" step="any" value="'+esc(u.q)+'" data-rq="'+i+'" style="width:90px"><span class="muted">'+esc(s?s.unit:"")+'</span><button class="ghost" type="button" data-rdel="'+i+'">حذف</button></div>'}).join("")||'<div class="muted" style="padding:6px 0">مش مربوط — ضيف مكوناته تحت</div>';
+  return '<div class="panel" data-rcard="'+esc(r.id)+'" style="margin:8px 0;padding:10px"><div class="row"><div><b>'+esc(r.name)+'</b><div class="muted">'+esc(r.cat)+' · '+esc(r.unit)+' · '+esc(r.price)+' ج</div></div><span class="muted">'+(uses.length?recipeSource(r.id):"غير مربوط")+'</span></div>'+lines+'<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><select data-rpick style="flex:2;min-width:150px">'+opts+'</select><input data-rqty type="number" min="0" step="any" placeholder="الكمية" style="width:100px"><button class="qm-in" type="button" data-radd style="flex:1">أضف مكوّن</button><button type="button" data-rsave style="flex:1">حفظ الربط</button></div></div>';
+ }).join("")||'<p class="muted">مفيش أصناف مطابقة.</p>';
+}
+document.addEventListener("click",async e=>{
+ const card=e.target.closest("[data-rcard]");if(!card)return;
+ const pid=card.dataset.rcard,r=(menuRows||[]).find(x=>x.id===pid);if(!r)return;
+ const uses=recipeUses(pid);
+ try{
+  if(e.target.closest("[data-radd]")){
+   const sel=card.querySelector("[data-rpick]"),qty=Number(card.querySelector("[data-rqty]").value);
+   if(!sel||!sel.value)return alert("اختار صنف من المخزن");
+   if(!Number.isFinite(qty)||qty<=0)return alert("اكتب كمية أكبر من صفر");
+   const ex=uses.find(u=>u.s===sel.value);if(ex)ex.q=Number(ex.q)+qty;else uses.push({s:sel.value,q:qty});
+   return await saveRecipe(r,uses);
+  }
+  if(e.target.closest("[data-rdel]")){
+   const i=Number(e.target.closest("[data-rdel]").dataset.rdel);
+   if(!confirm("تحذف المكوّن من ربط الصنف؟"))return;
+   uses.splice(i,1);return await saveRecipe(r,uses);
+  }
+  if(e.target.closest("[data-rsave]")){
+   card.querySelectorAll("[data-rq]").forEach(inp=>{const i=Number(inp.dataset.rq),v=Number(inp.value);if(uses[i]&&Number.isFinite(v)&&v>=0)uses[i].q=v});
+   return await saveRecipe(r,uses);
+  }
+ }catch(er){alert(er.message)}
+});
+function renderWasteToday(){
+ if(!$("wasteToday"))return;
+ const d=today(),mv=collection("stockMoves").filter(m=>String(m.date||"").slice(0,10)===d&&m.type==="waste");
+ $("wasteSummary").textContent=mv.length?mv.length+" حركة هالك النهارده":"مفيش هالك مسجل النهارده";
+ const nf=n=>Number(n).toLocaleString("ar-EG",{maximumFractionDigits:3});
+ $("wasteToday").innerHTML=mv.map(m=>'<div class="item"><div><b>'+esc(m.name||m.item||"")+'</b><div class="muted">'+esc(m.reason||m.note||"")+'</div></div><b>'+nf(m.qty)+' '+esc(m.unit||"")+'</b></div>').join("");
+}
+$("addWaste").onclick=async()=>{try{
+ const typed=$("witem").value.trim(),qty=Number($("wqty").value),date=today(),reason=$("wreason").value,note=$("wnote").value.trim();
+ assertMonthOpen(date,"الهالك");
+ if(!typed||!Number.isFinite(qty)||qty<=0)throw Error("اكتب الصنف والكمية");
+ const known=collection("stockItems").find(x=>String(x.name||"").trim()===typed)||getStockRows().find(x=>x.name===typed);
+ const itemId=known?(known._id||known.id):typed;
+ await api({action:"save",collection:"stockMoves",id:newId("move"),data:{item:itemId,name:typed,date,month:date.slice(0,7),type:"waste",qty,cost:0,unit:(known&&known.unit)||"",reason,note:reason+(note?" — "+note:""),createdAt:new Date().toISOString()}});
+ await load();$("wqty").value="";$("wnote").value="";alert("تم تسجيل الهالك");
+}catch(e){alert(e.message)}};
+function prRow(){
+ const d=document.createElement("div");d.className="formgrid";d.style.marginTop="8px";
+ d.innerHTML='<div class="field"><label>الصنف</label><input class="pr-item" list="stockItemOptions" placeholder="اسم الصنف"></div><div class="field"><label>الكمية</label><input class="pr-qty" type="number" min="0" step="any"></div><div class="field"><label>الوحدة</label><input class="pr-unit" placeholder="كيلو / كيس"></div><div class="field"><label>سعر الوحدة (جنيه)</label><input class="pr-cost" type="number" min="0" step="any"></div><div class="field" style="align-content:end"><button type="button" class="ghost pr-del">حذف السطر</button></div>';
+ return d;
+}
+function prTotal(){
+ if(!$("prTotal"))return 0;
+ const t=[...document.querySelectorAll("#prLines .formgrid")].reduce((s,row)=>{const q=Number(row.querySelector(".pr-qty").value)||0,c=Number(row.querySelector(".pr-cost").value)||0;return s+q*c},0);
+ $("prTotal").textContent=t.toLocaleString("ar-EG",{maximumFractionDigits:2})+" ج";return t;
+}
+if($("prAddLine")){
+ $("prAddLine").onclick=()=>{$("prLines").appendChild(prRow());prTotal()};
+ document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#prLines"))prTotal()});
+ document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("pr-del")){e.target.closest(".formgrid").remove();prTotal()}});
+ $("prSave").onclick=async()=>{try{
+  const btn=$("prSave");btn.disabled=true;
+  const rows=[...document.querySelectorAll("#prLines .formgrid")].map(row=>({item:row.querySelector(".pr-item").value.trim(),qty:Number(row.querySelector(".pr-qty").value),unit:row.querySelector(".pr-unit").value.trim(),cost:Number(row.querySelector(".pr-cost").value)||0})).filter(r=>r.item&&Number.isFinite(r.qty)&&r.qty>0);
+  if(!rows.length)throw Error("ضيف سطر صنف واحد على الأقل بكمية");
+  const date=$("prDate").value||today();assertMonthOpen(date,"استلام مشتريات");
+  const supplier=$("prSupplier").value.trim(),total=rows.reduce((s,r)=>s+r.qty*r.cost,0);
+  const summary=rows.map(r=>r.item+" "+r.qty+" "+(r.unit||"")+(r.cost?" × "+r.cost+" ج":"")).join("؛ ");
+  const j=await api({action:"save",collection:"expenses",data:{item:"مشتريات — "+(supplier||"مورد"),category:"مشتريات",amount:total,date,month:date.slice(0,7),quantity:rows.length,unit:"صنف",note:summary,supplier,lines:rows,source:"استلام مشتريات (أصناف)",createdAt:new Date().toISOString()}});
+  const expId=(j&&j.record&&j.record.record_id)||"";
+  const stockRows=getStockRows();
+  for(const r of rows){
+   const known=stockRows.find(x=>x.name===r.item);
+   await api({action:"save",collection:"stockMoves",id:newId("move"),data:{item:known?known.id:r.item,name:r.item,date,month:date.slice(0,7),type:"in",qty:r.qty,cost:r.qty*r.cost,unit:r.unit||(known&&known.unit)||"",note:"استلام مشتريات "+(supplier||"")+(r.cost?" — "+r.cost+" ج / "+(r.unit||"وحدة"):""),sourceExpense:expId,createdAt:new Date().toISOString()}});
+  }
+  await load();
+  $("prLines").innerHTML="";$("prSupplier").value="";prTotal();
+  msg("prMsg","تم حفظ الاستلام: "+rows.length+" صنف بإجمالي "+total+" ج");
+ }catch(e){alert(e.message)}finally{$("prSave").disabled=false}};
+}
+function planOrderDeduction(order){
+ const rm=recipeRecords(),plan=new Map(),missing=[];
+ const items=Array.isArray(order&&order.items)?order.items:[];
+ items.forEach(l=>{
+  const pid=String(l.pid||l.id||"").trim(),qty=Number(l.qty)||0;
+  if(!pid||!(qty>0))return;
+  const uses=recipeUses(pid);
+  if(!uses.length){missing.push(l.name||pid);return}
+  uses.forEach(u=>{if(!u.s||!(u.q>0))return;plan.set(u.s,(plan.get(u.s)||0)+u.q*qty)});
+ });
+ return {plan,missing};
+}
+async function applyOrderDeduction(order,orderId){
+ if(!orderId)return null;
+ const items=Array.isArray(order&&order.items)?order.items:[];
+ if(!items.length)return null;
+ if(collection("stockMoves").some(m=>m.orderId===orderId))return {skipped:true};
+ const {plan,missing}=planOrderDeduction(order);
+ if(!plan.size)return {wrote:0,missing};
+ const rows=getStockRows(),byId=new Map(rows.map(x=>[x.id,x]));
+ let wrote=0;
+ for(const [itemId,qty] of plan){
+  const row=byId.get(itemId);if(!row)continue;
+  const q=Math.round(qty*1000)/1000;
+  await api({action:"save",collection:"stockMoves",id:newId("move"),data:{item:itemId,name:row.name,date:order.date,month:String(order.date||"").slice(0,7),type:"out",qty:q,unit:row.unit,cost:0,note:"استهلاك أوردر "+(order.customer||"")+" — "+orderId,orderId,auto:true,createdAt:new Date().toISOString()}});
+  wrote++;
+ }
+ return {wrote,missing};
+}
+const ACCOUNTS_VERSION="2026-12-09-1";
 async function checkAccountsVersion(){try{const r=await fetch("accounts.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/ACCOUNTS_VERSION="([^"]+)"/);const ae=document.activeElement||{};if(m&&m[1]!==ACCOUNTS_VERSION&&document.visibilityState==="visible"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||""))location.reload()}catch(e){}}
 setInterval(checkAccountsVersion,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkAccountsVersion()});
