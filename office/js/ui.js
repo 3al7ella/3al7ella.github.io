@@ -184,7 +184,9 @@ function renderMap() {
     '</div>';
   }).join('');
 
-  return '<div class="section-head"><h2>لوحة المقر (2D)</h2>' +
+  const money = S.moneySummary(tasks);
+
+  return '<div class="section-head"><h2>لوحة المطبخ (2D)</h2>' +
     '<span class="sub">نفس الوظائف، أخف للموبايل والأجهزة البطيئة</span>' +
     '<div class="row">' +
       '<button class="btn btn-sm" data-act="poster-4k">تنزيل صورة 4K</button>' +
@@ -193,14 +195,17 @@ function renderMap() {
     '</div>' +
     '<div class="plan">' + zones + '</div>' +
     '<div class="plan-special">' +
-      '<div class="plan-zone" style="--zone-color:#8B7565"><div class="section-head" style="margin:0"><h3>الاستقبال</h3><span class="sub">مدخل المكتب</span></div>' +
-        '<p class="small muted" style="margin:8px 0 0">هنا بيستقبل الزوار والطلبات الجديدة. عدد الطلبات المفتوحة: ' + tasks.filter((t) => t.status !== 'done').length + '</p></div>' +
-      '<div class="plan-zone" style="--zone-color:#2C6E9B"><div class="section-head" style="margin:0"><h3>غرفة الاجتماعات</h3><span class="sub">قرارات</span></div>' +
-        '<p class="small muted" style="margin:8px 0 0">المهام اللي محتاجة قرار المالك: ' + b.awaitingOwner.length + '</p>' +
-        '<button class="btn btn-sm" style="margin-top:8px" data-act="nav" data-view="today">افتح لوحة اليوم</button></div>' +
       '<div class="plan-zone" style="--zone-color:#D9381E"><div class="section-head" style="margin:0"><h3>لوحة المهام</h3><span class="sub">' + tasks.length + ' مهمة</span></div>' +
         '<p class="small muted" style="margin:8px 0 0">متأخر: ' + b.overdue.length + ' · مطلوب اليوم: ' + b.dueToday.length + ' · مراجعة: ' + tasks.filter((t) => t.status === 'review').length + '</p>' +
         '<button class="btn btn-sm" style="margin-top:8px" data-act="nav" data-view="tasks">افتح المهام</button></div>' +
+      '<div class="plan-zone" style="--zone-color:#2C6E9B"><div class="section-head" style="margin:0"><h3>لوحة اليوم</h3><span class="sub">قرارات</span></div>' +
+        '<p class="small muted" style="margin:8px 0 0">مهام محتاجة قرار المالك: ' + b.awaitingOwner.length + '</p>' +
+        '<button class="btn btn-sm" style="margin-top:8px" data-act="nav" data-view="today">افتح لوحة اليوم</button></div>' +
+      (perm.canSeeMoney
+        ? '<div class="plan-zone" style="--zone-color:#1F8A52"><div class="section-head" style="margin:0"><h3>الحسابات</h3><span class="sub">للمالك فقط</span></div>' +
+          '<p class="small" style="margin:8px 0 0"><strong>' + money.total + ' ' + esc(state.settings.currency) + '</strong> قيمة المهام المفتوحة (' + money.count + ' مهمة مسعّرة)</p>' +
+          '<p class="small muted" style="margin:4px 0 0">الأرقام دي مش بتظهر لأي حد من المطبخ.</p></div>'
+        : '') +
     '</div>';
 }
 
@@ -219,6 +224,7 @@ function taskCard(t, perm) {
       (owner ? '<span class="chip dot" style="color:' + esc(colorFor(owner)) + '">' + esc(owner.name) + '</span>' : '<span class="chip" style="color:#b3261e">بدون مسؤول</span>') +
       '<span class="chip' + (late ? ' late' : '') + '" style="' + (late ? 'color:#b3261e;border-color:#f0cfcb;background:#fdf5f4' : '') + '">' + (late ? 'متأخر · ' : '') + esc(S.fmtDate(t.due)) + '</span>' +
       (t.awaitingOwner ? '<span class="chip" style="color:#2C6E9B;border-color:#cfe0ee;background:#f3f9fd">ينتظر قرار المالك</span>' : '') +
+      (perm.canSeeMoney && t.amount ? '<span class="chip" style="color:#1F8A52;border-color:#cfe8da;background:#f2fbf6">' + t.amount + ' ' + esc(S.get().settings.currency) + '</span>' : '') +
     '</div>' +
     (t.output ? '<p class="small muted" style="margin:6px 0 0">المخرج: ' + esc(t.output) + '</p>' : '') +
     (canMove && next ? '<div class="task-foot"><button class="btn btn-sm" data-act="move" data-id="' + t.id + '" data-status="' + next.id + '">نقل إلى ' + next.label + '</button></div>' : '') +
@@ -283,7 +289,11 @@ function renderToday() {
     '<div class="day-col ' + cls + '"><h3>' + title + ' <span class="col-count">' + list.length + '</span></h3>' +
       (list.length ? list.map((t) => miniTask(t, perm)).join('') : '<div class="empty" style="padding:16px 8px;font-size:12.5px">' + hint + '</div>') + '</div>';
 
+  const money = S.moneySummary(tasks);
   return '<div class="section-head"><h2>لوحة اليوم</h2><span class="sub">' + S.fmtDate(S.todayISO()) + '</span></div>' +
+    (perm.canSeeMoney
+      ? '<div class="banner" style="background:#f2fbf6;border-color:#cfe8da;color:#16704a"><span>💰</span><div><strong>الحسابات (للمالك فقط):</strong> ' + money.total + ' ' + esc(S.get().settings.currency) + ' قيمة ' + money.count + ' مهمة مفتوحة مسعّرة. الأرقام مش ظاهرة لأي حد في المطبخ.</div></div>'
+      : '') +
     '<div class="day-grid">' +
       col('overdue', 'متأخر', b.overdue, 'مفيش حاجة متأخرة 👌') +
       col('today', 'مطلوب اليوم', b.dueToday, 'مفيش مستحق النهاردة') +
@@ -482,6 +492,7 @@ export function openTaskModal(id) {
     '<dl class="kv">' +
       '<dt>المسؤول</dt><dd>' + esc(owner ? owner.name : 'غير مسند') + '</dd>' +
       '<dt>المخرج المطلوب</dt><dd>' + esc(t.output || '—') + '</dd>' +
+      (perm.canSeeMoney && t.amount ? '<dt>القيمة</dt><dd>' + t.amount + ' ' + esc(S.get().settings.currency) + '</dd>' : '') +
       '<dt>آخر تحديث</dt><dd>' + esc(S.fmtDateTime(t.updatedAt)) + '</dd>' +
     '</dl>' +
     '<p class="small muted" style="margin:10px 0 4px">سجل التسليم بين الأقسام</p>' +
@@ -521,6 +532,7 @@ export function openTaskForm(id, prefill) {
         S.STATUS.map((s) => '<option value="' + s.id + '"' + (v.status === s.id ? ' selected' : '') + '>' + s.label + '</option>').join('') +
       '</select></div>' +
       '<div class="field"><label for="f-output">المخرج المطلوب</label><input id="f-output" name="output" value="' + esc(v.output || '') + '" placeholder="مثال: ملف، صورة، قرار…"></div>' +
+      '<div class="field"><label for="f-amount">القيمة بالجنيه (تظهر للمالك بس)</label><input id="f-amount" name="amount" type="number" min="0" step="1" value="' + (v.amount || '') + '"></div>' +
       '<div class="switch"><input type="checkbox" id="f-await" name="awaitingOwner"' + (v.awaitingOwner ? ' checked' : '') + '><label for="f-await">محتاجة قرار المالك</label></div>' +
       '<div class="modal-foot"><button class="btn btn-primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close-modal">إلغاء</button></div>' +
     '</form>'

@@ -83,7 +83,16 @@ const initials = (name) => {
   return parts.slice(0, 2).map((w) => w[0]).join('');
 };
 
-export function buildPoster(state, perm) {
+function loadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+export async function buildPoster(state, perm) {
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
@@ -109,25 +118,34 @@ export function buildPoster(state, perm) {
   let y = PAD;
   const headH = 210;
 
-  // شعار
-  ctx.save();
-  ctx.fillStyle = C.brand;
-  roundRect(ctx, R - 150, y, 150, 150, 40);
-  ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.font = f(86, '800');
-  ctx.textAlign = 'center';
-  ctx.fillText('ع', R - 75, y + 112);
-  ctx.restore();
+  // اللوجو
+  const logo = await loadImage('../logo.webp');
+  if (logo) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(R - 75, y + 75, 75, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.clip();
+    ctx.drawImage(logo, R - 150, y, 150, 150);
+    ctx.restore();
+  } else {
+    ctx.save();
+    ctx.fillStyle = C.brand;
+    roundRect(ctx, R - 150, y, 150, 150, 40);
+    ctx.fill();
+    ctx.restore();
+  }
 
   ctx.textAlign = 'right';
   ctx.fillStyle = C.ink;
   ctx.font = f(92, '800');
-  ctx.fillText(state.settings.companyName + ' — مقر افتراضي', R - 190, y + 74);
+  ctx.fillText(state.settings.companyName + ' — مطبخ افتراضي', R - 190, y + 74);
 
   ctx.fillStyle = C.muted;
   ctx.font = f(44, '600');
-  ctx.fillText('لوحة المقر (2D) · ' + tasks.length + ' مهمة · ' + state.people.length + ' شخص · ' + state.departments.length + ' قسم', R - 190, y + 140);
+  ctx.fillText('لوحة المطبخ (2D) · ' + tasks.length + ' مهمة · ' + state.people.length + ' شخص · ' + state.departments.length + ' قسم', R - 190, y + 140);
 
   // التاريخ (يسار)
   ctx.textAlign = 'left';
@@ -145,11 +163,14 @@ export function buildPoster(state, perm) {
   y += headH + 10;
 
   /* ---------- شريط الأرقام ---------- */
+  const money = S.moneySummary(tasks);
   const stats = [
     { label: 'متأخر', value: buckets.overdue.length, color: '#B3261E' },
     { label: 'مطلوب اليوم', value: buckets.dueToday.length, color: C.warn },
     { label: 'ينتظر قرار المالك', value: buckets.awaitingOwner.length, color: C.info },
-    { label: 'مكتملة', value: tasks.filter((t) => t.status === 'done').length, color: C.ok },
+    perm.canSeeMoney
+      ? { label: 'قيمة المهام المفتوحة (' + state.settings.currency + ')', value: money.total, color: C.ok }
+      : { label: 'مكتملة', value: tasks.filter((t) => t.status === 'done').length, color: C.ok },
   ];
   const statW = (W - 2 * PAD - 3 * GAP) / 4;
   const statH = 190;
@@ -299,8 +320,8 @@ export function buildPoster(state, perm) {
   return canvas;
 }
 
-export function downloadPoster(state, perm, filename) {
-  const canvas = buildPoster(state, perm);
+export async function downloadPoster(state, perm, filename) {
+  const canvas = await buildPoster(state, perm);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
       if (!blob) { reject(new Error('poster-failed')); return; }

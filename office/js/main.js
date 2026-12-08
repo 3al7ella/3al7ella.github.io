@@ -200,6 +200,7 @@ function bind() {
         status: data.get('status') || 'new',
         output: String(data.get('output') || '').trim(),
         awaitingOwner: data.get('awaitingOwner') === 'on',
+        amount: data.get('amount') ? Number(data.get('amount')) : null,
       };
       if (!payload.title) { UI.toast('العنوان مطلوب'); return; }
       S.saveTask(payload);
