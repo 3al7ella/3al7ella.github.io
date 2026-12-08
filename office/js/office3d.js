@@ -741,7 +741,10 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
   let lastT = 0;
   const clock = new THREE.Clock();
 
+  const NO_DEGRADE = /[?&]hd=1/.test(location.search);
+
   function degrade() {
+    if (NO_DEGRADE) return;
     quality += 1;
     if (quality === 1) {
       renderer.setPixelRatio(1);
