@@ -15,7 +15,7 @@ const ICONS = {
 };
 
 const NAV = [
-  { id: 'office', label: 'المقر' },
+  { id: 'office', label: 'المطبخ' },
   { id: 'map', label: 'اللوحة' },
   { id: 'tasks', label: 'المهام' },
   { id: 'today', label: 'اليوم' },
@@ -410,7 +410,7 @@ function renderSettings() {
           '<button class="btn btn-sm" data-act="remove-demo">احذف البيانات التجريبية</button>' +
           '<button class="btn btn-sm" data-act="restore-demo">رجّع التجريبي</button>' +
         '</div>' +
-        '<div class="row" style="margin-top:8px"><button class="btn btn-sm btn-danger" data-act="reset-all">ابدأ من جديد (مسح الكل)</button></div>' +
+        '<div class="row" style="margin-top:8px"><button class="btn btn-sm btn-danger" data-act="reset-all">رجّع بيانات البداية</button></div>' +
       '</div>' +
 
     '</div>';
