@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b94425"><title>ع الحلة | كلمة مرور جديدة</title>
+<style>
+:root{--orange:#d85a2a;--red:#a93622;--cream:#fff8ed;--ink:#292522;--muted:#77716b;--line:#eee2d5;--navy:#23344d}
+*{box-sizing:border-box}body{margin:0;background:#f7f3ed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--orange);color:#fff;font-weight:700}button:disabled{opacity:.6;cursor:default}
+a{color:var(--red);font-weight:700}
+.wrap{width:100%;max-width:460px}
+.top{background:linear-gradient(120deg,var(--red),var(--orange));color:#fff;padding:20px;border-radius:20px 20px 0 0}
+.top .brand{font-weight:900;font-size:22px}.top .sub{font-size:13px;opacity:.9;margin-top:4px}
+.panel{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;padding:20px}
+h1{font-size:19px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 14px}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf9;font-size:15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.actions button{flex:1;min-width:140px}
+.notice{margin-top:14px;padding:12px;border-radius:12px;font-size:13px;line-height:1.9;background:#fff8ed;border:1px solid #f0d9b8;color:#7a4a12}
+.notice.err{background:#fdf0ee;border-color:#f0cfc8;color:#9d2f1c}
+.notice.ok{background:#eff8f1;border-color:#c8e6d0;color:#1f6b39}
+.hidden{display:none!important}
+.rule{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">ع الحلة</div><div class="sub">نظام إدارة المطبخ والحسابات</div></div>
+  <div class="panel">
+    <h1>تحديد كلمة مرور جديدة</h1>
+    <p class="muted">اكتب كلمة المرور الجديدة مرتين، وبعد الحفظ ارجع سجّل دخولك من صفحة الحسابات.</p>
+
+    <div id="loading" class="notice">جارٍ التحقق من لينك الاستعادة…</div>
+
+    <div id="form" class="hidden">
+      <div class="field"><label>كلمة المرور الجديدة</label><input id="p1" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+      <div class="field"><label>تأكيد كلمة المرور</label><input id="p2" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+      <div class="actions"><button id="save" type="button">حفظ كلمة المرور</button></div>
+      <div class="rule">٨ حروف على الأقل. الأفضل حروف كبيرة وصغيرة وأرقام ورمز.</div>
+    </div>
+
+    <div id="msg" class="notice hidden"></div>
+
+    <div id="invalid" class="notice err hidden">
+      اللينك مش صالح أو انتهت صلاحيته.
+      <a href="https://3al7ella.github.io/accounts.html">اطلب لينك جديد من صفحة الدخول</a>.
+    </div>
+
+    <p class="muted" style="margin-top:16px;margin-bottom:0"><a href="https://3al7ella.github.io/accounts.html">رجوع لصفحة تسجيل الدخول</a></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL="https://jijwwqgukheviejogfdy.supabase.co";
+const SB_KEY="sb_publishable_MhOgUwlO03I2GrVH1TLWjg_3SMic1oW";
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:"alhella-accounts-auth"}});
+const $=id=>document.getElementById(id);
+function msg(text,cls){const el=$("msg");el.textContent=text;el.className="notice"+(cls?" "+cls:"")}
+let ready=false;
+function showForm(){ready=true;$("loading").classList.add("hidden");$("invalid").classList.add("hidden");$("form").classList.remove("hidden");$("p1").focus()}
+function showInvalid(){ready=false;$("loading").classList.add("hidden");$("form").classList.add("hidden");$("invalid").classList.remove("hidden")}
+async function boot(){
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    if(session){showForm();return}
+    const hash=location.hash||"",search=location.search||"";
+    if(/error=/.test(hash+search)){showInvalid();return}
+    if(/access_token|code=/.test(hash+search)){ // token still being exchanged
+      await new Promise(r=>setTimeout(r,1500));
+      const {data:{session:s2}}=await sb.auth.getSession();
+      if(s2){showForm();return}
+    }
+    showInvalid();
+  }catch(e){showInvalid()}
+}
+sb.auth.onAuthStateChange((_e,s)=>{if(s)showForm()});
+$("save").onclick=async()=>{
+  if(!ready){showInvalid();return}
+  const p1=$("p1").value,p2=$("p2").value;
+  if(!p1||p1.length<8){msg("كلمة المرور لازم ٨ حروف على الأقل.","err");return}
+  if(p1!==p2){msg("كلمتين المرور مش متطابقتين.","err");return}
+  const btn=$("save");btn.disabled=true;const old=btn.textContent;btn.textContent="جارٍ الحفظ…";
+  try{
+    const {error}=await sb.auth.updateUser({password:p1});
+    if(error)throw error;
+    $("p1").value="";$("p2").value="";
+    msg("تم حفظ كلمة المرور الجديدة. تقدر تدخل بيها دلوقتي.","ok");
+    $("form").classList.add("hidden");
+  }catch(e){
+    const m=String(e&&e.message||"");
+    let f="مقدرناش نحفظ كلمة المرور: "+m;
+    if(/should be different|same password/i.test(m))f="كلمة المرور الجديدة لازم تكون مختلفة عن القديمة.";
+    else if(/at least|weak|length/i.test(m))f="كلمة المرور ضعيفة. جرّب واحدة أطول.";
+    else if(/session|jwt|token|not authenticated/i.test(m))f="انتهت صلاحية اللينك. اطلب لينك جديد من صفحة الدخول.";
+    msg(f,"err");
+  }finally{btn.disabled=false;btn.textContent=old}
+};
+boot();
+</script>
+</body>
+</html>
