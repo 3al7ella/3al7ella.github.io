@@ -655,7 +655,7 @@ export function renderView() {
   if (view === 'leads') document.getElementById('view-leads').innerHTML = renderLeads();
   if (view === 'settings') document.getElementById('view-settings').innerHTML = renderSettings();
   if (view === 'office') renderOfficeSide();
-  document.getElementById('brand-sub').textContent = S.get().settings.companyName + ' · مطبخ افتراضي';
+  document.getElementById('brand-sub').textContent = S.get().settings.companyName + ' · أكل بيتي إسكندري';
   const intro = document.getElementById('intro-banner');
   if (intro) {
     const hidden = localStorage.getItem('alhella.office.intro.v1') === '1';

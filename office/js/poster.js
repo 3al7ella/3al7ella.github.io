@@ -141,7 +141,7 @@ export async function buildPoster(state, perm) {
   ctx.textAlign = 'right';
   ctx.fillStyle = C.ink;
   ctx.font = f(92, '800');
-  ctx.fillText(state.settings.companyName + ' — مطبخ افتراضي', R - 190, y + 74);
+  ctx.fillText(state.settings.companyName + ' — مطبخ ع الحلة', R - 190, y + 74);
 
   ctx.fillStyle = C.muted;
   ctx.font = f(44, '600');

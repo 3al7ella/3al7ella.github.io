@@ -150,7 +150,7 @@ function bind() {
       }
       case 'restore-demo': S.restoreDemoData(); UI.toast('رجّعنا البيانات التجريبية'); break;
       case 'reset-all': {
-        if (confirm('هتمسح كل حاجة وترجع للبيانات التجريبية. متأكد؟')) { S.resetAll(); UI.toast('التطبيق اتصفّر'); }
+        if (confirm('هترجع بيانات البداية وتتمسح أي تعديلات انت عملتها. متأكد؟')) { S.resetAll(); UI.toast('رجعت بيانات البداية'); }
         break;
       }
       default: break;
