@@ -136,7 +136,7 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
     bar.position.set(x, y, 0.04);
     winGroup.add(bar);
   });
-  winGroup.position.set(-8.6, 3.6, -D / 2 + 0.22);
+  winGroup.position.set(-7.2, 3.6, -D / 2 + 0.22);
   winGroup.scale.set(0.8, 1, 1);
   scene.add(winGroup);
 
@@ -147,7 +147,7 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
     new THREE.PlaneGeometry(3.1, 3.1),
     new THREE.MeshBasicMaterial({ map: logoTex, transparent: true })
   );
-  logoPanel.position.set(-11.2, 3.5, -D / 2 + 0.26);
+  logoPanel.position.set(-11.5, 3.7, -D / 2 + 0.26);
   scene.add(logoPanel);
 
   // نباتات
@@ -341,8 +341,8 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
     steelTable(g);
     stationProps(d.kind, g);
 
-    const lab = labelSprite(d.name, { bg: 'rgba(255,253,249,.96)', border: d.color, w: 2.5 });
-    lab.position.set(0, 2.35, -0.55);
+    const lab = labelSprite(d.name, { bg: 'rgba(255,253,249,.96)', border: d.color, w: 2.35, h: 0.46 });
+    lab.position.set(0, 2.95, -0.75);
     g.add(lab);
 
     g.position.set(pos.x, 0, pos.z);

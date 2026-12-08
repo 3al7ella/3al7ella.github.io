@@ -195,7 +195,7 @@ export async function buildPoster(state, perm) {
     const cols = 3;
     const deptW = (W - 2 * PAD - (cols - 1) * GAP) / cols;
     const rows = Math.ceil(state.departments.length / cols);
-    const deptH = Math.min(430, Math.max(330, Math.floor((H - PAD - y - 560 - (rows - 1) * GAP) / rows)));
+    const deptH = Math.min(300, Math.max(250, Math.floor((H - PAD - y - 640 - (rows - 1) * GAP) / rows)));
 
     state.departments.forEach((d, i) => {
       const col = i % cols;
@@ -291,20 +291,21 @@ export async function buildPoster(state, perm) {
       ctx.fillText(String(list.length), x + 40, y + 66);
 
       let ty = y + 106;
-      const rowH = 108;
+      const rowH = 150;
       list.slice(0, Math.floor((boardH - 120) / rowH)).forEach((t) => {
         card(ctx, x + 24, ty, colW - 48, rowH - 12, { r: 22, fill: '#FFFFFF', lw: 2 });
         ctx.textAlign = 'right';
         ctx.fillStyle = C.ink;
         ctx.font = f(31, '700');
-        const lines = wrapLines(ctx, t.title, colW - 120, 1);
+        const lines = wrapLines(ctx, t.title, colW - 120, 2);
         ctx.fillText(lines[0] || '', x + colW - 46, ty + 44);
+        if (lines[1]) ctx.fillText(lines[1], x + colW - 46, ty + 78);
 
         ctx.fillStyle = C.muted;
         ctx.font = f(26);
         const late = t.due && t.due < S.todayISO() && t.status !== 'done';
         ctx.fillStyle = late ? '#B3261E' : C.muted;
-        ctx.fillText(S.personName(t.ownerId) + ' · ' + (late ? 'متأخر · ' : '') + S.fmtDate(t.due), x + colW - 46, ty + 80);
+        ctx.fillText(S.personName(t.ownerId) + ' · ' + (late ? 'متأخر · ' : '') + S.fmtDate(t.due), x + colW - 46, ty + 118);
         ty += rowH;
       });
 
