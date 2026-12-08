@@ -266,7 +266,7 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
       o.traverse((n) => {
         if (n.geometry) n.geometry.dispose();
         if (n.material) {
-          if (n.material.map && n.material.map !== logoTex) n.material.map.dispose();
+          if (n.material.map) n.material.map.dispose();
           n.material.dispose();
         }
       });
