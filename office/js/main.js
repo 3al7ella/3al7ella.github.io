@@ -41,9 +41,20 @@ async function initOffice() {
       '<button class="btn btn-sm" data-act="cam-reset">إعادة الزاوية</button>' +
       '<button class="btn btn-sm" data-act="nav" data-view="map">النسخة 2D</button>';
     stage.appendChild(hud);
+    const goto = document.createElement('select');
+    goto.className = 'btn btn-sm';
+    goto.setAttribute('aria-label', 'روح لركن');
+    goto.innerHTML = '<option value="">روح لركن…</option>' +
+      S.get().departments.map((d) => '<option value="' + d.id + '">' + d.name + '</option>').join('');
+    goto.addEventListener('change', () => {
+      if (goto.value) focusDept(goto.value);
+      goto.value = '';
+    });
+    hud.insertBefore(goto, hud.firstChild);
+
     const tip = document.createElement('div');
     tip.className = 'stage-tip';
-    tip.textContent = 'اسحب للفّ · اضغط على شخص';
+    tip.textContent = 'اسحب للفّ · قرّب بالعجلة · اضغط على شخص · دبل كليك على ركن تروحه';
     stage.appendChild(tip);
     office.update(S.get(), { availColor: availColor() });
   } catch (e) {

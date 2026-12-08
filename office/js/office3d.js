@@ -13,6 +13,24 @@ const STEEL_DARK = { color: '#9aa6ab', roughness: 0.4, metalness: 0.5 };
 const WOOD = { color: '#c9a06a', roughness: 0.85 };
 const CARD = { color: '#d8b483', roughness: 0.95 };
 
+/* نسيج البخار (يتعمل مرة واحدة ومش بيتشال مع إعادة بناء المشهد) */
+const keepTex = new Set();
+function makeSteamTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,.9)');
+  g.addColorStop(0.5, 'rgba(255,255,255,.32)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  keepTex.add(t);
+  return t;
+}
+const STEAM_TEX = makeSteamTexture();
+
 function labelSprite(text, { bg = 'rgba(255,253,249,.95)', color = '#33241B', w = 2.1, h = 0.5, border = '#EFE0CC' } = {}) {
   const c = document.createElement('canvas');
   c.width = 360; c.height = 80;
@@ -96,10 +114,12 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
   controls.target.set(0, 0.9, 0.6);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
-  controls.minDistance = 8;
-  controls.maxDistance = 42;
-  controls.maxPolarAngle = Math.PI / 2.3;
-  controls.enablePan = false;
+  controls.minDistance = 2.6;
+  controls.maxDistance = 44;
+  controls.maxPolarAngle = Math.PI / 2.15;
+  controls.enablePan = true;
+  controls.panSpeed = 0.9;
+  controls.screenSpacePanning = true;
   controls.rotateSpeed = 0.6;
   controls.zoomSpeed = 0.8;
   controls.update();
@@ -259,6 +279,11 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
   scene.add(dynamic);
   const pickables = [];
   let avatars = [];
+  let steamSys = [];
+  let fires = [];
+  let sheens = [];
+  let walkers = [];
+  let stationPos = {};
 
   function clearDynamic() {
     while (dynamic.children.length) {
@@ -266,7 +291,7 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
       o.traverse((n) => {
         if (n.geometry) n.geometry.dispose();
         if (n.material) {
-          if (n.material.map) n.material.map.dispose();
+          if (n.material.map && !keepTex.has(n.material.map)) n.material.map.dispose();
           n.material.dispose();
         }
       });
@@ -274,6 +299,11 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
     }
     pickables.length = 0;
     avatars = [];
+    steamSys.length = 0;
+    fires.length = 0;
+    sheens.length = 0;
+    walkers.length = 0;
+    stationPos = {};
   }
 
   const box = (w, h, d, mat, x, y, z) => {
@@ -375,6 +405,163 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
     }
   }
 
+
+  /* ---------- تفاصيل المطبخ الحية ---------- */
+  function addSteam(g, x, y, z, n, scale) {
+    for (let i = 0; i < n; i++) {
+      const mat = new THREE.SpriteMaterial({ map: STEAM_TEX, transparent: true, opacity: 0, depthWrite: false });
+      const sp = new THREE.Sprite(mat);
+      sp.position.set(x + (Math.random() - 0.5) * 0.34, y, z + (Math.random() - 0.5) * 0.34);
+      sp.scale.setScalar(scale);
+      g.add(sp);
+      steamSys.push({ sp, base: y, ph: Math.random(), speed: 0.22 + Math.random() * 0.22, scale });
+    }
+  }
+
+  function addKitchenExtras(kind, g) {
+    // لمعة خفيفة بتتحرك على السطح الستانلس
+    const sheen = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.5, 0.62),
+      new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false })
+    );
+    sheen.rotation.x = -Math.PI / 2;
+    sheen.position.set(0, 0.951, 0);
+    g.add(sheen);
+    sheens.push(sheen);
+
+    if (kind === 'tawagen') {
+      // بوتاجاز + حلة كبيرة على نار
+      g.add(box(1.9, 0.12, 1.05, { color: '#3b3f42', roughness: 0.55, metalness: 0.3 }, 0.55, 1.0, -0.05));
+      g.add(box(1.9, 0.5, 1.05, { color: '#4a5054', roughness: 0.6, metalness: 0.25 }, 0.55, 0.7, -0.05));
+      const flame = new THREE.Mesh(
+        new THREE.ConeGeometry(0.3, 0.5, 14),
+        new THREE.MeshBasicMaterial({ color: '#ff7a1a', transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      flame.position.set(0.55, 1.28, -0.05);
+      g.add(flame);
+      const fireLight = new THREE.PointLight(0xff8a3d, 1.1, 5.5, 2);
+      fireLight.position.set(0.55, 1.45, -0.05);
+      g.add(fireLight);
+      fires.push({ mesh: flame, light: fireLight });
+      const pot = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.46, 0.4, 0.6, 26, 1, true),
+        new THREE.MeshStandardMaterial({ color: '#b9c2c6', roughness: 0.3, metalness: 0.7, side: THREE.DoubleSide })
+      );
+      pot.position.set(0.55, 1.82, -0.05);
+      g.add(pot);
+      g.add(new THREE.Mesh(new THREE.CircleGeometry(0.4, 24), new THREE.MeshStandardMaterial({ color: '#8d3a1c', roughness: 0.6 })).translateX(0.55).translateY(1.84).translateZ(-0.05));
+      addSteam(g, 0.55, 2.16, -0.05, 8, 0.85);
+    }
+
+    if (kind === 'mahshi') {
+      // صينية محشي + بخار
+      g.add(box(1.5, 0.1, 0.9, { color: '#9aa6ab', roughness: 0.35, metalness: 0.55 }, 0.1, 1.0, 0.1));
+      for (let i = 0; i < 7; i++) {
+        const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 10), new THREE.MeshStandardMaterial({ color: '#4e6b3a', roughness: 0.85 }));
+        roll.rotation.z = Math.PI / 2;
+        roll.position.set(-0.5 + (i % 4) * 0.34, 1.09, -0.1 + Math.floor(i / 4) * 0.28);
+        g.add(roll);
+      }
+      addSteam(g, 0.1, 1.2, 0.1, 4, 0.45);
+    }
+
+    if (kind === 'prep') {
+      // حوضين غسيل وحنفية
+      g.add(box(0.9, 0.16, 0.7, { color: '#dfe6e9', roughness: 0.25, metalness: 0.5 }, -0.9, 1.02, 0.05));
+      g.add(box(0.9, 0.16, 0.7, { color: '#dfe6e9', roughness: 0.25, metalness: 0.5 }, 0.1, 1.02, 0.05));
+      const tap = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.5, 10), new THREE.MeshStandardMaterial({ color: '#b6c0c4', roughness: 0.3, metalness: 0.7 }));
+      tap.position.set(-0.4, 1.28, -0.25);
+      g.add(tap);
+      const water = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.55), new THREE.MeshBasicMaterial({ color: '#9fd3e8', transparent: true, opacity: 0.28, depthWrite: false }));
+      water.rotation.x = -Math.PI / 2;
+      water.position.set(-0.9, 1.11, 0.05);
+      g.add(water);
+      sheens.push(water);
+    }
+
+    if (kind === 'freezer') {
+      // فريزر
+      g.add(box(1.25, 1.35, 0.95, { color: '#e8eef1', roughness: 0.35, metalness: 0.25 }, 1.35, 0.68, -0.1));
+      g.add(box(0.06, 0.5, 0.06, { color: '#9aa6ab', roughness: 0.4, metalness: 0.6 }, 0.78, 1.0, -0.05));
+      // أكياس تغليف
+      for (let i = 0; i < 4; i++) {
+        g.add(box(0.3, 0.06, 0.22, { color: '#f2e3c6', roughness: 0.95 }, -1.1 + (i % 2) * 0.34, 1.0 + Math.floor(i / 2) * 0.07, 0.15));
+      }
+    }
+
+    if (kind === 'delivery') {
+      // شنط التوصيل وكراتين
+      g.add(box(0.75, 0.6, 0.6, { color: '#c8432a', roughness: 0.9 }, -1.0, 1.25, 0));
+      g.add(box(0.75, 0.6, 0.6, { color: '#d9563b', roughness: 0.9 }, -0.95, 1.85, 0.04));
+      g.add(box(0.6, 0.42, 0.5, { color: '#d8b483', roughness: 0.95 }, 0.9, 1.16, 0.05));
+    }
+
+    if (kind === 'orders') {
+      // تليفون ودفتر الأوردرات
+      g.add(box(0.22, 0.02, 0.32, { color: '#2f3a41', roughness: 0.35 }, -1.2, 0.96, 0.42));
+      g.add(box(0.5, 0.08, 0.36, { color: '#f7f1e6', roughness: 0.95 }, 0.3, 0.99, 0.4));
+    }
+  }
+
+  function registerWalk(g, home, work) {
+    walkers.push({
+      g,
+      home: { x: home.x, z: home.z },
+      work: { x: work.x, z: work.z },
+      pos: { x: home.x, z: home.z },
+      path: null,
+      seg: 0,
+      segT: 0,
+      wait: 0.6 + Math.random() * 3,
+      going: false,
+      target: { x: work.x, z: work.z },
+      phase: Math.random() * 6.28,
+    });
+  }
+
+  function stepWalker(w, dt, t) {
+    if (!w.path) {
+      w.wait -= dt;
+      if (w.wait <= 0) {
+        const aisle = 5.1;
+        const a = w.pos;
+        const b = w.target;
+        w.path = [a, { x: a.x, z: aisle }, { x: b.x, z: aisle }, b];
+        w.seg = 0;
+        w.segT = 0;
+      }
+      w.g.position.y = Math.sin(t * 1.4 + w.phase) * 0.02;
+      return;
+    }
+    let move = 1.75 * dt;
+    while (move > 0 && w.seg < w.path.length - 1) {
+      const p0 = w.path[w.seg];
+      const p1 = w.path[w.seg + 1];
+      const len = Math.hypot(p1.x - p0.x, p1.z - p0.z) || 0.0001;
+      const remain = (1 - w.segT) * len;
+      if (move < remain) { w.segT += move / len; move = 0; }
+      else { move -= remain; w.seg += 1; w.segT = 0; }
+    }
+    if (w.seg >= w.path.length - 1) {
+      w.pos = { x: w.target.x, z: w.target.z };
+      w.g.position.set(w.pos.x, 0, w.pos.z);
+      w.path = null;
+      w.wait = 4 + Math.random() * 7;
+      w.going = !w.going;
+      w.target = w.going ? { x: w.work.x, z: w.work.z } : { x: w.home.x, z: w.home.z };
+      if (Math.hypot(w.target.x - w.pos.x, w.target.z - w.pos.z) < 0.2) {
+        w.target = { x: w.home.x, z: w.home.z };
+        w.going = false;
+      }
+      return;
+    }
+    const p0 = w.path[w.seg];
+    const p1 = w.path[w.seg + 1];
+    w.pos.x = p0.x + (p1.x - p0.x) * w.segT;
+    w.pos.z = p0.z + (p1.z - p0.z) * w.segT;
+    w.g.position.set(w.pos.x, Math.abs(Math.sin(t * 7 + w.phase)) * 0.035, w.pos.z);
+  }
+
   function buildStation(d, pos) {
     const g = new THREE.Group();
     const rug = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.6), new THREE.MeshStandardMaterial({ color: d.color, transparent: true, opacity: 0.13, roughness: 1 }));
@@ -384,8 +571,10 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
 
     steelTable(g);
     stationProps(d.kind, g);
+    addKitchenExtras(d.kind, g);
+    stationPos[d.id] = { x: pos.x, z: pos.z };
 
-    const lab = labelSprite(d.name, { bg: 'rgba(255,253,249,.96)', border: d.color, w: 2.35, h: 0.46 });
+    const lab = labelSprite(d.name, { bg: 'rgba(255,253,249,.97)', border: d.color, w: 3.15, h: 0.62 });
     lab.position.set(0, 2.62, -0.1);
     g.add(lab);
 
@@ -428,7 +617,10 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
 
   function tagFix(t) { return t; }
 
+  let lastState = null;
+
   function update(state, helpers) {
+    lastState = state;
     clearDynamic();
     const layout = state.settings.layout || 'compact';
     const depts = state.departments;
@@ -441,13 +633,22 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
       const members = state.people.filter((p) => (p.roles || [])[0] === d.id);
       members.forEach((p, k) => {
         const off = (k - (members.length - 1) / 2) * 1.0;
-        buildAvatar(p, pos.x + off, pos.z + 2.25, d.color, availColor[p.availability]);
+        const home = { x: pos.x + off, z: pos.z + 2.25 };
+        buildAvatar(p, home.x, home.z, d.color, availColor[p.availability]);
+        const busyTask = state.tasks.find((t) => t.ownerId === p.id && t.status === 'in_progress');
+        const dest = busyTask && stationPos[busyTask.deptId] ? stationPos[busyTask.deptId] : pos;
+        const work = { x: dest.x + off * 0.7, z: dest.z + 1.55 };
+        registerWalk(avatars[avatars.length - 1], home, work);
       });
     });
 
     state.people.forEach((p, i) => {
       const has = depts.some((d) => (p.roles || []).includes(d.id));
-      if (!has) buildAvatar(p, -3 + i * 1.1, 7.2, '#8B7565', availColor[p.availability]);
+      if (!has) {
+        buildAvatar(p, -3 + i * 1.1, 7.2, '#8B7565', availColor[p.availability]);
+        const g0 = avatars[avatars.length - 1];
+        registerWalk(g0, { x: -3 + i * 1.1, z: 7.2 }, { x: -3 + i * 1.1, z: 5.4 });
+      }
     });
 
     paintBoard(state.tasks);
@@ -506,6 +707,14 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
     if (hit.type === 'board' && onPickBoard) onPickBoard();
     if (hit.type === 'dept' && onPickPerson) onPickPerson(null, hit.id);
   });
+  renderer.domElement.addEventListener('dblclick', (ev) => {
+    const hit = hitTest(ev);
+    if (hit && hit.type === 'dept') {
+      const d = (lastState && lastState.departments || []).find((x) => x.id === hit.id);
+      if (d && lastState) focusDept(d.id, lastState);
+    }
+  });
+
   renderer.domElement.addEventListener('pointermove', (ev) => {
     if (ev.pointerType === 'touch') return;
     const hit = hitTest(ev);
@@ -526,13 +735,68 @@ export function createOffice(host, { onPickPerson, onPickBoard, onReady }) {
   resize();
 
   let raf = 0;
+  let quality = 0;
+  let fpsAcc = 0;
+  let fpsFrames = 0;
+  let lastT = 0;
   const clock = new THREE.Clock();
+
+  function degrade() {
+    quality += 1;
+    if (quality === 1) {
+      renderer.setPixelRatio(1);
+      steamSys.forEach((s) => { s.sp.visible = false; });
+    } else if (quality === 2) {
+      fires.forEach((f) => { f.light.visible = false; f.mesh.visible = false; });
+      sheens.forEach((s) => { s.visible = false; });
+      controls.enableDamping = false;
+    } else if (quality === 3) {
+      walkers.forEach((w) => { if (w.path) { w.path = null; w.g.position.set(w.home.x, 0, w.home.z); } });
+    }
+  }
+
   function loop() {
     raf = requestAnimationFrame(loop);
     const t = clock.getElapsedTime();
-    avatars.forEach((g, i) => { g.position.y = Math.sin(t * 1.4 + i) * 0.025; });
+    const dt = Math.min(0.06, Math.max(0.001, t - lastT));
+    lastT = t;
+
+    for (let i = 0; i < walkers.length; i++) stepWalker(walkers[i], dt, t);
+
+    for (let i = 0; i < steamSys.length; i++) {
+      const s = steamSys[i];
+      s.ph += dt * s.speed;
+      if (s.ph > 1) s.ph -= 1;
+      const k = s.ph;
+      s.sp.position.y = s.base + k * 1.6;
+      s.sp.material.opacity = Math.sin(Math.PI * k) * 0.55;
+      s.sp.scale.setScalar(s.scale * (0.7 + k * 1.1));
+    }
+
+    for (let i = 0; i < fires.length; i++) {
+      const f = fires[i];
+      f.light.intensity = 1.05 + Math.sin(t * 8.5 + i) * 0.35 + Math.random() * 0.12;
+      f.mesh.material.opacity = 0.5 + Math.sin(t * 11 + i * 2) * 0.18;
+      f.mesh.scale.y = 1 + Math.sin(t * 9 + i) * 0.08;
+    }
+
+    for (let i = 0; i < sheens.length; i++) {
+      const sh = sheens[i];
+      sh.material.opacity = 0.05 + Math.max(0, Math.sin(t * 0.7 + i * 1.6)) * 0.16;
+      sh.position.x = -1.1 + ((t * 0.28 + i * 0.37) % 1) * 2.2;
+    }
+
     controls.update();
     renderer.render(scene, camera);
+
+    fpsAcc += dt;
+    fpsFrames += 1;
+    if (fpsAcc > 1.6) {
+      const fps = fpsFrames / fpsAcc;
+      fpsAcc = 0;
+      fpsFrames = 0;
+      if (fps < 26 && quality < 3) degrade();
+    }
   }
   loop();
   if (onReady) onReady();
