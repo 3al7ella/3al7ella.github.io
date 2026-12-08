@@ -641,6 +641,11 @@ export function renderView() {
   if (view === 'settings') document.getElementById('view-settings').innerHTML = renderSettings();
   if (view === 'office') renderOfficeSide();
   document.getElementById('brand-sub').textContent = S.get().settings.companyName + ' · مكتب افتراضي';
+  const intro = document.getElementById('intro-banner');
+  if (intro) {
+    const hidden = localStorage.getItem('alhella.office.intro.v1') === '1';
+    intro.style.display = hidden || perm.mode === 'client' ? 'none' : 'flex';
+  }
 }
 
 export function currentView() { return S.getUI().view; }

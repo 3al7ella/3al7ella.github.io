@@ -122,6 +122,7 @@ function bind() {
       case 'clear-filters': S.setUI({ filters: { dept: '', person: '', project: '' } }); break;
       case 'focus-dept': focusDept(id); break;
       case 'cam-reset': if (office) office.resetCamera(); break;
+      case 'dismiss-intro': localStorage.setItem('alhella.office.intro.v1', '1'); UI.renderView(); break;
       case 'export': exportData(); break;
       case 'import': importData(); break;
       case 'remove-demo': {
