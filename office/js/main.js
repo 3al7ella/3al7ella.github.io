@@ -1,4 +1,4 @@
-/* تشغيل التطبيق: الربط بين البيانات والواجهة والمكتب ثلاثي الأبعاد. */
+/* تشغيل التطبيق: الربط بين البيانات والواجهة والمطبخ ثلاثي الأبعاد. */
 
 import * as S from './store.js';
 import * as UI from './ui.js';
@@ -97,7 +97,7 @@ function bind() {
       case 'new-person': UI.openPersonForm(null); break;
       case 'edit-person': UI.openPersonForm(id); break;
       case 'delete-person': {
-        if (confirm('تحذف الشخص ده من المكتب؟')) { S.deletePerson(id); UI.closeModal(); UI.toast('اتحذف'); }
+        if (confirm('تحذف الشخص ده من المطبخ؟')) { S.deletePerson(id); UI.closeModal(); UI.toast('اتحذف'); }
         break;
       }
       case 'availability': openAvailability(id); break;

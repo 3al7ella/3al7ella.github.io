@@ -143,7 +143,7 @@ export function renderOfficeSide() {
       '<button class="btn btn-sm" style="margin-top:10px" data-act="nav" data-view="today">افتح لوحة اليوم</button>' +
     '</div>' +
     '<div class="card">' +
-      '<div class="section-head"><h2>شكل المكتب</h2></div>' +
+      '<div class="section-head"><h2>شكل المطبخ</h2></div>' +
       '<div class="field"><label for="office-layout">توزيع الأقسام</label>' +
         '<select id="office-layout" data-act="layout">' +
           ['wide:صف واحد', 'compact:صفّين', 'circle:دايرة'].map((o) => {
@@ -155,7 +155,7 @@ export function renderOfficeSide() {
         '<div class="field" style="flex:1"><label for="floor-color">لون الأرضية</label><input type="color" id="floor-color" data-act="floor" value="' + esc(state.settings.floorColor) + '"></div>' +
         '<div class="field" style="flex:1"><label for="wall-color">لون الحوائط</label><input type="color" id="wall-color" data-act="wall" value="' + esc(state.settings.wallColor) + '"></div>' +
       '</div>' +
-      '<p class="small muted">الضغط على أي شخص يفتح بطاقته. اسحب بالماوس أو بإصبعك للفّ حول المكتب.</p>' +
+      '<p class="small muted">الضغط على أي شخص يفتح بطاقته. اسحب بالماوس أو بإصبعك للفّ حول المطبخ.</p>' +
     '</div>';
 }
 
@@ -261,7 +261,7 @@ function renderTasks() {
   }).join('');
 
   const head = '<div class="section-head"><h2>المهام</h2><span class="sub">' +
-    (perm.mode === 'owner' ? 'كل شغل المكتب' : perm.mode === 'team' ? 'شغلك المسند إليك بس' : 'مشروع العميل فقط') +
+    (perm.mode === 'owner' ? 'كل شغل المطبخ' : perm.mode === 'team' ? 'شغلك المسند إليك بس' : 'مشروع العميل فقط') +
     '</span></div>';
 
   return head + filterBar + '<div class="board">' + cols + '</div>';
@@ -370,11 +370,11 @@ function renderSettings() {
       '<span class="switch-off" aria-hidden="true"></span>' +
     '</div>').join('');
 
-  return '<div class="section-head"><h2>الإعدادات</h2><span class="sub">تعديل المكتب والفريق والبيانات</span></div>' +
+  return '<div class="section-head"><h2>الإعدادات</h2><span class="sub">تعديل المطبخ والفريق والبيانات</span></div>' +
     '<div class="banner"><span>🔒</span><div><strong>الصلاحيات:</strong> المالك بس بيعدّل الإعدادات والفريق والأقسام. الفريق بيشوف ويحرّك شغله. العميل بيشوف مشروعه ومخرجاته بس. جرّب التبديل من قائمة «أنا» فوق.</div></div>' +
     '<div class="settings-grid">' +
 
-      '<div class="card"><div class="section-head"><h2>المكتب</h2></div>' +
+      '<div class="card"><div class="section-head"><h2>المطبخ</h2></div>' +
         '<div class="field"><label for="company-name">اسم الشركة</label><input id="company-name" data-act="company-name" value="' + esc(st.companyName) + '"></div>' +
         '<div class="switch"><input type="checkbox" id="show-leads" data-act="show-leads"' + (st.showLeads ? ' checked' : '') + '><label for="show-leads">إظهار قسم العملاء المحتملين</label></div>' +
         '<div class="field" style="margin-top:10px"><label for="layout-2">توزيع الأقسام في 3D</label>' +
@@ -655,7 +655,7 @@ export function renderView() {
   if (view === 'leads') document.getElementById('view-leads').innerHTML = renderLeads();
   if (view === 'settings') document.getElementById('view-settings').innerHTML = renderSettings();
   if (view === 'office') renderOfficeSide();
-  document.getElementById('brand-sub').textContent = S.get().settings.companyName + ' · مكتب افتراضي';
+  document.getElementById('brand-sub').textContent = S.get().settings.companyName + ' · مطبخ افتراضي';
   const intro = document.getElementById('intro-banner');
   if (intro) {
     const hidden = localStorage.getItem('alhella.office.intro.v1') === '1';
