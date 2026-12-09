@@ -1,0 +1,73 @@
+/* ع الحلة — clean, fast storefront refresh */
+:root{--red:#c83224;--red2:#a9231b;--cream:#fffaf4;--cream2:#f5e8d8;--ink:#302219;--brown:#71351d;--mute:#806c5d;--sh:0 3px 14px rgba(73,43,24,.07)}
+html{scroll-behavior:smooth}
+body{background:#fffaf5;color:#302219}
+.top{padding:10px 16px 12px;background:#fffaf4;border-bottom:1px solid #f0e1d0}
+.toprow .logo{width:68px;height:68px;border:2px solid #e7a24b;box-shadow:none}
+.brand b{font-size:25px;box-shadow:none;transform:none;clip-path:none;border-radius:12px;padding:3px 14px 1px}
+.brand small{font-size:17px;margin-top:4px}
+.brand .sw{height:9px}
+.xmas-hero{display:none!important}
+.xmas-baubles{display:none!important}
+.wrap{max-width:600px}
+.search{margin:0 0 8px;padding:9px 14px;background:#fffaf5;box-shadow:none}
+.search input{border:1px solid #ead9c7;border-radius:14px;background:#fff;box-shadow:none;padding-top:11px;padding-bottom:11px}
+.notice{margin:10px 14px 0}
+.story-area{margin:10px 14px 12px;padding:10px 12px;background:#fff;border:1px solid #f0dfce;border-radius:16px;box-shadow:var(--sh)}
+.story-heading b{font-size:20px;color:#78351d}
+.bagstrip{gap:10px}
+.bagc{flex-basis:88px}
+.bagc .bimg{width:72px;height:72px;box-shadow:none}
+.bagc b{font-size:12px;min-height:32px}
+#vHome{display:flex;flex-direction:column;gap:0}
+#menu{order:1;margin-top:12px}
+#packs{order:2}
+#howto{order:3}
+#offers{order:4}
+#specialRequestCard{order:5}
+#reviews{order:6}
+#vHome>section.sec:not(#menu):not(#packs):not(#howto):not(#offers):not(#reviews){order:7}
+#vHome>footer{order:9}
+.sec{padding:0 14px;margin-top:18px}
+.sech{align-items:center;margin-bottom:10px}
+.sech h2{font-size:23px;color:#71351d}
+.order-rule{border-radius:12px;background:#fff3df;border:1px solid #f1d8b8;color:#75401f;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:10px}
+.cats{gap:10px}
+.cat{border-radius:16px;box-shadow:0 2px 9px rgba(65,37,20,.08);overflow:hidden}
+.cat .ph{height:104px}
+.cat .cp{padding:0 9px 11px}
+.cat .ttl{font-size:24px;margin-top:-23px;border-radius:9px;clip-path:none;transform:none;filter:none;box-shadow:0 2px 5px #0001}
+.cat .s1{font-size:13px;margin-top:7px}
+.cat .s2{font-size:11.5px}
+.cat .go{padding-top:8px}
+.cat .go span{font-size:12px;padding:4px 7px 4px 12px}
+.quick-title{font-size:13px;font-weight:900;color:#80634d;margin:14px 2px 6px}
+.quick-cats{gap:8px;margin-top:8px}
+.quick-cat{min-height:46px;padding:9px;border-radius:12px;box-shadow:none;background:#fff;border-color:#eadbca;font-size:13px}
+.withyou{margin-top:12px}
+.wapill{border-radius:13px;box-shadow:none;padding:7px}
+.withyou p{font-size:16px}
+.packcard,.again,.cg,.bx{box-shadow:var(--sh)}
+.packcard{border-radius:15px}
+.pack-head{padding:10px}
+.pack-img{width:44px;height:44px}
+.pack-add{border-radius:9px}
+.steps>div{border-radius:13px}
+.folders{gap:14px}
+.fold{border-radius:15px;box-shadow:var(--sh)}
+.fold .fh{border-radius:15px 15px 0 0}
+.crow{padding:9px 10px}
+.crow img,.crow .cim{width:50px;height:50px;border-radius:11px}
+.crow .pr{font-size:16px}
+.ln{border-radius:14px;background:#fff}
+.btn,.step button{touch-action:manipulation}
+.nav{box-shadow:0 -2px 10px rgba(30,20,12,.09)}
+@media(max-width:390px){
+ .toprow .logo{width:60px;height:60px}
+ .brand b{font-size:22px}
+ .brand small{font-size:15px}
+ .cat .ph{height:92px}
+ .cat .ttl{font-size:22px}
+ .cat .s1{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
