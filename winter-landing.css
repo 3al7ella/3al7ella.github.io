@@ -90,3 +90,63 @@
 }
 
 @media (prefers-reduced-motion:reduce){.wl *{transition:none!important;animation:none!important}}
+
+/* ===== ثيم الكريسماس على صفحة الرئيسية كلها =====
+   CSS بس: نفس المحتوى ونفس الترتيب ونفس الأرقام.
+   الخلفية الدافية + لمسات حمرا ودهبي + زينة نور تحت عناوين الأقسام. */
+body.xmas{
+  background:
+    radial-gradient(ellipse at 84% -6%,rgba(255,196,120,.20),transparent 44%),
+    radial-gradient(ellipse at 10% 12%,rgba(181,22,30,.22),transparent 40%),
+    linear-gradient(180deg,#5c3218 0%,#4a2511 45%,#331808 100%);
+  background-attachment:fixed;
+}
+body.xmas::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 46px),
+    repeating-linear-gradient(88deg,rgba(255,220,170,.05) 0 1px,transparent 1px 23px);
+}
+body.xmas .wrap,body.xmas main,body.xmas #vHome{position:relative;z-index:1}
+
+/* عناوين الأقسام: دهبي + زينة نور تحتها */
+body.xmas .sech h2{color:#ffe9c7;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+body.xmas .sech a,body.xmas .sech button{color:#ffb38a}
+body.xmas .sech h2::after{
+  content:"";display:block;height:16px;margin-top:7px;width:100%;max-width:240px;
+  background:
+    radial-gradient(circle at 8px 8px,#ffd76e 0 3px,transparent 3.8px),
+    radial-gradient(circle at 36px 11px,#ff6b5e 0 3px,transparent 3.8px),
+    radial-gradient(circle at 64px 8px,#8ee08a 0 3px,transparent 3.8px),
+    radial-gradient(circle at 92px 11px,#ffd76e 0 3px,transparent 3.8px);
+  background-size:120px 16px;background-repeat:repeat-x;
+  filter:drop-shadow(0 0 6px rgba(255,214,110,.7));opacity:.9;
+}
+body.xmas .quick-title{color:#ffe0b8}
+body.xmas .story-heading b{color:#ffd98a}
+body.xmas .story-heading span{color:#eecba4}
+body.xmas .withyou p{color:#ffe9c7}
+body.xmas .withyou p:after{background:#ffd76e}
+
+/* البحث: شريط دافي بدل الأبيض */
+body.xmas .search{background:linear-gradient(180deg,rgba(70,35,15,.97),rgba(51,24,8,.97));box-shadow:0 8px 20px rgba(0,0,0,.45)}
+body.xmas .search input{background:#fff8ec;border-color:#f0d9b5;color:#3a2416}
+body.xmas .search svg{stroke:#b5161e}
+
+/* كروت المحتوى: كريمي دافي وحرف دهبي */
+body.xmas .story-area{background:linear-gradient(180deg,#fff9f1,#ffeada);border-color:#f2c98f;box-shadow:0 14px 30px -18px #000000aa}
+body.xmas .packcard{border-color:#f2c98f;box-shadow:0 14px 30px -18px #000000aa}
+body.xmas .steps div{background:#fff8ec;border:1px solid #f0d9b5;box-shadow:0 10px 22px -16px #000000aa}
+body.xmas .order-rule{background:#fff3df;border-color:#eabf86;color:#7a3d18}
+body.xmas .special-request{background:linear-gradient(135deg,#fff8ed,#ffeede);border-color:#f0cfa4}
+body.xmas .quick-cats a{background:#fff8ec;border-color:#f0d9b5}
+body.xmas .folder,body.xmas .folders > *{box-shadow:0 14px 30px -18px #000000aa}
+
+/* القاعدة: خلفية كريمي أو أبيض = نص بني غامق. الخلفية الغامقة = دهبي أو كريمي. */
+body.xmas .fold .fh{color:#4a2412;background:linear-gradient(180deg,#fff3df,#ffe8cd)}
+body.xmas .fold .fh small{color:#8a6a55}
+body.xmas .fold.f-bride .fh{color:#fff;background:linear-gradient(135deg,#b5161e,#7a0d12)}
+body.xmas .fold.f-cheap .fh{color:#fff;background:linear-gradient(135deg,#d9381e,#b3261a)}
+body.xmas .fold.f-box .fh{color:#fff;background:linear-gradient(135deg,#f05a1a,#e83904)}
+body.xmas .fold.f-bride .fh small,body.xmas .fold.f-cheap .fh small,body.xmas .fold.f-box .fh small{color:#ffe08a}
+body.xmas .trust div,body.xmas .steps div,body.xmas .packcard,body.xmas .story-area{color:var(--ink)}
