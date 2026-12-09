@@ -1,0 +1,206 @@
+/* كريسماس — ع الحلة (شجرة وزينة واضحة، من غير ما يتغير الهيكل أو الأسعار أو الطلب)
+   ملف مستقل قابل للفصل: لو اتحذف اللينك من index.html الموقع يرجع زي ما هو. */
+
+body.xmas{--xmas-red:#C6202A;--xmas-red2:#8E1F17;--xmas-gold:#E9C46A;--xmas-gold2:#F7DFA5;--xmas-green:#1F6B3B;--xmas-green2:#0D2B1B;
+  background:radial-gradient(120% 55% at 50% 0%, #17553A 0%, #0D3322 48%, #08251A 100%) fixed #08251A;}
+body.xmas .sech h2,body.xmas .gtitle{color:#FFE9B8}
+body.xmas .sech .muted,body.xmas .sech span{color:#CFE3D5}
+
+/* ===== بانر الشجرة ===== */
+.xmas-hero{
+  position:relative;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:58px 12px 0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.10), transparent 55%),
+    radial-gradient(circle at 18% 82%, rgba(233,196,106,.16), transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(198,32,42,.30), transparent 45%),
+    linear-gradient(180deg,#17553a 0%, #103f2a 55%, #0B2A1B 100%);
+  border-bottom:1px solid rgba(233,196,106,.55);
+  box-shadow:inset 0 -18px 26px -18px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.xmas-hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;z-index:2;
+  background:radial-gradient(circle at 12px 12px, #fff 9px, rgba(255,255,255,0) 10px) repeat-x;
+  background-size:24px 12px;opacity:.85;
+}
+/* سلك اللمبات على حرف البانر */
+.xmas-garland{
+  position:absolute;left:0;right:0;top:0;height:16px;z-index:1;
+  background-image:
+    linear-gradient(to bottom, rgba(233,196,106,.85), rgba(233,196,106,0) 72%),
+    radial-gradient(circle at 8px 8px, #FFE7B0 2.6px, rgba(255,231,176,.55) 4.6px, transparent 5.8px),
+    radial-gradient(circle at 8px 8px, #FF8A7E 2.6px, rgba(255,138,126,.5) 4.6px, transparent 5.8px),
+    radial-gradient(circle at 8px 8px, #8FE7AE 2.6px, rgba(143,231,174,.45) 4.6px, transparent 5.8px),
+    radial-gradient(circle at 8px 8px, #FFD75E 2.4px, rgba(255,215,94,.45) 4.4px, transparent 5.6px);
+  background-size:100% 1.5px, 52px 16px, 52px 16px, 52px 16px, 52px 16px;
+  background-position:0 0, 0 0, 13px 0, 26px 0, 39px 0;
+  background-repeat:repeat-x;
+  animation:xmas-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes xmas-twinkle{0%,100%{opacity:.95}50%{opacity:.55}}
+
+/* ===== الشجرة ===== */
+.xmas-tree{position:relative;width:160px;height:190px;flex:none;transform:scale(1.2);transform-origin:50% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.xmas-tree i{
+  position:absolute;left:50%;transform:translateX(-50%);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  background-image:
+    radial-gradient(circle at 50% 32%, #FFE9A8 2.4px, rgba(255,233,168,.55) 4.4px, transparent 5.4px),
+    radial-gradient(circle at 26% 88%, #FF9F94 2.2px, rgba(255,159,148,.5) 4.2px, transparent 5.2px),
+    radial-gradient(circle at 74% 88%, #9FE7B8 2.2px, rgba(159,231,184,.45) 4.2px, transparent 5.2px),
+    linear-gradient(160deg,#39A06A,#1E6B44 58%,#12492E);
+  border-radius:4px;
+}
+.xmas-tree i:nth-of-type(1){top:10px;width:72px;height:62px}
+.xmas-tree i:nth-of-type(2){top:56px;width:112px;height:66px}
+.xmas-tree i:nth-of-type(3){top:108px;width:152px;height:58px}
+.xmas-tree::after{
+  content:"";position:absolute;left:50%;bottom:0;width:20px;height:18px;margin-left:-10px;
+  background:linear-gradient(180deg,#8A5427,#5B3416);border-radius:2px;
+}
+.xmas-tree b{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  color:#FFD75E;font-size:22px;line-height:1;
+  text-shadow:0 0 10px rgba(255,215,94,.95),0 0 18px rgba(255,215,94,.55);
+  animation:xmas-star 2.8s ease-in-out infinite;
+}
+@keyframes xmas-star{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+.xmas-tree span{
+  position:absolute;top:104px;left:0;right:0;z-index:3;text-align:center;
+  font-family:Lalezar,Cairo,sans-serif;font-size:22px;line-height:1;
+  color:#FFE9A8;
+  text-shadow:0 1px 0 #0B2A1B,0 0 6px rgba(11,42,27,.85),0 0 14px rgba(0,0,0,.5);
+}
+.xmas-tree u{
+  position:absolute;z-index:4;display:block;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%, #fff8, transparent 44%), linear-gradient(160deg,#E4403F,#8E1F17);
+  box-shadow:0 2px 5px rgba(0,0,0,.35), inset -1px -2px 3px rgba(0,0,0,.25);
+}
+.xmas-tree u:nth-of-type(1){left:50px;top:58px}
+.xmas-tree u:nth-of-type(2){right:35px;top:104px;width:9px;height:9px;background:radial-gradient(circle at 32% 30%, #fff9, transparent 44%), linear-gradient(160deg,#F7DFA5,#C79A2E)}
+.xmas-tree u:nth-of-type(3){left:19px;top:146px;width:12px;height:12px}
+.xmas-tree u:nth-of-type(4){right:23px;top:140px;width:10px;height:10px;background:radial-gradient(circle at 32% 30%, #fff9, transparent 44%), linear-gradient(160deg,#F7DFA5,#C79A2E)}
+
+/* ===== الهيدر: دفء ذهبي + كرات زينة صغيرة ===== */
+body.xmas .top{
+  background:
+    radial-gradient(120% 90% at 50% -30%, rgba(233,196,106,.28), transparent 62%),
+    linear-gradient(180deg,#FFF6EA,#FBEBD6);
+  border-bottom:1px solid #E8C58F;
+}
+body.xmas .top::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--xmas-gold),var(--xmas-red),var(--xmas-gold),transparent);
+  opacity:.5;
+}
+body.xmas .brand b{box-shadow:0 4px 0 #A8200F, 0 0 0 2px rgba(233,196,106,.5)}
+body.xmas .toprow .logo{
+  border-color:var(--xmas-gold);
+  box-shadow:0 6px 16px rgba(198,32,42,.18), 0 0 0 3px rgba(255,255,255,.7) inset;
+}
+.xmas-baubles{position:absolute;top:-6px;inset-inline-end:2px;display:flex;gap:5px;z-index:2;pointer-events:none}
+.xmas-baubles i{
+  display:block;width:11px;height:11px;border-radius:50%;position:relative;margin-top:22px;
+  background:radial-gradient(circle at 32% 30%, #fff8, transparent 42%), linear-gradient(160deg,#E4403F,#8E1F17);
+  box-shadow:0 3px 6px rgba(142,31,23,.28), inset -1px -2px 3px rgba(0,0,0,.25);
+}
+.xmas-baubles i:nth-child(2){
+  width:8px;height:8px;margin-top:15px;
+  background:radial-gradient(circle at 32% 30%, #fff9, transparent 42%), linear-gradient(160deg,#F7DFA5,#C79A2E);
+  box-shadow:0 3px 6px rgba(142,31,23,.22), inset -1px -2px 3px rgba(0,0,0,.18);
+}
+.xmas-baubles i::before{
+  content:"";position:absolute;left:50%;top:-22px;width:1px;height:22px;
+  background:linear-gradient(to bottom, rgba(233,196,106,.15), rgba(233,196,106,.85));
+}
+.xmas-baubles i:nth-child(2)::before{top:-15px;height:15px}
+.xmas-baubles i::after{
+  content:"";position:absolute;left:50%;top:-3px;width:4px;height:4px;margin-left:-2px;border-radius:1px;
+  background:linear-gradient(140deg,#F7DFA5,#C79A2E);
+}
+
+/* ===== البحث الثابت ===== */
+body.xmas .search{box-shadow:0 5px 14px rgba(90,40,15,.10), inset 0 2px 0 rgba(233,196,106,.5)}
+
+/* ===== عناوين الأقسام ===== */
+body.xmas .gtitle, body.xmas h2{color:var(--xmas-red2)}
+body.xmas .gtitle::after{
+  content:"";display:block;width:44px;height:3px;margin-top:4px;border-radius:3px;
+  background:linear-gradient(90deg,var(--xmas-gold),var(--xmas-red));
+}
+
+/* ===== كارت عرض اليوم: إطار ذهبي ونجمة ===== */
+body.xmas .daily-offer{
+  position:relative;
+  border:1px solid rgba(233,196,106,.85)!important;
+  box-shadow:0 10px 26px rgba(142,31,23,.13), 0 0 0 3px rgba(255,255,255,.55) inset!important;
+}
+body.xmas .daily-offer::before{
+  content:"★";
+  position:absolute;top:-12px;inset-inline-start:14px;
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:#8E1F17;
+  background:linear-gradient(140deg,#FFF6E4,#F3D9A6);
+  border:1px solid rgba(233,196,106,.9);
+  box-shadow:0 3px 8px rgba(142,31,23,.18);
+  z-index:2;
+}
+
+/* ===== كروت الأقسام: إطار ذهبي وشريط أحمر ===== */
+body.xmas .cat{
+  box-shadow:0 14px 30px rgba(0,0,0,.42), 0 0 0 2px rgba(233,196,106,.7) inset, 0 0 0 1px rgba(0,0,0,.25);
+}
+body.xmas .cat::after{
+  content:"";position:absolute;top:0;inset-inline-start:0;width:46px;height:46px;z-index:3;pointer-events:none;
+  background:linear-gradient(135deg,var(--xmas-red) 49%,rgba(233,196,106,.95) 49%,rgba(233,196,106,.95) 52%,rgba(0,0,0,0) 52%);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+body.xmas .quick-cat{border-color:rgba(233,196,106,.8);background:#FFF6E6;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+body.xmas .search{background:rgba(255,246,230,.96);box-shadow:0 6px 16px rgba(0,0,0,.3), inset 0 2px 0 rgba(233,196,106,.6)}
+
+/* ===== الشريط السفلي وأزرار الإضافة ===== */
+body.xmas .nav{background:linear-gradient(180deg,#123D29,#0A2A1C);box-shadow:0 -8px 22px rgba(0,0,0,.45), inset 0 2px 0 rgba(233,196,106,.8)}
+body.xmas .add, body.xmas .addbtn{
+  box-shadow:0 3px 0 rgba(168,32,15,.35), 0 0 0 1px rgba(233,196,106,.45);
+}
+
+/* ===== ومضة برق عند الدخول (مرة واحدة، CSS بس) ===== */
+.xmas-flash{
+  position:fixed;inset:0;z-index:90;pointer-events:none;
+  background:radial-gradient(circle at 50% 0%, #ffffff 0%, #E6F0FF 35%, rgba(230,240,255,0) 72%);
+  opacity:0;animation:xmas-flash .8s ease-out 1 both;
+}
+@keyframes xmas-flash{
+  0%{opacity:0} 6%{opacity:.9} 12%{opacity:.08} 20%{opacity:.75} 28%{opacity:.05} 38%{opacity:.45} 55%{opacity:0} 100%{opacity:0}
+}
+@media (prefers-reduced-motion: reduce){ .xmas-flash{display:none} }
+
+/* ===== تلج خفيف (طبقة زينة فقط) ===== */
+.xmas-snow{
+  position:fixed;inset:0;z-index:60;pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.85) 1.4px, transparent 1.9px),
+    radial-gradient(circle, rgba(255,255,255,.6) 1.1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,255,255,.7) 1.6px, transparent 2.1px);
+  background-size:120px 120px, 190px 190px, 260px 260px;
+  background-position:0 -40px, 60px -120px, 140px -200px;
+  animation:xmas-fall 22s linear infinite;
+  opacity:.5;
+}
+@keyframes xmas-fall{
+  from{background-position:0 -40px, 60px -120px, 140px -200px}
+  to{background-position:0 480px, 60px 380px, 140px 320px}
+}
+@media (prefers-reduced-motion: reduce){
+  .xmas-snow{animation:none;opacity:.3}
+  .xmas-garland{animation:none}
+  .xmas-tree b{animation:none}
+}
+
+/* legibility on dark page */
+body.xmas .quick-title{color:#F6E3B4}
+body.xmas .withyou p{color:#F6E3B4}
+body.xmas .withyou p::after{background:linear-gradient(90deg,rgba(233,196,106,0),#E9C46A,rgba(233,196,106,0))}
+body.xmas .pack-total,body.xmas .pack-row span{color:inherit}
