@@ -372,3 +372,50 @@ body.xmas .xmas-tree u:nth-of-type(4){right:28px;top:155px}
 @media(max-width:420px){
   body.xmas .xmas-tree{transform:scale(.91)}
 }
+
+
+/* Site-wide visual polish — appearance only */
+body.xmas{
+ background:radial-gradient(ellipse at 50% 0%,rgba(217,56,30,.045),transparent 34%),linear-gradient(180deg,#fffaf3 0%,#f8eddf 48%,#fff9f1 100%) fixed!important;
+ color:#302017;
+}
+body.xmas .wrap{max-width:620px}
+body.xmas .top{padding:15px 16px 18px;background:linear-gradient(145deg,#fffaf2,#f7e8d5);border-bottom:1px solid #ead5bb}
+body.xmas .toprow{gap:13px}
+body.xmas .toprow .logo{width:84px;height:84px;border-width:2px;padding:3px;box-shadow:0 5px 16px rgba(119,65,24,.14),0 0 0 4px rgba(255,255,255,.7)}
+body.xmas .brand b{font-size:30px;box-shadow:0 3px 0 #a8200f}
+body.xmas .brand small{font-size:19px;color:#78401f}
+body.xmas .search{background:rgba(255,250,243,.96);border-bottom:1px solid rgba(224,198,166,.5);padding-top:10px;padding-bottom:10px;backdrop-filter:blur(12px)}
+body.xmas .search input{border:1px solid #e8d4bd;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(83,48,25,.07)}
+body.xmas .sec{margin-top:25px}
+body.xmas .sech{margin-bottom:14px}
+body.xmas .sech h2,body.xmas .gtitle{color:#71351d;text-shadow:none;letter-spacing:0}
+body.xmas .sech h2{font-size:28px}
+body.xmas .cats{gap:13px}
+body.xmas .cat{border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(79,43,21,.12),0 0 0 1px rgba(255,255,255,.65) inset;transition:transform .18s ease,box-shadow .18s ease}
+body.xmas .cat .ph{height:130px}
+body.xmas .cat .cp{padding-bottom:15px}
+body.xmas .cat .ttl{border-radius:12px;filter:drop-shadow(0 3px 5px rgba(65,31,13,.12))}
+body.xmas .quick-cat{background:#fffaf3;border:1px solid #ead7c0;box-shadow:0 4px 12px rgba(83,48,25,.055)}
+body.xmas .again,body.xmas .cg,body.xmas .rv,body.xmas .stile,body.xmas .trust div,body.xmas .steps div,body.xmas .wacard{box-shadow:0 7px 20px rgba(83,48,25,.085)}
+body.xmas .again,body.xmas .cg,body.xmas .rv,body.xmas .stile{border:1px solid rgba(222,197,169,.55)}
+body.xmas .notice{box-shadow:0 4px 12px rgba(105,73,22,.06);border-radius:16px}
+body.xmas .quick-cats{gap:11px}
+body.xmas .trust{gap:9px}
+body.xmas .trust div,body.xmas .steps div{border:1px solid #efe1d0;border-radius:17px;background:#fffdf9}
+body.xmas .wacard,body.xmas .wapill{background:linear-gradient(135deg,#df3b24,#b9231b);box-shadow:0 7px 16px rgba(185,35,27,.2)}
+body.xmas .rv{border-radius:18px}
+body.xmas .rv p{color:#67351e}
+body.xmas .stile{border-radius:18px}
+body.xmas .fold{border-radius:0 20px 20px 20px;box-shadow:0 8px 22px rgba(83,48,25,.09)}
+body.xmas .fold .fh{border-radius:0 20px 0 0}
+body.xmas .cg{border-radius:18px}
+body.xmas .cgh{background:#fff1e3}
+body.xmas .crow{border-bottom-color:#f0e4d7}
+body.xmas .nav{background:linear-gradient(180deg,#542b19,#3c2015);box-shadow:0 -5px 20px rgba(53,29,17,.17),inset 0 1px rgba(255,224,184,.15);padding-top:9px}
+body.xmas .nav .badge{border-color:#542b19}
+body.xmas button,body.xmas a{-webkit-tap-highlight-color:transparent}
+body.xmas button:focus-visible,body.xmas a:focus-visible{outline:3px solid rgba(217,56,30,.35);outline-offset:3px}
+@media(hover:hover){body.xmas .cat:hover,body.xmas .stile:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(79,43,21,.16)}}
+@media(max-width:380px){body.xmas .toprow .logo{width:72px;height:72px}body.xmas .brand b{font-size:27px}body.xmas .brand small{font-size:17px}body.xmas .cat .ph{height:112px}body.xmas .sec{padding-left:13px;padding-right:13px}}
+@media(prefers-reduced-motion:reduce){body.xmas .cat,body.xmas .stile{transition:none}}
