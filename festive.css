@@ -312,3 +312,63 @@ body.xmas .xmas-flash{display:none!important}
   body.xmas .xmas-garland{animation:none}
   body.xmas .xmas-snow{animation:none}
 }
+
+
+/* ===== Fir tree: fuller, organic layered evergreen silhouette ===== */
+body.xmas .xmas-tree{
+  width:190px;height:205px;transform:scale(1);
+  filter:drop-shadow(0 13px 13px rgba(0,0,0,.38));
+}
+body.xmas .xmas-tree i{
+  background:
+    repeating-linear-gradient(164deg,rgba(255,255,255,.045) 0 2px,transparent 2px 6px),
+    radial-gradient(ellipse at 50% 12%,rgba(164,224,168,.38),transparent 58%),
+    linear-gradient(105deg,#0d482d 0%,#267448 36%,#155432 68%,#0a3924 100%);
+  border-radius:0;
+  clip-path:polygon(
+    50% 0,56% 9%,61% 7%,63% 16%,71% 13%,70% 22%,
+    82% 20%,77% 29%,91% 29%,84% 37%,100% 40%,
+    89% 48%,96% 53%,82% 56%,91% 65%,76% 66%,
+    84% 76%,67% 75%,73% 88%,58% 83%,50% 100%,
+    42% 84%,27% 89%,33% 76%,16% 78%,24% 66%,
+    9% 66%,18% 55%,3% 53%,12% 45%,0 40%,
+    16% 36%,8% 28%,23% 29%,18% 20%,31% 22%,
+    29% 13%,39% 16%,43% 7%
+  );
+  filter:drop-shadow(0 2px 1px rgba(3,25,14,.35));
+}
+body.xmas .xmas-tree i:nth-of-type(1){
+  top:13px;width:88px;height:78px;z-index:3;
+}
+body.xmas .xmas-tree i:nth-of-type(2){
+  top:52px;width:139px;height:96px;z-index:2;
+}
+body.xmas .xmas-tree i:nth-of-type(3){
+  top:99px;width:190px;height:99px;z-index:1;
+}
+body.xmas .xmas-tree::before{
+  content:"";position:absolute;z-index:4;left:50%;top:42px;
+  width:150px;height:125px;transform:translateX(-50%);
+  background:
+    radial-gradient(circle at 22% 26%,#ffe5a0 0 2px,rgba(255,229,160,.5) 3px,transparent 6px),
+    radial-gradient(circle at 73% 37%,#ff8d83 0 2px,rgba(255,141,131,.4) 3px,transparent 6px),
+    radial-gradient(circle at 42% 62%,#ffe5a0 0 2px,rgba(255,229,160,.5) 3px,transparent 6px),
+    radial-gradient(circle at 82% 76%,#a8edbd 0 2px,rgba(168,237,189,.4) 3px,transparent 6px),
+    radial-gradient(circle at 13% 83%,#ff8d83 0 2px,rgba(255,141,131,.4) 3px,transparent 6px);
+  pointer-events:none;
+}
+body.xmas .xmas-tree::after{
+  z-index:0;bottom:0;width:18px;height:21px;
+  background:linear-gradient(90deg,#56351e,#98633a 48%,#56351e);
+  border-radius:1px;
+}
+body.xmas .xmas-tree b{z-index:5;top:-2px;font-size:25px}
+body.xmas .xmas-tree span{z-index:6;top:109px;font-size:19px}
+body.xmas .xmas-tree u{z-index:7}
+body.xmas .xmas-tree u:nth-of-type(1){left:54px;top:65px}
+body.xmas .xmas-tree u:nth-of-type(2){right:43px;top:105px}
+body.xmas .xmas-tree u:nth-of-type(3){left:25px;top:151px}
+body.xmas .xmas-tree u:nth-of-type(4){right:28px;top:155px}
+@media(max-width:420px){
+  body.xmas .xmas-tree{transform:scale(.91)}
+}
