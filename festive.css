@@ -204,3 +204,111 @@ body.xmas .quick-title{color:#F6E3B4}
 body.xmas .withyou p{color:#F6E3B4}
 body.xmas .withyou p::after{background:linear-gradient(90deg,rgba(233,196,106,0),#E9C46A,rgba(233,196,106,0))}
 body.xmas .pack-total,body.xmas .pack-row span{color:inherit}
+
+
+/* ===== Christmas visual refinement — appearance only ===== */
+body.xmas{
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(36,105,69,.34), transparent 48%),
+    linear-gradient(180deg,#09291d 0%,#071f17 100%) fixed #071f17;
+}
+body.xmas .xmas-hero{
+  min-height:226px;
+  padding:32px 12px 18px;
+  align-items:flex-end;
+  background:
+    radial-gradient(ellipse at 50% 88%,rgba(238,198,111,.17),transparent 36%),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.11),transparent 58%),
+    linear-gradient(145deg,#174d35 0%,#0d3826 52%,#09291d 100%);
+  border-bottom:1px solid rgba(237,202,133,.48);
+  box-shadow:inset 0 1px rgba(255,255,255,.08),inset 0 -22px 35px -28px #000;
+}
+body.xmas .xmas-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;
+  background:
+    radial-gradient(circle at 12% 28%,#f8e7bd 0 1px,transparent 2px),
+    radial-gradient(circle at 83% 20%,#f8e7bd 0 1px,transparent 2px),
+    radial-gradient(circle at 23% 72%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 91% 68%,#fff 0 1px,transparent 2px);
+  background-size:83px 71px,109px 97px,137px 113px,157px 131px;
+}
+body.xmas .xmas-garland{
+  top:0;height:25px;opacity:.95;
+  background-image:
+    linear-gradient(to bottom,rgba(236,198,117,.85),transparent 75%),
+    radial-gradient(circle at 8px 9px,#fff2c9 2.5px,rgba(255,224,151,.42) 5px,transparent 7px),
+    radial-gradient(circle at 8px 9px,#ff8b82 2.3px,rgba(255,139,130,.35) 5px,transparent 7px),
+    radial-gradient(circle at 8px 9px,#a6edbd 2.3px,rgba(166,237,189,.32) 5px,transparent 7px);
+  background-size:100% 1px,58px 22px,58px 22px,58px 22px;
+  background-position:0 0,0 0,19px 0,38px 0;
+}
+body.xmas .xmas-tree{
+  width:174px;height:190px;transform:scale(1.02);
+  filter:drop-shadow(0 12px 15px rgba(0,0,0,.42)) drop-shadow(0 0 18px rgba(242,204,125,.12));
+}
+body.xmas .xmas-tree i{
+  background-image:
+    radial-gradient(ellipse at 50% 8%,rgba(171,238,186,.42),transparent 42%),
+    radial-gradient(circle at 50% 32%,#ffe9a8 2px,rgba(255,233,168,.45) 4px,transparent 5px),
+    radial-gradient(circle at 26% 88%,#ff9f94 2px,rgba(255,159,148,.4) 4px,transparent 5px),
+    radial-gradient(circle at 74% 88%,#9fe7b8 2px,rgba(159,231,184,.35) 4px,transparent 5px),
+    linear-gradient(155deg,#55ad78 0%,#28784e 42%,#145333 100%);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));
+}
+body.xmas .xmas-tree i:nth-of-type(1){top:12px;width:76px;height:64px}
+body.xmas .xmas-tree i:nth-of-type(2){top:56px;width:120px;height:72px}
+body.xmas .xmas-tree i:nth-of-type(3){top:108px;width:164px;height:62px}
+body.xmas .xmas-tree::before{
+  content:"";position:absolute;z-index:2;left:50%;top:43px;width:116px;height:96px;
+  transform:translateX(-50%);
+  background:
+    radial-gradient(ellipse at 50% 15%,transparent 55%,rgba(255,220,145,.9) 57%,transparent 60%),
+    radial-gradient(ellipse at 50% 49%,transparent 57%,rgba(255,220,145,.85) 59%,transparent 62%),
+    radial-gradient(ellipse at 50% 83%,transparent 58%,rgba(255,220,145,.8) 60%,transparent 63%);
+  pointer-events:none;opacity:.9;
+}
+body.xmas .xmas-tree b{
+  top:-4px;font-size:27px;color:#ffe29a;
+  text-shadow:0 0 5px #fff1bd,0 0 13px rgba(255,213,104,.95),0 0 27px rgba(255,190,69,.55);
+}
+body.xmas .xmas-tree span{
+  top:105px;font-size:20px;letter-spacing:.2px;
+  color:#fff0c6;text-shadow:0 2px 3px #0a2b1d,0 0 12px rgba(0,0,0,.75);
+}
+body.xmas .xmas-tree u{
+  width:12px;height:12px;
+  box-shadow:0 0 0 2px rgba(255,240,202,.12),0 0 9px rgba(255,222,151,.45),0 3px 5px #092416;
+}
+body.xmas .xmas-tree u:nth-of-type(1){left:48px;top:59px}
+body.xmas .xmas-tree u:nth-of-type(2){right:35px;top:99px}
+body.xmas .xmas-tree u:nth-of-type(3){left:20px;top:145px}
+body.xmas .xmas-tree u:nth-of-type(4){right:22px;top:140px}
+body.xmas .top{
+  box-shadow:0 5px 22px rgba(0,0,0,.16);
+  background:linear-gradient(180deg,#fff9ef 0%,#f8ead7 100%);
+}
+body.xmas .toprow .logo{
+  border-color:#d7ad62;
+  box-shadow:0 0 0 3px rgba(255,255,255,.75),0 7px 18px rgba(119,65,24,.16);
+}
+body.xmas .brand b{box-shadow:0 3px 0 #a8200f,0 0 0 2px rgba(233,196,106,.4)}
+body.xmas .cat{
+  box-shadow:0 12px 24px rgba(0,0,0,.28),0 0 0 1px rgba(233,196,106,.52) inset;
+}
+body.xmas .xmas-snow{
+  position:absolute;top:80px;left:0;right:0;height:255px;bottom:auto;
+  opacity:.34;z-index:3;
+  background-size:150px 130px,220px 190px,290px 230px;
+  animation:xmas-fall 30s linear infinite;
+}
+body.xmas .xmas-flash{display:none!important}
+@media(max-width:420px){
+  body.xmas .xmas-hero{min-height:204px;padding-top:25px}
+  body.xmas .xmas-tree{transform:scale(.94)}
+  body.xmas .xmas-snow{height:235px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.xmas .xmas-tree b{animation:none}
+  body.xmas .xmas-garland{animation:none}
+  body.xmas .xmas-snow{animation:none}
+}
