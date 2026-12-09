@@ -432,7 +432,7 @@ body.xmas .xmas-snow{
     radial-gradient(circle,rgba(255,255,255,.78) 1.8px,transparent 2.6px),
     radial-gradient(circle,rgba(255,255,255,.65) 1px,transparent 1.8px),
     radial-gradient(circle,rgba(255,255,255,.8) 1.4px,transparent 2.1px);
-  background-size:125px 155px,205px 230px, eighty 80px,285px 310px;
+  background-size:125px 155px,205px 230px,80px 90px,285px 310px;
   background-position:10px -150px,70px -210px,30px -80px,150px -280px;
   animation:winter-snowfall 27s linear infinite;
   mix-blend-mode:screen;
