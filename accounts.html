@@ -209,7 +209,7 @@ const isPurchase=x=>!x.excluded&&(PURCHASE_CATEGORIES.includes(String(x.category
 function isCourierLabor(x){const n=String(x.name||"")+" "+String(x.worker||"");return x.kind==="order"||/مندوب/.test(n)||/w-(mohamed|marwan|old)/.test(n)}
 function currentLabor(){return collection("labor").filter(x=>!isCourierLabor(x))}
 const APPROVED_MONTHLY_RATES={"w-ummmohamed":4000,"w-maha":2500,"w-new1101":3000,"w-asmaa":1500,"w-haneen":1000};
-const APPROVED_DAILY_RATES={"w-hamza":150,"w-ummmohamed":133.33,"w-new1101":100,"w-maha":83.33,"w-asmaa":50,"w-haneen":33.33};
+const APPROVED_DAILY_RATES={"w-hamza":150,"w-ummmohamed":130,"w-new1101":100,"w-maha":100,"w-asmaa":50,"w-haneen":33.33};
 function approvedDailyRate(w){return APPROVED_DAILY_RATES[w.id]??(Number(w.rate)||0)}
 function renderStaffAttendance(){
  const sr=collection("staff").find(x=>x._id==="main"),workers=(sr?.workers||[]).filter(w=>w.active&&w.pay!=="order"),attendance=collection("attendance"),now=today(),month=$("laborMonth").value||now.slice(0,7),[yy,mm]=month.split("-").map(Number),count=new Date(yy,mm,0).getDate(),days=Array.from({length:count},(_,i)=>month+"-"+String(i+1).padStart(2,"0"));
