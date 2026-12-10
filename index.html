@@ -558,10 +558,6 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 <div class="notice" id="notice" hidden></div>
 <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على صنف.. ورق عنب، بانيه، ملوخية" autocomplete="off" enterkeyhint="search" aria-label="بحث"><button type="button" class="clr" id="qClr" hidden aria-label="مسح البحث">×</button></div>
 
-<section class="story-area" aria-label="عروض ع الحلة المؤقتة">
- <div class="story-heading"><b>عروض نازلة دلوقتي</b><span>افتح الستوري وشوف التفاصيل</span></div>
- <div class="bagstrip" id="bagStrip" aria-live="polite"></div>
-</section>
 <div class="story-modal" id="storyModal" hidden role="dialog" aria-modal="true" aria-labelledby="storyTitle">
  <div class="story-backdrop" data-story-close></div>
  <section class="story-panel">
@@ -1354,10 +1350,7 @@ onSnapshot(doc(db,'settings','main'),s=>{window.applySettings(s.exists()?s.data(
 })();
 let activeStory=null,storyHalf=false,ACTIVE_STORY_GROUP=null;
 let STORY_IDS=[];
-const STORY_GROUPS=[
- {key:'mahshi',title:'شنطة المحاشي',desc:'كل اللي محتاجاه للمحشي في شنطة واحدة',icon:'🍃',img:'bag-mahshi.webp',ids:['p330']},
- {key:'veg',title:'شنطة الخضار',desc:'10 أكياس خضار متنضف × 400 جرام',icon:'🥬',img:'bag-veg.webp',ids:['p331']},
-];
+const STORY_GROUPS=[]; /* الشنط اتشالت من قسم «عروض نازلة دلوقتي» لأنها مكررة مع الفولدرز */
 function renderStoryRail(){
  const el=document.getElementById('bagStrip'),area=document.querySelector('.story-area');
  if(!el||!area)return;
@@ -1406,7 +1399,8 @@ function closeStory(){storyModal.hidden=true;document.body.style.overflow='';act
 function moveStory(dir){const i=STORY_IDS.indexOf(activeStory),next=STORY_IDS[i+dir];if(next)showStory(next)}
 document.getElementById('storyPrev').addEventListener('click',()=>moveStory(-1));
 document.getElementById('storyNext').addEventListener('click',()=>moveStory(1));
-document.getElementById('bagStrip').addEventListener('click',e=>{const b=e.target.closest('[data-story-group]');if(b)openStoryGroup(b.dataset.storyGroup)});
+const bagStripEl=document.getElementById('bagStrip');
+if(bagStripEl)bagStripEl.addEventListener('click',e=>{const b=e.target.closest('[data-story-group]');if(b)openStoryGroup(b.dataset.storyGroup)});
 storyModal.addEventListener('click',e=>{
  if(e.target.closest('[data-story-close]')){closeStory();return}
  const size=e.target.closest('[data-story-size]');if(size&&activeStory==='p332'){storyHalf=size.dataset.storySize==='half';document.querySelectorAll('[data-story-size]').forEach(b=>b.setAttribute('aria-pressed',b===size?'true':'false'));const price=storyHalf?(byId.p333?byId.p333.price:125):byId.p332.price;document.getElementById('storyPrice').textContent='إجمالي العرض: '+fmt(price)+' جنيه';document.getElementById('storyTitle').textContent=storyHalf?'نص شنطة فاكهة طازة فريش':'شنطة فاكهة طازة فريش';renderStoryIngredients(storyHalf?offerOf('p333'):offerOf('p332'));return}
