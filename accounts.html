@@ -895,7 +895,7 @@ async function applyOrderDeduction(order,orderId){
  }
  return {wrote,missing};
 }
-const ACCOUNTS_VERSION="2026-12-09-5";
+const ACCOUNTS_VERSION="2026-12-10-1";
 async function checkAccountsVersion(){try{const r=await fetch("accounts.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/ACCOUNTS_VERSION="([^"]+)"/);const ae=document.activeElement||{};if(m&&m[1]!==ACCOUNTS_VERSION&&document.visibilityState==="visible"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||""))location.reload()}catch(e){}}
 setInterval(checkAccountsVersion,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkAccountsVersion()});
