@@ -85,7 +85,7 @@
 <div class="field"><label>ملاحظات / سبب الحركة</label><input id="mnote"></div><p class="muted">في التصنيع: سجّل الخامات المستخدمة كمنصرف، والناتج النهائي كتصنيع. سجّل الهالك/التالف منفصلًا مع السبب.</p><button id="addMove">حفظ حركة المخزن</button></div>
 <div class="panel" style="margin-top:12px"><div class="row"><div><h3 style="margin:0">هالك اليوم</h3><p class="muted">سجّل التالف: الصنف والكمية والسبب. بيتسجل حركة هالك في المخزن، ومش بيدخل حسابات الربح.</p></div><span class="muted" id="wasteSummary"></span></div><div class="formgrid"><div class="field"><label>الصنف</label><input id="witem" list="stockItemOptions" placeholder="اختار الصنف"></div><div class="field"><label>الكمية</label><input id="wqty" type="number" min="0" step="any"></div><div class="field"><label>السبب</label><select id="wreason"><option>تلف</option><option>انتهاء صلاحية</option><option>كسر</option><option>تلف أثناء التحضير</option><option>مرتجع من عميل</option><option>أخرى</option></select></div></div><div class="field"><label>تفاصيل (اختياري)</label><input id="wnote"></div><button id="addWaste">تسجيل الهالك</button><div id="wasteToday" class="list" style="margin-top:10px"></div></div>
 <div class="panel" style="margin-top:12px"><div class="row"><div><h3 style="margin:0">استلام مشتريات (أصناف)</h3><p class="muted">سجّل الفاتورة أصناف مش إجمالي: كل صنف بكميته وسعره. بيتسجل مصروف واحد + وارد مخزن لكل صنف.</p></div><span class="muted" id="prTotal">0 ج</span></div><div class="formgrid"><div class="field"><label>المورد</label><input id="prSupplier" placeholder="اسم المورد"></div><div class="field"><label>التاريخ</label><input id="prDate" type="date"></div></div><div id="prLines"></div><div class="row" style="margin-top:8px"><button id="prAddLine" class="ghost" type="button">+ سطر صنف</button><button id="prSave" type="button">حفظ الاستلام</button></div><div id="prMsg" class="muted"></div></div>
-<div class="panel" style="margin-top:12px"><div class="row"><div><h3 style="margin:0">ربط أصناف المنيو بالمخزن</h3><p class="muted">حدّد لكل صنف منيو مكوناته من المخزن والكمية المستهلكة لكل وحدة بتتباع. الخصم بيتم أوتوماتيك لما الأوردر يتسجل بأصنافه.</p></div><span class="muted" id="recipeSummary"></span></div><div class="formgrid"><div class="field"><label>بحث عن صنف منيو</label><input id="recipeSearch" placeholder="اسم الصنف..."></div><div class="field"><label>الحالة</label><select id="recipeFilter"><option value="all">كل الأصناف</option><option value="linked">مربوط</option><option value="unlinked">غير مربوط</option></select></div></div><div id="recipeList" style="margin-top:8px"></div></div>
+<div class="panel" style="margin-top:12px"><div class="row"><div><h3 style="margin:0">ربط أصناف المنيو بالمخزن</h3><p class="muted">مكوّنات كل صنف من المنيو والكميات المطلوبة للتجهيز. حفظ الأوردر ما بيخصمش من المخزن.</p></div><span class="muted" id="recipeSummary"></span></div><div class="formgrid"><div class="field"><label>بحث عن صنف منيو</label><input id="recipeSearch" placeholder="اسم الصنف..."></div><div class="field"><label>الحالة</label><select id="recipeFilter"><option value="all">كل الأصناف</option><option value="linked">مربوط</option><option value="unlinked">غير مربوط</option></select></div></div><div id="recipeList" style="margin-top:8px"></div></div>
 <div class="panel" style="margin-top:12px"><div class="row"><b>آخر حركات المخزن</b><span class="muted">الوارد والمنصرف والتصنيع والهالك والجرد</span></div><div id="movesList" class="list"></div></div>
 </section>
 <section id="labor" class="section">
@@ -686,8 +686,7 @@ $("addOrder").onclick=async()=>{try{
  const tt=orderTotals();
  const items=orderLines.map(l=>({pid:l.pid,name:l.name,unit:l.unit,qty:Number(l.qty),price:Number(l.price),menuPrice:Number(l.menuPrice),line:(Number(l.qty)*Number(l.price)),reason:String(l.reason||"").trim()}));
  const data={customer:customer,date:date,phone:$("ophone").value.trim(),total:tt.total,subtotal:tt.sub,delivery:delivery,deliveryMode:mode,deliveryArea:area,deliveryCost:deliveryCost,address:address,method:$("omethod").value,items:items,details:orderDetailsText(orderLines,delivery),notes:$("onotes").value.trim(),paid:$("omethod").value!=="آجل",createdAt:new Date().toISOString(),month:date.slice(0,7),source:"لوحة إدارة ع الحلة"};
- const _oj=await api({action:"save",collection:"orders",data:data});
- try{const dd=await applyOrderDeduction(data,(_oj&&_oj.record&&_oj.record.record_id)||"");if(dd&&dd.wrote)console.info("خصم مخزن: "+dd.wrote+" صنف");if(dd&&dd.missing&&dd.missing.length)console.warn("أصناف بدون ربط: "+dd.missing.join(", "))}catch(er){console.warn("deduct failed",er)}
+ await api({action:"save",collection:"orders",data:data});
  await load();
  orderLines=[];renderOrderLines();
  $("ocustomer").value=$("ophone").value=$("oaddress").value=$("onotes").value="";$("odeliveryMode").value="";$("odeliveryArea").value="";
@@ -866,36 +865,7 @@ if($("prAddLine")){
   msg("prMsg","تم حفظ الاستلام: "+rows.length+" صنف بإجمالي "+total+" ج");
  }catch(e){alert(e.message)}finally{$("prSave").disabled=false}};
 }
-function planOrderDeduction(order){
- const rm=recipeRecords(),plan=new Map(),missing=[];
- const items=Array.isArray(order&&order.items)?order.items:[];
- items.forEach(l=>{
-  const pid=String(l.pid||l.id||"").trim(),qty=Number(l.qty)||0;
-  if(!pid||!(qty>0))return;
-  const uses=recipeUses(pid);
-  if(!uses.length){missing.push(l.name||pid);return}
-  uses.forEach(u=>{if(!u.s||!(u.q>0))return;plan.set(u.s,(plan.get(u.s)||0)+u.q*qty)});
- });
- return {plan,missing};
-}
-async function applyOrderDeduction(order,orderId){
- if(!orderId)return null;
- const items=Array.isArray(order&&order.items)?order.items:[];
- if(!items.length)return null;
- if(collection("stockMoves").some(m=>m.orderId===orderId))return {skipped:true};
- const {plan,missing}=planOrderDeduction(order);
- if(!plan.size)return {wrote:0,missing};
- const rows=getStockRows(),byId=new Map(rows.map(x=>[x.id,x]));
- let wrote=0;
- for(const [itemId,qty] of plan){
-  const row=byId.get(itemId);if(!row)continue;
-  const q=Math.round(qty*1000)/1000;
-  await api({action:"save",collection:"stockMoves",id:newId("move"),data:{item:itemId,name:row.name,date:order.date,month:String(order.date||"").slice(0,7),type:"out",qty:q,unit:row.unit,cost:0,note:"استهلاك أوردر "+(order.customer||"")+" — "+orderId,orderId,auto:true,createdAt:new Date().toISOString()}});
-  wrote++;
- }
- return {wrote,missing};
-}
-const ACCOUNTS_VERSION="2026-12-10-1";
+const ACCOUNTS_VERSION="2026-12-10-2";
 async function checkAccountsVersion(){try{const r=await fetch("accounts.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/ACCOUNTS_VERSION="([^"]+)"/);const ae=document.activeElement||{};if(m&&m[1]!==ACCOUNTS_VERSION&&document.visibilityState==="visible"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||""))location.reload()}catch(e){}}
 setInterval(checkAccountsVersion,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkAccountsVersion()});
