@@ -535,6 +535,8 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .khair-order{background:var(--ok)}
 .khair-pay{background:var(--red)}
 .khair-poster{width:56px;height:auto;flex:0 0 auto;border-radius:9px;display:block}
+.khair-paynote{margin:6px 0 0;font-size:9.5px;font-weight:700;color:var(--mute);line-height:1.4;text-align:center}
+.khair-paynote a{color:var(--org);font-weight:900;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="daily-offer.css?v=3">
 <link rel="stylesheet" href="menu-refresh.css?v=1">
@@ -572,6 +574,7 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
    <a class="khair-btn khair-order" href="https://wa.me/201275165496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B9%20%D8%A7%D9%84%D8%AD%D9%84%D8%A9%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%88%D8%AC%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%E2%80%94%20%D8%A3%D9%82%D9%84%20%D9%83%D9%85%D9%8A%D8%A9%20%D9%A3%D9%A0%20%D9%88%D8%AC%D8%A8%D8%A9" target="_blank" rel="noopener">اطلب</a>
    <a class="khair-btn khair-pay" href="https://ipn.eg/S/hamdymohamed12/instapay/8cJrLF" target="_blank" rel="noopener">ادفع</a>
   </div>
+  <p class="khair-paynote">الدفع: كاش مع المندوب · <a href="https://ipn.eg/S/hamdymohamed12/instapay/8cJrLF" target="_blank" rel="noopener">إنستاباي</a></p>
  </div>
 </section>
 
@@ -1152,7 +1155,9 @@ function hintHTML(){
  return '<div class="delivery-progress"><div class="dp-copy"><b>🚚 فاضلك '+fmt(remain)+' جنيه</b><small>وزوّد طلبك عشان التوصيل يبقى مجاني</small></div><div class="dp-track" role="progressbar" aria-label="التقدم نحو التوصيل المجاني" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(pct)+'"><span style="width:'+pct.toFixed(1)+'%"></span></div><small class="dp-foot">وصلت لـ '+Math.round(pct)+'٪ من حد التوصيل المجاني ('+fmt(FREE_OVER)+' جنيه)</small></div>';
 }
 function totals(big){const s=sub(),d=delFee(),pd=promoDisc(),base=Math.max(0,s+d-pd),adjust=up5(base)-base,t=up5(base);return `<div class="tot"><span>الأصناف</span><span class="num">${fmt(s)} ج</span></div><div class="tot"><span>التوصيل</span><span class="num">${d?fmt(d)+' ج':'مجاني'}</span></div>${pd?`<div class="tot promo"><span>🎁 خصم (كود ${esc(F.promo.code)})</span><span class="num">−${fmt(pd)} ج</span></div>`:''}${Math.abs(adjust)>0.001?`<div class="tot"><span>تقريب الحساب</span><span class="num">${adjust>0?'+':''}${fmt(adjust)} ج</span></div>`:''}${big?`<div class="tot big"><span>الإجمالي</span><span class="num">${fmt(t)} ج</span></div>`:''}`}
-function paymentHelpHTML(pay){if(pay==='كاش')return '<div class="pay-help" id="payHelp">💵 الدفع كاش عند استلام الأوردر من المندوب.</div>';if(pay==='إنستاباي')return '<div class="pay-help" id="payHelp">📲 حوّل من تطبيق إنستاباي باستخدام رقم ع الحلة أو عنوان الدفع، وبعد التحويل ابعت صورة التحويل مع رسالة الأوردر على واتساب.<strong>رقم ع الحلة: 01275165496</strong><button type="button" class="pay-copy" data-copy-payment="01275165496">نسخ الرقم</button><strong>عنوان InstaPay: hamdymohamed12@instapay</strong><button type="button" class="pay-copy" data-copy-payment="hamdymohamed12@instapay">نسخ عنوان InstaPay</button><a class="pay-ipay" href="https://ipn.eg/S/hamdymohamed12/instapay/8cJrLF" target="_blank" rel="noopener">ادفع إنستاباي</a></div>';if(pay==='محفظة')return '<div class="pay-help" id="payHelp">📱 حوّل من محفظتك الإلكترونية على رقم ع الحلة، وبعد التحويل ابعت صورة التحويل مع رسالة الأوردر على واتساب.<strong>01275165496</strong><button type="button" class="pay-copy" data-copy-payment="01275165496">نسخ الرقم</button></div>';return ''}
+function paymentHelpHTML(pay){if(pay==='كاش')return '<div class="pay-help" id="payHelp">💵 الدفع كاش عند استلام الأوردر من المندوب.</div>';if(pay==='إنستاباي')return '';if(pay==='محفظة')return '<div class="pay-help" id="payHelp">📱 حوّل من محفظتك الإلكترونية على رقم ع الحلة، وبعد التحويل ابعت صورة التحويل مع رسالة الأوردر على واتساب.<strong>01275165496</strong><button type="button" class="pay-copy" data-copy-payment="01275165496">نسخ الرقم</button></div>';return ''}
+const IPAY='https://ipn.eg/S/hamdymohamed12/instapay/8cJrLF';
+function openIpay(){try{const w=window.open(IPAY,'_blank');if(w){w.opener=null;return}location.href=IPAY}catch(_){location.href=IPAY}}
 function drawSheet(){$('prog').hidden=true;$('shBack').hidden=true;
  const B=$('shBody'),Fo=$('shFoot');
  if(STEP===1){if($('fName')||$('fAddr'))readF();$('shTitle').textContent='طلبك';const ent=Object.entries(cart);
@@ -1218,7 +1223,7 @@ function invoice(){
   '❤️ شكرًا لطلبك من ع الحلة'
  ].filter(Boolean).join('\n')
 }
- $('shBody').addEventListener('click',e=>{const payCopy=e.target.closest('[data-copy-payment]');if(payCopy){const value=payCopy.dataset.copyPayment||'01275165496';copy(value);toast(value.includes('@')?'عنوان InstaPay اتنسخ ✓':'رقم الدفع اتنسخ ✓');return}const clear=e.target.closest('[data-clear-cart]');if(clear){if(window.confirm('متأكد إنك عايز تفضّي السلة بالكامل؟')){cart={};save();drawSheet();toast('السلة بقت فاضية')}return}const u=e.target.closest('[data-upsell]');if(u){const id=u.dataset.upsell;if(byId[id]){setQty(id,(cart[id]||0)+stepOf(byId[id]));drawSheet();toast('اتضافت الإضافة للسلة ✓')}return}const r=e.target.closest('[data-rm]');if(r){const k=r.dataset.rm,q=cart[k];setQty(k,0);drawSheet();undo('اتشال من السلة',()=>{setQty(k,q);drawSheet()});return}
+ $('shBody').addEventListener('click',e=>{const _pi=e.target.closest&&e.target.closest('input[name="pay"]');if(_pi&&_pi.value==='إنستاباي'&&F.pay==='إنستاباي')openIpay();const payCopy=e.target.closest('[data-copy-payment]');if(payCopy){const value=payCopy.dataset.copyPayment||'01275165496';copy(value);toast(value.includes('@')?'عنوان InstaPay اتنسخ ✓':'رقم الدفع اتنسخ ✓');return}const clear=e.target.closest('[data-clear-cart]');if(clear){if(window.confirm('متأكد إنك عايز تفضّي السلة بالكامل؟')){cart={};save();drawSheet();toast('السلة بقت فاضية')}return}const u=e.target.closest('[data-upsell]');if(u){const id=u.dataset.upsell;if(byId[id]){setQty(id,(cart[id]||0)+stepOf(byId[id]));drawSheet();toast('اتضافت الإضافة للسلة ✓')}return}const r=e.target.closest('[data-rm]');if(r){const k=r.dataset.rm,q=cart[k];setQty(k,0);drawSheet();undo('اتشال من السلة',()=>{setQty(k,q);drawSheet()});return}
  const b=e.target.closest('[data-kd]');if(b){const k=b.closest('[data-k]').dataset.k;const p=byId[pidOf(k)];setQty(k,(cart[k]||0)+(+b.dataset.kd)*(p.isOffer?1:stepOf(p)));drawSheet();return}
  if(e.target.id==='copyInv'){copy(LAST.text)}
  if(e.target.id==='editDetails'){STEP=1;drawSheet();return}
@@ -1234,7 +1239,7 @@ $('shFoot').addEventListener('click',e=>{const id=e.target.id;
  if(id==='send'){if(ORDER_SENDING||window.__CLOSED)return;readF();if(!validate())return;persist();ORDER_SENDING=true;const sb=$('send');if(sb)sb.disabled=true;T('begin_checkout',{currency:'EGP',value:sub()});sendOrder();return}
  if(id==='newOrder'){ORDER_SENDING=false;REF='';LAST={};cart={};F.promo=null;save();refresh();closeSheet();goHome()}});
 $('shBody').addEventListener('input',e=>{if(e.target.matches('input,textarea,select')){const el=e.target;el.classList.remove('bad');const n=el.nextElementSibling;if(n&&n.tagName==='EM'&&!n.style.color)n.remove()}});
-$('shBody').addEventListener('change',e=>{if(e.target.matches('input[name="pay"]')){F.pay=e.target.value;persist();const h=$('payHelp');if(h)h.outerHTML=paymentHelpHTML(F.pay);else{const box=e.target.closest('.fld');if(box)box.insertAdjacentHTML('beforeend',paymentHelpHTML(F.pay))}}});
+$('shBody').addEventListener('change',e=>{if(e.target.matches('input[name="pay"]')){F.pay=e.target.value;persist();if(F.pay==='إنستاباي')openIpay();const h=$('payHelp');if(h)h.outerHTML=paymentHelpHTML(F.pay);else{const box=e.target.closest('.fld');if(box)box.insertAdjacentHTML('beforeend',paymentHelpHTML(F.pay))}}});
 async function sendOrder(){if(window.__CLOSED)return;
  if(F.promo){try{await FB.promoUse(F.promo.code)}catch(e){F.promo=null;ORDER_SENDING=false;const rsb=$('send');if(rsb)rsb.disabled=false;STEP=3;drawSheet();toast('الكود ده خلص — الفاتورة اتعدلت من غير خصم، راجعها وابعت تاني');return}}
  const text=invoice(),ent=Object.entries(cart),s=sub(),d=delFee(),pd=promoDisc();
