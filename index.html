@@ -523,6 +523,38 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .pack-total{display:flex;justify-content:space-between;border-top:1px solid #f1e4d7;padding-top:8px;margin-top:2px}
 .pack-total b{color:var(--brown);font-size:14px}
 .pack-total em{font-style:normal;font-weight:900;color:var(--org);font-size:16px}
+
+/* ===== فطار رمضان ===== */
+.rmd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rmd-head h2{margin:0;font-family:Lalezar,Cairo;font-weight:400;font-size:25px;line-height:1.15;color:#87350D;background:#FFF4E3;border:1.5px solid #F2B544;border-radius:14px;padding:6px 14px;display:inline-flex;align-items:center;gap:8px}
+.rmd-head a{color:var(--org);font-weight:900;font-size:13px;text-decoration:none;white-space:nowrap}
+.rmd-sub{display:inline-block;background:#FFF4E3;border:1px solid #F2D3AE;border-radius:12px;padding:7px 12px;color:#7A351C;font-size:12.5px;font-weight:800;margin:0 0 10px;line-height:1.6;max-width:100%}
+.rmd-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rmd-days::-webkit-scrollbar{display:none}
+.rmd-day{flex:0 0 auto;border:1.5px solid #EAD9C6;background:#fff;color:var(--brown);border-radius:13px;padding:7px 11px;font:900 13.5px Cairo,sans-serif;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:68px}
+.rmd-day small{font:700 11px Cairo,sans-serif;color:var(--mute)}
+.rmd-day[aria-selected="true"]{background:var(--org);border-color:var(--org);color:#fff;box-shadow:0 4px 12px rgba(232,57,4,.25)}
+.rmd-day[aria-selected="true"] small{color:#FFE9C9}
+.rmd-day:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.rmd-panel{background:#fff;border:1.5px solid #F2B544;border-radius:16px;padding:14px 16px 14px;box-shadow:0 2px 10px rgba(90,50,20,.05)}
+.rmd-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rmd-top b{font-family:Lalezar,Cairo;font-weight:400;font-size:22px;color:var(--brown)}
+.rmd-tag{background:#FFF1E2;color:#A52A18;border:1px solid #F0C9A8;border-radius:999px;padding:3px 10px;font:900 12px Cairo,sans-serif}
+.rmd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.rmd-list li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.55}
+.rmd-list li:before{content:'\25C6';color:var(--yel);font-size:11px;line-height:1.9;flex:none}
+.rmd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed #EAD9C6;flex-wrap:wrap}
+.rmd-price{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rmd-price b{font:900 20px Cairo,sans-serif;color:var(--org)}
+.rmd-price small{font:700 11.5px Cairo,sans-serif;color:var(--mute)}
+.rmd-badge{background:#FFF7E6;border:1px solid #F2B544;color:#8A5B00;border-radius:999px;padding:4px 10px;font:900 11.5px Cairo,sans-serif;white-space:nowrap}
+.rmd-wa{display:inline-flex;align-items:center;gap:6px;background:#1FAF55;color:#fff;border-radius:12px;padding:10px 16px;font:900 14px Cairo,sans-serif;text-decoration:none}
+.rmd-note{display:inline-block;margin:10px 0 0;background:#FFF4E3;border:1px solid #F2D3AE;border-radius:12px;padding:7px 12px;font:700 11.5px Cairo,sans-serif;color:#7A351C;line-height:1.7;max-width:100%}
+@media (min-width:768px){
+ .rmd-panel{padding:18px 22px}
+ .rmd-list li{font-size:15.5px}
+ .rmd-price b{font-size:22px}
+}
 </style>
 <link rel="stylesheet" href="daily-offer.css?v=3">
 <link rel="stylesheet" href="menu-refresh.css?v=1">
@@ -536,6 +568,7 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   <nav class="wl-nav" aria-label="التنقل">
    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
    <a href="#menu"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>المنيو</a>
+   <a href="#ramadan"><svg viewBox="0 0 24 24"><path d="M15.5 3a9 9 0 1 0 5.5 15.4A9.5 9.5 0 0 1 15.5 3z"/></svg>فطار رمضان</a>
    <a href="#menu"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17h8.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>سلة الطلب</a>
    <a href="https://wa.me/201275165496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg>حسابي</a>
   </nav>
@@ -582,6 +615,46 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 <main id="vHome">
  <div class="again" id="again" hidden></div>
  
+
+<section class="sec" id="ramadan" style="order:1">
+  <div class="rmd-head"><h2>فطار رمضان 🌙</h2><a href="#menu">المنيو كامل</a></div>
+  <p class="rmd-sub">أسبوع كامل، كل يوم فطار مختلف. دوس على اليوم وشوف فطاره إيه.</p>
+  <div class="rmd-days" id="rmdDays" role="tablist" aria-label="أيام الأسبوع"></div>
+  <div class="rmd-panel" id="rmdPanel" role="tabpanel" aria-live="polite"></div>
+  <p class="rmd-note">الأسعار مقترحة ومحسوبة على أسعار المنيو الحالية، ولسه محتاجة اعتماد من ع الحلة قبل ما تبقى نهائية.</p>
+</section>
+<script>
+(function(){
+ var D = [{"d": "السبت", "t": "فرخة", "it": ["ربع فرخة مشوية شرقي", "رز معمر بالفراخ", "محشي كرنب ربع كيلو", "4 سمبوسك جبنة"], "sum": 374, "lo": 335, "hi": 360}, {"d": "الأحد", "t": "كفتة", "it": ["كفتة حاتي", "أرز", "محشي ورق عنب ربع كيلو", "4 كرات بطاطس موزاريلا"], "sum": 183, "lo": 165, "hi": 180}, {"d": "الاتنين", "t": "بانيه بيتي", "it": ["بانيه بتتبيلة ع الحلة", "طبق مكرونة بشاميل", "سلطة خضرا", "4 سمبوسك سجق"], "sum": 300, "lo": 275, "hi": 295}, {"d": "الثلاثاء", "t": "حمام كداب", "it": ["فرد حمام كداب محشي رز", "محشي كرنب", "بولة قلقاس"], "sum": 370, "lo": 335, "hi": 355}, {"d": "الأربعاء", "t": "شاورما", "it": ["شاورما فراخ مع أرز", "محشي ورق عنب ربع كيلو", "4 سمبوسك بسطرمة وجبن", "مخلل بتنجان"], "sum": 285, "lo": 260, "hi": 280}, {"d": "الخميس", "t": "لحمة", "it": ["داوود باشا", "رز معمر باللحمة", "طبق مسقعة باللحمة", "سلطة"], "sum": 395, "lo": 360, "hi": 380}, {"d": "الجمعة", "t": "كبسة", "it": ["كبسة فراخ", "ممبار محشي ربع كيلو", "4 سمبوسك لحمة", "شوربة لسان عصفور"], "sum": 476, "lo": 425, "hi": 450}];
+ var wrap=document.getElementById('rmdDays'), panel=document.getElementById('rmdPanel');
+ if(!wrap||!panel) return;
+ var WA='https://wa.me/201275165496?text=';
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function paint(i){
+  var d=D[i];
+  wrap.querySelectorAll('[role=tab]').forEach(function(b,bi){b.setAttribute('aria-selected',bi===i?'true':'false');b.tabIndex=bi===i?0:-1});
+  panel.innerHTML='<div class="rmd-top"><b>فطار '+esc(d.d)+'</b><span class="rmd-tag">'+esc(d.t)+'</span></div>'
+   +'<ul class="rmd-list">'+d.it.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
+   +'<div class="rmd-foot"><div class="rmd-price"><b>من '+d.lo+' لـ '+d.hi+' ج</b><small>تقدير من أسعار المنيو · '+d.sum+' ج</small></div>'
+   +'<span class="rmd-badge">سعر مقترح</span>'
+   +'<a class="rmd-wa" href="'+WA+encodeURIComponent('عايز أطلب فطار '+d.d+' 🌙')+'" target="_blank" rel="noopener">اسأل على فطار '+esc(d.d)+'</a></div>';
+ }
+ D.forEach(function(d,i){
+  var b=document.createElement('button');
+  b.type='button'; b.setAttribute('role','tab'); b.className='rmd-day';
+  b.innerHTML=esc(d.d)+'<small>'+esc(d.t)+'</small>';
+  b.addEventListener('click',function(){paint(i)});
+  wrap.appendChild(b);
+ });
+ wrap.addEventListener('keydown',function(e){
+  var tabs=[].slice.call(wrap.querySelectorAll('[role=tab]'));
+  var cur=tabs.findIndex(function(t){return t.getAttribute('aria-selected')==='true'});
+  if(e.key==='ArrowRight'){e.preventDefault();var n=(cur+1)%tabs.length;tabs[n].focus();paint(n)}
+  if(e.key==='ArrowLeft'){e.preventDefault();var p=(cur-1+tabs.length)%tabs.length;tabs[p].focus();paint(p)}
+ });
+ paint(0);
+})();
+</script>
 
  <section class="sec" id="packs">
   <div class="sech"><h2>باقة الأسبوعين</h2></div>
