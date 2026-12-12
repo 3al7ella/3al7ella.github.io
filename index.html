@@ -523,6 +523,18 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .pack-total{display:flex;justify-content:space-between;border-top:1px solid #f1e4d7;padding-top:8px;margin-top:2px}
 .pack-total b{color:var(--brown);font-size:14px}
 .pack-total em{font-style:normal;font-weight:900;color:var(--org);font-size:16px}
+.khair{max-width:560px;margin:0 auto;padding:0 16px;display:flex;justify-content:flex-start}
+[data-daily-offer]:not([hidden])+.khair{margin-top:-14px}
+.khair-card{width:min(100%,208px);background:#fff;border:2px solid #EFE2D2;border-radius:14px;padding:7px;box-shadow:0 6px 16px rgba(90,40,15,.10)}
+.khair-top{display:flex;gap:6px;align-items:center}
+.khair-body{flex:1 1 auto;min-width:0}
+.khair-title{margin:0;font-size:13.5px;font-weight:900;color:var(--brown);line-height:1.2}
+.khair-line{margin:1px 0 0;font-size:10.5px;font-weight:700;color:var(--mute);line-height:1.3}
+.khair-actions{display:flex;gap:6px;margin-top:7px}
+.khair-btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:30px;border-radius:9px;font-size:12px;font-weight:900;text-decoration:none;color:#fff}
+.khair-order{background:var(--ok)}
+.khair-pay{background:var(--red)}
+.khair-poster{width:56px;height:auto;flex:0 0 auto;border-radius:9px;display:block}
 </style>
 <link rel="stylesheet" href="daily-offer.css?v=3">
 <link rel="stylesheet" href="menu-refresh.css?v=1">
@@ -546,7 +558,25 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   <p class="wl-sr">محاشي .. خضار .. وجبات</p>
  </div>
 </section>
-<div data-daily-offer hidden></div>
+<div data-daily-offer hidden></div><section class="khair" aria-labelledby="khairTitle">
+ <div class="khair-card">
+  <div class="khair-top">
+   <img class="khair-poster" src="khair-meals.webp" width="56" height="64" alt="بوستر وجبات الخير — ع الحلة" loading="lazy">
+   <div class="khair-body">
+    <h2 class="khair-title" id="khairTitle">وجبات الخير</h2>
+    <p class="khair-line">وجبة كاملة تكفي فرد</p>
+    <p class="khair-line">أقل كمية للطلب 30 وجبة</p>
+   </div>
+  </div>
+  <div class="khair-actions">
+   <a class="khair-btn khair-order" href="https://wa.me/201275165496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B9%20%D8%A7%D9%84%D8%AD%D9%84%D8%A9%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%88%D8%AC%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%E2%80%94%20%D8%A3%D9%82%D9%84%20%D9%83%D9%85%D9%8A%D8%A9%20%D9%A3%D9%A0%20%D9%88%D8%AC%D8%A8%D8%A9" target="_blank" rel="noopener">اطلب</a>
+   <a class="khair-btn khair-pay" href="https://ipn.eg/S/hamdymohamed12/instapay/8cJrLF" target="_blank" rel="noopener">ادفع</a>
+  </div>
+ </div>
+</section>
+
+
+
 
 <div class="menu-install" id="menuInstall" hidden>
  <button type="button" id="menuInstallButton" aria-label="ثبّت المنيو على موبايلك" aria-controls="menuInstallHelp" aria-expanded="false"><img src="icon-512.webp" width="62" height="62" alt="" aria-hidden="true"><span class="menu-install-copy"><span>ثبّت المنيو على موبايلك</span><small>افتح ع الحلة بضغطة من شاشتك</small></span><span class="menu-install-arrow" aria-hidden="true">↓</span></button>
