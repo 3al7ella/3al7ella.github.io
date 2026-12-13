@@ -523,6 +523,25 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .pack-total{display:flex;justify-content:space-between;border-top:1px solid #f1e4d7;padding-top:8px;margin-top:2px}
 .pack-total b{color:var(--brown);font-size:14px}
 .pack-total em{font-style:normal;font-weight:900;color:var(--org);font-size:16px}
+/* شريط عروض التفريزات */
+.tf{max-width:560px;margin:0 auto;padding:12px 16px 2px}
+.tf-title{margin:0 0 8px;font-size:15px;font-weight:900;color:#FFE2B4;text-align:center;text-shadow:0 1px 3px #000000a0}
+.tf-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tf-tile{display:flex;flex-direction:column;gap:5px;padding:0;border:0;background:none;font:inherit;cursor:zoom-in}
+.tf-tile img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:2px solid #EFE2D2;background:#fff;display:block}
+.tf-cap{font-size:11px;font-weight:900;color:#FFE2B4;line-height:1.2;text-align:center;text-shadow:0 1px 3px #000000a0}
+.tf-tile:focus-visible img{outline:3px solid var(--org);outline-offset:2px}
+@keyframes tfGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,176,60,0);filter:brightness(1)}50%{box-shadow:0 0 13px 3px rgba(255,176,60,.6);filter:brightness(1.07)}}
+.tf-tile:nth-child(1) img{animation:tfGlow 4.8s ease-in-out infinite}
+.tf-tile:nth-child(2) img{animation:tfGlow 4.8s ease-in-out infinite 1.6s}
+.tf-tile:nth-child(3) img{animation:tfGlow 4.8s ease-in-out infinite 3.2s}
+@media (prefers-reduced-motion:reduce){.tf-tile img{animation:none}}
+.tf-modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:12px;background:#160b08e6;backdrop-filter:blur(3px)}
+.tf-modal[hidden]{display:none}
+.tf-box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%}
+.tf-modal img{max-width:min(100%,560px);max-height:76dvh;width:auto;height:auto;border-radius:14px;background:#fff;display:block}
+.tf-order{display:inline-flex;align-items:center;justify-content:center;height:46px;min-width:210px;padding:0 24px;border-radius:14px;background:#1FA855;color:#fff;font-size:16px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px #0007}
+.tf-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border:0;border-radius:50%;background:#2a1a12cc;color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .khair{max-width:560px;margin:0 auto;padding:0 16px;display:flex;justify-content:flex-start}
 [data-daily-offer]:not([hidden])+.khair{margin-top:-14px}
 .khair-card{width:min(100%,208px);background:#fff;border:2px solid #EFE2D2;border-radius:14px;padding:7px;box-shadow:0 6px 16px rgba(90,40,15,.10)}
@@ -566,6 +585,21 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   <p class="wl-sr">محاشي .. خضار .. وجبات</p>
  </div>
 </section>
+<section class="tf" aria-labelledby="tfTitle">
+ <h2 class="tf-title" id="tfTitle">عروض التفريزات الشهرية</h2>
+ <div class="tf-row">
+  <button class="tf-tile" type="button" data-tf="0" aria-label="اعرض عرض الميكس"><img src="tf-mix-thumb.webp" width="240" height="300" alt="عرض الميكس — بوكسات ع الحلة" loading="lazy" decoding="async"><span class="tf-cap">عرض الميكس</span></button>
+  <button class="tf-tile" type="button" data-tf="1" aria-label="اعرض مصنعات اللحوم"><img src="tf-meat-thumb.webp" width="240" height="300" alt="تفريزات اللحوم — بوكسات ع الحلة" loading="lazy" decoding="async"><span class="tf-cap">مصنعات اللحوم</span></button>
+  <button class="tf-tile" type="button" data-tf="2" aria-label="اعرض مصنعات الفراخ"><img src="tf-chicken-thumb.webp" width="240" height="291" alt="تفريزات الفراخ — بوكسات ع الحلة" loading="lazy" decoding="async"><span class="tf-cap">مصنعات الفراخ</span></button>
+ </div>
+</section>
+<div class="tf-modal" id="tfModal" hidden role="dialog" aria-modal="true" aria-label="عروض التفريزات الشهرية">
+ <button class="tf-close" type="button" id="tfClose" aria-label="إغلاق الصورة">×</button>
+ <div class="tf-box">
+  <img id="tfImg" src="tf-mix.webp" width="900" height="1125" alt="">
+  <a class="tf-order" id="tfOrder" href="https://wa.me/201275165496" target="_blank" rel="noopener">اطلب العرض</a>
+ </div>
+</div>
 <div data-daily-offer hidden></div><section class="khair" aria-labelledby="khairTitle">
  <div class="khair-card">
   <div class="khair-top">
@@ -1504,6 +1538,16 @@ function storyOrder(toWhatsApp){
 }
 document.getElementById('storyAdd').addEventListener('click',()=>storyOrder(false));
 document.getElementById('storyWa').addEventListener('click',()=>storyOrder(true));
+/* شريط عروض التفريزات: فتح الصورة + زرار الطلب */
+const TF_OFFERS=[{img:'tf-mix.webp',name:'عرض الميكس'},{img:'tf-meat.webp',name:'مصنعات اللحوم'},{img:'tf-chicken.webp',name:'مصنعات الفراخ'}];
+const tfModal=document.getElementById('tfModal'),tfImg=document.getElementById('tfImg'),tfOrder=document.getElementById('tfOrder');
+if(tfModal&&tfImg&&tfOrder){
+ const tfOpen=i=>{const o=TF_OFFERS[i];if(!o)return;tfImg.src=o.img;tfImg.alt=o.name+' — عروض التفريزات الشهرية';tfOrder.href='https://wa.me/201275165496?text='+encodeURIComponent('أهلاً ع الحلة 👋 عايز أطلب '+o.name+' من عروض التفريزات الشهرية');tfModal.hidden=false;document.body.style.overflow='hidden'};
+ const tfClose=()=>{tfModal.hidden=true;document.body.style.overflow=''};
+ document.querySelectorAll('.tf-tile').forEach(b=>b.addEventListener('click',()=>tfOpen(+b.dataset.tf)));
+ tfModal.addEventListener('click',e=>{if(e.target===tfModal||e.target.id==='tfClose')tfClose()});
+ document.addEventListener('keydown',e=>{if(!tfModal.hidden&&e.key==='Escape')tfClose()});
+}
 /* تكبير بوستر وجبات الخير */
 const khairTop=document.querySelector('.khair-top'),khairModal=document.getElementById('khairModal');
 if(khairTop&&khairModal){
