@@ -1621,7 +1621,7 @@ function ordmList(){
 function ordOpen(){ORD_PICK=null;$('ordS1').hidden=false;$('ordS2').hidden=true;$('ordmWallet').hidden=true;ordmList();$('ordm').hidden=false;document.body.style.overflow='hidden'}
 function ordClose(){$('ordm').hidden=true;document.body.style.overflow=''}
 function ordPick(id){const o=offerOf(id);if(!o)return;ORD_PICK=id;const p=byId[id];
- $('ordmPick').innerHTML=`<div class="ordm-item" style="cursor:default"><span><b>${esc(o.title)}</b><small>${esc(oSub(o)||'')}</small></span><span class="op num">${fmt(p.price)} ج</span></div>`;
+ $('ordmPick').innerHTML=`<div class="ordm-item" style="cursor:default"><span><b>${esc(o.title)}</b><small>${esc(o.desc||'')}</small></span><span class="op num">${fmt(p.price)} ج</span></div>`;
  $('ordmWallet').innerHTML=`<b>تحويل على ${esc(PAY_CFG.wallet.label)}</b><div class="wnum"><span class="num">${esc(PAY_CFG.wallet.number)}</span><button type="button" class="pay-copy" data-copy-payment="${esc(PAY_CFG.wallet.number)}">نسخ الرقم</button></div><ol>${PAY_CFG.wallet.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button class="ordm-go" type="button" data-ogo="محفظة">كمّل الأوردر وادفع محفظة</button>`;
  $('ordmWallet').hidden=true;
  document.querySelectorAll('.ordm-pay').forEach(b=>b.classList.remove('on'));
