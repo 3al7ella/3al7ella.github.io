@@ -537,6 +537,12 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .khair-poster{width:56px;height:auto;flex:0 0 auto;border-radius:9px;display:block}
 .khair-paynote{margin:6px 0 0;font-size:9.5px;font-weight:700;color:var(--mute);line-height:1.4;text-align:center}
 .khair-paynote a{color:var(--org);font-weight:900;text-decoration:underline}
+.khair-top{cursor:zoom-in}
+.khair-top:focus-visible{outline:3px solid var(--org);outline-offset:3px;border-radius:10px}
+.khair-modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:10px;background:#160b08e6;backdrop-filter:blur(3px)}
+.khair-modal[hidden]{display:none}
+.khair-modal img{max-width:min(100%,620px);max-height:86dvh;width:auto;height:auto;border-radius:14px;display:block;background:#fff;box-shadow:0 18px 60px #000a}
+.khair-modal-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border:0;border-radius:50%;background:#2a1a12cc;color:#fff;font-size:26px;line-height:1;cursor:pointer}
 </style>
 <link rel="stylesheet" href="daily-offer.css?v=3">
 <link rel="stylesheet" href="menu-refresh.css?v=1">
@@ -577,6 +583,10 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   <p class="khair-paynote">الدفع: كاش مع المندوب · <a href="https://ipn.eg/S/hamdymohamed12/instapay/8cJrLF" target="_blank" rel="noopener">إنستاباي</a></p>
  </div>
 </section>
+<div class="khair-modal" id="khairModal" hidden role="dialog" aria-modal="true" aria-label="أصناف وجبات الخير">
+ <button class="khair-modal-close" type="button" id="khairModalClose" aria-label="إغلاق الصورة">×</button>
+ <img id="khairModalImg" src="khair-poster.webp" width="1000" height="1152" alt="بوستر وجبات الخير من ع الحلة — الأصناف" loading="lazy">
+</div>
 
 
 
@@ -1457,6 +1467,17 @@ function storyOrder(toWhatsApp){
 }
 document.getElementById('storyAdd').addEventListener('click',()=>storyOrder(false));
 document.getElementById('storyWa').addEventListener('click',()=>storyOrder(true));
+/* تكبير بوستر وجبات الخير */
+const khairTop=document.querySelector('.khair-top'),khairModal=document.getElementById('khairModal');
+if(khairTop&&khairModal){
+ const openKhair=()=>{khairModal.hidden=false;document.body.style.overflow='hidden'};
+ const closeKhair=()=>{khairModal.hidden=true;document.body.style.overflow=''};
+ khairTop.setAttribute('role','button');khairTop.tabIndex=0;khairTop.setAttribute('aria-label','اعرض صورة أصناف وجبات الخير');
+ khairTop.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openKhair()});
+ khairTop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openKhair()}});
+ khairModal.addEventListener('click',e=>{if(e.target===khairModal||e.target.id==='khairModalClose')closeKhair()});
+ document.addEventListener('keydown',e=>{if(!khairModal.hidden&&e.key==='Escape')closeKhair()});
+}
 start(ROWS);
 // لا نعالج صورة الـ sprite عند فتح الصفحة؛ تُحمّل عند دخول العميل إلى قسم منتجات فقط.
 if(VIEW==='cat')ensureProductSprite();
