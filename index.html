@@ -543,6 +543,37 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .tf-modal img{max-width:min(100%,560px);max-height:76dvh;width:auto;height:auto;border-radius:14px;background:#fff;display:block}
 .tf-order{display:inline-flex;align-items:center;justify-content:center;height:46px;min-width:210px;padding:0 24px;border-radius:14px;background:#1FA855;color:#fff;font-size:16px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px #0007}
 .tf-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border:0;border-radius:50%;background:#2a1a12cc;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+/* اطلب العرض: خطوتين */
+.ordm{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center;background:#160b08e6;backdrop-filter:blur(3px)}
+.ordm[hidden]{display:none}
+.ordm-box{background:#FFF8EF;color:#3A1A0C;width:100%;max-width:560px;max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 14px calc(16px + env(safe-area-inset-bottom));position:relative}
+.ordm-x{position:absolute;top:8px;left:8px;width:40px;height:40px;border:0;border-radius:50%;background:#2a1a12cc;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.ordm h3{margin:6px 0 4px;font-size:17px;font-weight:900;text-align:center}
+.ordm-sub{margin:0 0 12px;text-align:center;font-size:12px;color:#7a5a45;font-weight:700}
+.ordm-grp{margin:10px 0 4px;font-size:12.5px;font-weight:900;color:#B3261A}
+.ordm-list{display:flex;flex-direction:column;gap:8px}
+.ordm-item{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:10px 12px;border:2px solid #EFE2D2;border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.ordm-item b{font-size:14px;font-weight:900;display:block}
+.ordm-item small{display:block;font-size:11.5px;color:#7a5a45;font-weight:700;margin-top:2px}
+.ordm-item .op{margin-inline-start:auto;font-weight:900;color:#B3261A;white-space:nowrap;font-size:14px}
+.ordm-pays{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ordm-pay{display:block;width:100%;text-align:right;padding:12px 14px;border:2px solid #EFE2D2;border-radius:14px;background:#fff;font:inherit;font-size:15px;font-weight:900;cursor:pointer}
+.ordm-pay small{display:block;font-size:11.5px;font-weight:700;color:#7a5a45;margin-top:3px}
+.ordm-pay.on{border-color:#1FA855;box-shadow:0 0 0 2px #1FA85522}
+.ordm-wallet{margin-top:12px;padding:12px;border-radius:14px;background:#EAF7EE;border:2px solid #1FA855}
+.ordm-wallet .wnum{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:20px;font-weight:900;margin:6px 0}
+.ordm-wallet ol{margin:6px 18px 0 0;padding:0;font-size:12.5px;font-weight:700;line-height:1.8}
+.ordm-go{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;background:#1FA855;color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.ordm-back{display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:12px;background:none;color:#7a5a45;font:inherit;font-size:13px;font-weight:900;cursor:pointer;text-decoration:underline}
+.btn.ipay{background:#6B2FD6;color:#fff}
+.pay-help.ipay-help,.pay-help#payHelp{display:flex;flex-direction:column;gap:6px}
+.pay-help ol{margin:4px 18px 0 0;padding:0;font-size:12px;font-weight:700;line-height:1.8}
+.pay-help .ipa-num{font-weight:900;font-size:15px;color:#3A1A0C;background:#fff;border:2px dashed #1FA855;border-radius:10px;padding:8px 10px;text-align:center;word-break:break-all}
+.pay-help.ipay-help .ipa-num{border-color:#6B2FD6}
+.pay-help.ipay-help b{font-size:13px}
+.pay-help.ipay-help .ipa-num{font-weight:900;font-size:15px;color:#3A1A0C;background:#fff;border:2px dashed #6B2FD6;border-radius:10px;padding:8px 10px;text-align:center;word-break:break-all}
+.pay-help.ipay-help .pay-open{margin-top:2px;padding:12px;border:0;border-radius:12px;background:#6B2FD6;color:#fff;font:inherit;font-size:14.5px;font-weight:900;cursor:pointer}
+.pay-help.ipay-help small{font-size:11px;font-weight:700;color:#7a5a45}
 .khair{max-width:560px;margin:0 auto;padding:0 16px;display:flex;justify-content:flex-start}
 [data-daily-offer]:not([hidden])+.khair{margin-top:-14px}
 .khair-card{width:min(100%,208px);background:#fff;border:2px solid #EFE2D2;border-radius:14px;padding:7px;box-shadow:0 6px 16px rgba(90,40,15,.10)}
@@ -595,11 +626,32 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   <button class="tf-tile" type="button" data-tf="3" aria-label="اعرض تفريزات الخضار"><img src="tf-veg-thumb.webp" width="240" height="300" alt="تفريزات الخضار — بوكسات ع الحلة" loading="lazy" decoding="async"><span class="tf-cap">تفريزات الخضار</span></button>
  </div>
 </section>
+<div class="ordm" id="ordm" hidden role="dialog" aria-modal="true" aria-label="اطلب العرض">
+ <div class="ordm-box">
+  <button class="ordm-x" type="button" id="ordmX" aria-label="إغلاق">×</button>
+  <div id="ordS1">
+   <h3>١ · اختار العرض</h3>
+   <p class="ordm-sub">كل عروض التفريزات — الاسم والوزن والسعر</p>
+   <div class="ordm-list" id="ordmList"></div>
+  </div>
+  <div id="ordS2" hidden>
+   <h3>٢ · اختار طريقة الدفع</h3>
+   <div id="ordmPick"></div>
+   <div class="ordm-pays">
+    <button class="ordm-pay" type="button" data-opay="كاش">💵 كاش عند الاستلام<small>تدفع للمندوب وقت التسليم</small></button>
+    <button class="ordm-pay" type="button" data-opay="محفظة">📱 محفظة موبايل<small>تحوّل على رقم المحفظة وتبعت صورة التحويل</small></button>
+    <button class="ordm-pay" type="button" data-opay="إنستاباي">🏦 انستاباي<small>لينك دفع مباشر بعد ما الأوردر يتسجل</small></button>
+   </div>
+   <div class="ordm-wallet" id="ordmWallet" hidden></div>
+   <button class="ordm-back" type="button" id="ordmBack">ارجع للعروض</button>
+  </div>
+ </div>
+</div>
 <div class="tf-modal" id="tfModal" hidden role="dialog" aria-modal="true" aria-label="عروض التفريزات الشهرية">
  <button class="tf-close" type="button" id="tfClose" aria-label="إغلاق الصورة">×</button>
  <div class="tf-box">
   <img id="tfImg" src="tf-mix.webp" width="900" height="1125" alt="">
-  <a class="tf-order" id="tfOrder" href="https://wa.me/201275165496" target="_blank" rel="noopener">اطلب العرض</a>
+  <button class="tf-order" id="tfOrder" type="button">اطلب العرض</button>
  </div>
 </div>
 <div data-daily-offer hidden></div><section class="khair" aria-labelledby="khairTitle">
@@ -1238,8 +1290,13 @@ function hintHTML(){
  return '<div class="delivery-progress"><div class="dp-copy"><b>🚚 فاضلك '+fmt(remain)+' جنيه</b><small>وزوّد طلبك عشان التوصيل يبقى مجاني</small></div><div class="dp-track" role="progressbar" aria-label="التقدم نحو التوصيل المجاني" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(pct)+'"><span style="width:'+pct.toFixed(1)+'%"></span></div><small class="dp-foot">وصلت لـ '+Math.round(pct)+'٪ من حد التوصيل المجاني ('+fmt(FREE_OVER)+' جنيه)</small></div>';
 }
 function totals(big){const s=sub(),d=delFee(),pd=promoDisc(),base=Math.max(0,s+d-pd),adjust=up5(base)-base,t=up5(base);return `<div class="tot"><span>الأصناف</span><span class="num">${fmt(s)} ج</span></div><div class="tot"><span>التوصيل</span><span class="num">${d?fmt(d)+' ج':'مجاني'}</span></div>${pd?`<div class="tot promo"><span>🎁 خصم (كود ${esc(F.promo.code)})</span><span class="num">−${fmt(pd)} ج</span></div>`:''}${Math.abs(adjust)>0.001?`<div class="tot"><span>تقريب الحساب</span><span class="num">${adjust>0?'+':''}${fmt(adjust)} ج</span></div>`:''}${big?`<div class="tot big"><span>الإجمالي</span><span class="num">${fmt(t)} ج</span></div>`:''}`}
-function paymentHelpHTML(pay){if(pay==='كاش')return '<div class="pay-help" id="payHelp">💵 الدفع كاش عند استلام الأوردر من المندوب.</div>';if(pay==='إنستاباي')return '';if(pay==='محفظة')return '<div class="pay-help" id="payHelp">📱 حوّل من محفظتك الإلكترونية على رقم ع الحلة، وبعد التحويل ابعت صورة التحويل مع رسالة الأوردر على واتساب.<strong>01275165496</strong><button type="button" class="pay-copy" data-copy-payment="01275165496">نسخ الرقم</button></div>';return ''}
-const IPAY='https://ipn.eg/S/hamdymohamed12/instapay/8cJrLF';
+/* ---------- إعدادات الدفع: رقم المحفظة ولينك انستاباي من هنا وبس ---------- */
+const PAY_CFG={
+ wallet:{number:'01275165496',label:'محفظة ع الحلة',steps:['افتح تطبيق محفظتك (فودافون كاش · إتصالات كاش · أورنج كاش · وي باي)','حوّل مبلغ الأوردر على رقم المحفظة اللي فوق','خُد سكرين شوت للتحويل وابعته مع رسالة الأوردر على واتساب']},
+ instapay:{link:'https://ipn.eg/S/hamdymohamed12/instapay/8cJrLF',ipa:'hamdymohamed12@instapay'}
+};
+function paymentHelpHTML(pay){if(pay==='كاش')return '<div class="pay-help" id="payHelp">💵 الدفع كاش عند استلام الأوردر من المندوب.</div>';if(pay==='إنستاباي')return '<div class="pay-help ipay-help" id="payHelp"><b>تحويل انستاباي (IPA)</b><span class="ipa-num num">'+esc(PAY_CFG.instapay.ipa)+'</span><button type="button" class="pay-copy" data-copy-payment="'+esc(PAY_CFG.instapay.ipa)+'">نسخ الـIPA</button><button type="button" class="pay-open" data-open-ipay="1">افتح لينك الدفع بانستاباي 🏦</button><small>افتح اللينك بعد ما تبعت الأوردر، عشان نعرف التحويل لأي أوردر.</small></div>';if(pay==='محفظة')return '<div class="pay-help" id="payHelp"><b>📱 تحويل على '+esc(PAY_CFG.wallet.label)+'</b><span class="ipa-num num">'+esc(PAY_CFG.wallet.number)+'</span><button type="button" class="pay-copy" data-copy-payment="'+esc(PAY_CFG.wallet.number)+'">نسخ الرقم</button><ol>'+PAY_CFG.wallet.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>';return ''}
+const IPAY=PAY_CFG.instapay.link;
 function openIpay(){try{const w=window.open(IPAY,'_blank');if(w){w.opener=null;return}location.href=IPAY}catch(_){location.href=IPAY}}
 function drawSheet(){$('prog').hidden=true;$('shBack').hidden=true;
  const B=$('shBody'),Fo=$('shFoot');
@@ -1264,7 +1321,7 @@ function drawSheet(){$('prog').hidden=true;$('shBack').hidden=true;
   Fo.innerHTML=totals(true)+`<button type="button" class="btn full wa" id="reviewOrder" ${window.__CLOSED?'disabled':''}>راجع الفاتورة قبل الإرسال</button>`}
  else if(STEP===3){$('shTitle').textContent='راجع الفاتورة';B.innerHTML=`<div class="inv" id="inv">${esc(invoice())}</div>`+'<button type="button" class="btn full ghost" id="editDetails" style="margin-top:10px">تعديل الأصناف أو البيانات</button>'+(window.__CLOSED?'<p class="hint">معلش، مش بنستقبل أوردرات من الموقع دلوقتي — كلمنا واتساب</p>':'');
   Fo.innerHTML=`<button type="button" class="btn full wa" id="send" ${window.__CLOSED?'disabled':''}>تأكيد وإرسال على واتساب ✓</button>`}
- else if(STEP===4){$('shTitle').textContent='تم تسجيل الطلب 🎉';B.innerHTML=`<div class="done"><div class="big">✅</div><h3>طلبك اتسجل عندنا</h3><p>رقم الأوردر <b class="num">${esc(LAST.ref)}</b></p><p>فاضل خطوة مهمة: اضغط <b>إرسال</b> في واتساب عشان تفاصيل الأوردر توصلنا.</p><a class="btn full wa" href="${LAST.url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px">افتح واتساب واضغط إرسال</a><button type="button" class="btn full ghost" id="copyInv">انسخ الفاتورة</button></div>`;
+ else if(STEP===4){$('shTitle').textContent='تم تسجيل الطلب 🎉';B.innerHTML=`<div class="done"><div class="big">✅</div><h3>طلبك اتسجل عندنا</h3><p>رقم الأوردر <b class="num">${esc(LAST.ref)}</b></p><p>فاضل خطوة مهمة: اضغط <b>إرسال</b> في واتساب عشان تفاصيل الأوردر توصلنا.</p><a class="btn full wa" href="${LAST.url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px">افتح واتساب واضغط إرسال</a>${F.pay==='إنستاباي'?'<button type="button" class="btn full ipay" id="payIpay" style="margin-bottom:8px">ادفع دلوقتي بانستاباي 🏦</button><p class="hint">الأوردر اتسجل — اللينك هيفتح في تاب جديد</p>':''}<button type="button" class="btn full ghost" id="copyInv">انسخ الفاتورة</button></div>`;
   Fo.innerHTML='<button type="button" class="btn full dark" id="newOrder">أوردر جديد</button>'}
  else{$('shTitle').textContent='محتاجين تأكيد الطلب';B.innerHTML=`<div class="done"><div class="big">⚠️</div><h3>الطلب ما اتسجلش على الموقع</h3><p>لكن جهزنا رسالة الأوردر. افتح واتساب واضغط <b>إرسال</b> عشان توصلنا مباشرة.</p><p>رقم الأوردر <b class="num">${esc(LAST.ref)}</b></p><a class="btn full wa" href="${LAST.url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px">إرسال الأوردر على واتساب</a><button type="button" class="btn full ghost" id="copyInv">انسخ الفاتورة</button></div>`;
   Fo.innerHTML='<button type="button" class="btn full dark" id="newOrder">أوردر جديد</button>'}}
@@ -1306,8 +1363,10 @@ function invoice(){
   '❤️ شكرًا لطلبك من ع الحلة'
  ].filter(Boolean).join('\n')
 }
- $('shBody').addEventListener('click',e=>{const _pi=e.target.closest&&e.target.closest('input[name="pay"]');if(_pi&&_pi.value==='إنستاباي'&&F.pay==='إنستاباي')openIpay();const payCopy=e.target.closest('[data-copy-payment]');if(payCopy){const value=payCopy.dataset.copyPayment||'01275165496';copy(value);toast(value.includes('@')?'عنوان InstaPay اتنسخ ✓':'رقم الدفع اتنسخ ✓');return}const clear=e.target.closest('[data-clear-cart]');if(clear){if(window.confirm('متأكد إنك عايز تفضّي السلة بالكامل؟')){cart={};save();drawSheet();toast('السلة بقت فاضية')}return}const u=e.target.closest('[data-upsell]');if(u){const id=u.dataset.upsell;if(byId[id]){setQty(id,(cart[id]||0)+stepOf(byId[id]));drawSheet();toast('اتضافت الإضافة للسلة ✓')}return}const r=e.target.closest('[data-rm]');if(r){const k=r.dataset.rm,q=cart[k];setQty(k,0);drawSheet();undo('اتشال من السلة',()=>{setQty(k,q);drawSheet()});return}
+ $('shBody').addEventListener('click',e=>{const payCopy=e.target.closest('[data-copy-payment]');if(payCopy){const value=payCopy.dataset.copyPayment||'01275165496';copy(value);toast(value.includes('@')?'عنوان InstaPay اتنسخ ✓':'رقم الدفع اتنسخ ✓');return}const clear=e.target.closest('[data-clear-cart]');if(clear){if(window.confirm('متأكد إنك عايز تفضّي السلة بالكامل؟')){cart={};save();drawSheet();toast('السلة بقت فاضية')}return}const u=e.target.closest('[data-upsell]');if(u){const id=u.dataset.upsell;if(byId[id]){setQty(id,(cart[id]||0)+stepOf(byId[id]));drawSheet();toast('اتضافت الإضافة للسلة ✓')}return}const r=e.target.closest('[data-rm]');if(r){const k=r.dataset.rm,q=cart[k];setQty(k,0);drawSheet();undo('اتشال من السلة',()=>{setQty(k,q);drawSheet()});return}
  const b=e.target.closest('[data-kd]');if(b){const k=b.closest('[data-k]').dataset.k;const p=byId[pidOf(k)];setQty(k,(cart[k]||0)+(+b.dataset.kd)*(p.isOffer?1:stepOf(p)));drawSheet();return}
+ if(e.target.id==='payIpay'){openIpay();return}
+ if(e.target.closest&&e.target.closest('[data-open-ipay]')){openIpay();return}
  if(e.target.id==='copyInv'){copy(LAST.text)}
  if(e.target.id==='editDetails'){STEP=1;drawSheet();return}
  if(e.target.id==='editAd'){EDIT=true;drawSheet();const n=$('fName');if(n)n.focus()}
@@ -1322,7 +1381,7 @@ $('shFoot').addEventListener('click',e=>{const id=e.target.id;
  if(id==='send'){if(ORDER_SENDING||window.__CLOSED)return;readF();if(!validate())return;persist();ORDER_SENDING=true;const sb=$('send');if(sb)sb.disabled=true;T('begin_checkout',{currency:'EGP',value:sub()});sendOrder();return}
  if(id==='newOrder'){ORDER_SENDING=false;REF='';LAST={};cart={};F.promo=null;save();refresh();closeSheet();goHome()}});
 $('shBody').addEventListener('input',e=>{if(e.target.matches('input,textarea,select')){const el=e.target;el.classList.remove('bad');const n=el.nextElementSibling;if(n&&n.tagName==='EM'&&!n.style.color)n.remove()}});
-$('shBody').addEventListener('change',e=>{if(e.target.matches('input[name="pay"]')){F.pay=e.target.value;persist();if(F.pay==='إنستاباي')openIpay();const h=$('payHelp');if(h)h.outerHTML=paymentHelpHTML(F.pay);else{const box=e.target.closest('.fld');if(box)box.insertAdjacentHTML('beforeend',paymentHelpHTML(F.pay))}}});
+$('shBody').addEventListener('change',e=>{if(e.target.matches('input[name="pay"]')){F.pay=e.target.value;persist();const h=$('payHelp');if(h)h.outerHTML=paymentHelpHTML(F.pay);else{const box=e.target.closest('.fld');if(box)box.insertAdjacentHTML('beforeend',paymentHelpHTML(F.pay))}}});
 async function sendOrder(){if(window.__CLOSED)return;
  if(F.promo){try{await FB.promoUse(F.promo.code)}catch(e){F.promo=null;ORDER_SENDING=false;const rsb=$('send');if(rsb)rsb.disabled=false;STEP=3;drawSheet();toast('الكود ده خلص — الفاتورة اتعدلت من غير خصم، راجعها وابعت تاني');return}}
  const text=invoice(),ent=Object.entries(cart),s=sub(),d=delFee(),pd=promoDisc();
@@ -1544,12 +1603,47 @@ document.getElementById('storyWa').addEventListener('click',()=>storyOrder(true)
 const TF_OFFERS=[{img:'tf-mix.webp',name:'عرض الميكس'},{img:'tf-meat.webp',name:'مصنعات اللحوم'},{img:'tf-chicken.webp',name:'مصنعات الفراخ'},{img:'tf-veg.webp',name:'تفريزات الخضار'}];
 const tfModal=document.getElementById('tfModal'),tfImg=document.getElementById('tfImg'),tfOrder=document.getElementById('tfOrder');
 if(tfModal&&tfImg&&tfOrder){
- const tfOpen=i=>{const o=TF_OFFERS[i];if(!o)return;tfImg.src=o.img;tfImg.alt=o.name+' — عروض التفريزات الشهرية';tfOrder.href='https://wa.me/201275165496?text='+encodeURIComponent('أهلاً ع الحلة 👋 عايز أطلب '+o.name+' من عروض التفريزات الشهرية');tfModal.hidden=false;document.body.style.overflow='hidden'};
+ const tfOpen=i=>{const o=TF_OFFERS[i];if(!o)return;tfImg.src=o.img;tfImg.alt=o.name+' — عروض التفريزات الشهرية';tfModal.hidden=false;document.body.style.overflow='hidden'};
  const tfClose=()=>{tfModal.hidden=true;document.body.style.overflow=''};
  document.querySelectorAll('.tf-tile').forEach(b=>b.addEventListener('click',()=>tfOpen(+b.dataset.tf)));
  tfModal.addEventListener('click',e=>{if(e.target===tfModal||e.target.id==='tfClose')tfClose()});
  document.addEventListener('keydown',e=>{if(!tfModal.hidden&&e.key==='Escape')tfClose()});
+ tfOrder.addEventListener('click',()=>{tfClose();ordOpen()});
 }
+/* ---------- اطلب العرض: خطوة ١ اختيار العرض، خطوة ٢ طريقة الدفع ---------- */
+const ORD_GROUPS=[['boxes','بوكسات ع الحلة'],['bags','شنط ع الحلة'],['freezer','أكياس الخضار'],['storage','تجهيز وتخزين'],['bride','صواني العروسة']];
+let ORD_PICK=null;
+function ordmList(){
+ const h=ORD_GROUPS.map(([g,label])=>{const L=OFFERS.filter(o=>o.g===g);if(!L.length)return '';
+  return `<p class="ordm-grp">${label}</p>`+L.map(o=>{const p=byId[o.id];const sub=o.desc||'';
+   return `<button class="ordm-item" type="button" data-opick="${o.id}"><span><b>${esc(o.title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><span class="op num">${fmt(p.price)} ج</span></button>`}).join('')}).join('');
+ $('ordmList').innerHTML=h||'<p class="hint">مفيش عروض متاحة دلوقتي</p>';
+}
+function ordOpen(){ORD_PICK=null;$('ordS1').hidden=false;$('ordS2').hidden=true;$('ordmWallet').hidden=true;ordmList();$('ordm').hidden=false;document.body.style.overflow='hidden'}
+function ordClose(){$('ordm').hidden=true;document.body.style.overflow=''}
+function ordPick(id){const o=offerOf(id);if(!o)return;ORD_PICK=id;const p=byId[id];
+ $('ordmPick').innerHTML=`<div class="ordm-item" style="cursor:default"><span><b>${esc(o.title)}</b><small>${esc(oSub(o)||'')}</small></span><span class="op num">${fmt(p.price)} ج</span></div>`;
+ $('ordmWallet').innerHTML=`<b>تحويل على ${esc(PAY_CFG.wallet.label)}</b><div class="wnum"><span class="num">${esc(PAY_CFG.wallet.number)}</span><button type="button" class="pay-copy" data-copy-payment="${esc(PAY_CFG.wallet.number)}">نسخ الرقم</button></div><ol>${PAY_CFG.wallet.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button class="ordm-go" type="button" data-ogo="محفظة">كمّل الأوردر وادفع محفظة</button>`;
+ $('ordmWallet').hidden=true;
+ document.querySelectorAll('.ordm-pay').forEach(b=>b.classList.remove('on'));
+ $('ordS1').hidden=true;$('ordS2').hidden=false;
+}
+function ordGo(pay){
+ if(!ORD_PICK)return;const id=ORD_PICK;
+ setQty(id,(cart[id]||0)+1);
+ F.pay=pay;persist();
+ ordClose();openSheet();
+ F.pay=pay;persist();drawSheet();
+ toast(pay==='انستاباي'?'اتضاف العرض — كمّل الأوردر وبعدها افتح لينك الدفع':'اتضاف العرض للسلة — كمّل بياناتك');
+}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-copy-payment]');if(c){copy(c.dataset.copyPayment||PAY_CFG.wallet.number);toast('رقم المحفظة اتنسخ ✓');return}
+ const b=e.target.closest('[data-opick]');if(b){ordPick(b.dataset.opick);return}
+ const w=e.target.closest('[data-ogo]');if(w){ordGo(w.dataset.ogo);return}
+ const p=e.target.closest('[data-opay]');if(p){const pay=p.dataset.opay;document.querySelectorAll('.ordm-pay').forEach(x=>x.classList.toggle('on',x===p));if(pay==='محفظة'){$('ordmWallet').hidden=false}else{ordGo(pay)}return}
+ if(e.target.id==='ordmX'||e.target.id==='ordmBack'){if(e.target.id==='ordmBack'){$('ordS2').hidden=true;$('ordS1').hidden=false;return}ordClose();return}
+ if(e.target.id==='ordm'){ordClose()}
+});
 /* تكبير بوستر وجبات الخير */
 const khairTop=document.querySelector('.khair-top'),khairModal=document.getElementById('khairModal');
 if(khairTop&&khairModal){
