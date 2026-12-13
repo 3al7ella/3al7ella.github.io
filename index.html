@@ -617,7 +617,7 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   <p class="wl-sr">محاشي .. خضار .. وجبات</p>
  </div>
 </section>
-<section class="tf" aria-labelledby="tfTitle">
+<section class="tf" id="tfStrip" aria-labelledby="tfTitle">
  <h2 class="tf-title" id="tfTitle">عروض التفريزات الشهرية</h2>
  <div class="tf-row">
   <button class="tf-tile" type="button" data-tf="0" aria-label="اعرض عرض الميكس"><img src="tf-mix-thumb.webp" width="240" height="300" alt="عرض الميكس — بوكسات ع الحلة" loading="lazy" decoding="async"><span class="tf-cap">عرض الميكس</span></button>
@@ -740,10 +740,6 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
  <section class="sec" id="howto">
   <div class="sech"><h2>تطلب إزاي؟ في ٣ خطوات</h2></div>
   <div class="steps"><div><b>1</b>اختار أصنافك<small>اضغط «أضف للسلة»</small></div><div><b>2</b>اكتب بياناتك<small>الاسم والموبايل والعنوان، واختار الدفع</small></div><div><b>3</b>راجع وابعت<small>اضغط «تأكيد وإرسال»، وفي واتساب اضغط «إرسال»</small></div></div>
- </section>
- <section class="sec" id="offers">
-  <div class="sech"><h2>عروض ع الحلة 🔥</h2></div>
-  <div class="folders" id="folders"></div>
  </section>
   <section class="special-request" id="specialRequestCard" aria-labelledby="specialRequestTitle">
    <div class="sr-head"><div class="sr-icon" aria-hidden="true">🥬</div><div><h2 id="specialRequestTitle">خضارك الطازة من السوق</h2><div class="sr-sub">اختار الخضار اللي محتاجه، وإحنا نشتريهولك طازة حسب طلبك.</div></div></div>
@@ -1115,7 +1111,7 @@ function folderTile(f){const os=OFFERS.filter(o=>f.gs.includes(o.g));if(!os.leng
  const cnt=n=>n===1?'عرض واحد':n===2?'عرضين':n+' عروض';
  const body=f.gs.map(g=>{const L=os.filter(o=>o.g===g);if(!L.length)return '';const mn=Math.min(...L.map(o=>byId[o.id].price));return `<span class="fr2"><em>${esc(GT[g]||'')}</em><i></i><b>${cnt(L.length)} · من <span class="num">${fmt(mn)}</span> ج</b></span>`}).join('');
  return `<button type="button" class="fold f-${f.k}" data-fold="${f.k}"><span class="fh"><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></span><span class="fb">${body}</span><span class="fgo">افتح الفولدر<b><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></b></span></button>`}
-function renderRail(){const el=$('folders');el.innerHTML=FOLDERS.map(folderTile).filter(Boolean).join('');$('offers').hidden=false;renderStoryRail()}
+function renderRail(){const el=$('folders');if(el){el.innerHTML=FOLDERS.map(folderTile).filter(Boolean).join('');const of=$('offers');if(of)of.hidden=false}renderStoryRail()}
 function cheapHTML(f){return f.gs.map(g=>{const L=OFFERS.filter(o=>o.g===g);if(!L.length)return '';
  return `<section class="cg"><div class="cgh"><b>${GT[g]}</b><span>${GNOTE[g]||''}</span></div>${L.map((o,i)=>{const p=byId[o.id];const im=imgOf(o.img);const q=qtyOf(o.id);
   return `<article class="crow"><span class="cn num">${i+1}</span>${im?`<img src="${im}" alt="" loading="lazy" decoding="async" width="58" height="58">`:'<span class="cim">🧊</span>'}<div class="cb"><h3>${esc(oName(o))}</h3><p>${esc(oSub(o))}</p></div><div class="cpr"><span class="pr num">${fmt(p.price)} ج</span>${o.before>p.price?`<s class="num">${fmt(o.before)} ج</s>`:''}${q&&!o.pick?stepHTML(o.id):''}<button type="button" class="btn sm" data-oadd="${o.id}">اطلب العرض</button></div></article>`}).join('')}</section>`}).join('')}
@@ -1239,7 +1235,7 @@ $('back').addEventListener('click',()=>{if(history.state&&history.state.v&&histo
 
 window.addEventListener('popstate',e=>{const s=e.state||{};if(!$('sheet').hidden){closeSheet(true)}if(!$('osheet').hidden){closeOffer(true)}
  if(s.v==='cat'){openCat(s.k,s.s,false)}else if(s.v==='offers')openOffers(false,s.f);else if(s.v==='reviews')openReviews(false);else goHome(false)});
-document.querySelectorAll('.nav [data-nav]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.nav;if(n==='home'){goHome();scrollTo({top:0,behavior:'smooth'})}else if(n==='offers')openOffers();else openSheet()}));
+document.querySelectorAll('.nav [data-nav]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.nav;if(n==='home'){goHome();scrollTo({top:0,behavior:'smooth'})}else if(n==='offers'){goHome();const ts=document.getElementById('tfStrip');if(ts)ts.scrollIntoView({behavior:'smooth',block:'start'});else scrollTo({top:0,behavior:'smooth'})}else openSheet()}));
 let qT;$('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{const q=$('q').value.trim();$('qClr').hidden=!q;if(q){if(VIEW!=='search'){show('search')}else renderList()}else goHome(false)},150)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('q').blur();const q=$('q').value.trim();if(q)T('search',{search_term:q})}});
 $('qClr').addEventListener('click',()=>{$('q').value='';goHome(false);$('q').focus()});
