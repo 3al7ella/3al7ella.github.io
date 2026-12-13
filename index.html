@@ -1112,8 +1112,8 @@ const incTxt=x=>(x[0]?x[0]+' ':'')+x[1];
 function oName(o){return String(o.title).split(' — ')[0]}
 function oSub(o){const t=String(o.title).split(' — ')[1];if(o.inc.length>1)return o.inc.map(incTxt).join(' + ');return o.desc&&o.desc!=='عرض تخزين'?o.desc:(t||'')}
 function folderTile(f){const os=OFFERS.filter(o=>f.gs.includes(o.g));if(!os.length)return '';
- const body=f.k!=='cheap'?os.map(o=>`<span class="fr2"><em>${esc(o.title)}</em><i></i><b class="num">${fmt(byId[o.id].price)} ج</b></span>`).join('')
-  :f.gs.map(g=>{const L=os.filter(o=>o.g===g);if(!L.length)return '';const mn=Math.min(...L.map(o=>byId[o.id].price));return `<span class="fr2"><em>${GT[g]}</em><i></i><b>${L.length} عروض · من <span class="num">${fmt(mn)}</span> ج</b></span>`}).join('');
+ const cnt=n=>n===1?'عرض واحد':n===2?'عرضين':n+' عروض';
+ const body=f.gs.map(g=>{const L=os.filter(o=>o.g===g);if(!L.length)return '';const mn=Math.min(...L.map(o=>byId[o.id].price));return `<span class="fr2"><em>${esc(GT[g]||'')}</em><i></i><b>${cnt(L.length)} · من <span class="num">${fmt(mn)}</span> ج</b></span>`}).join('');
  return `<button type="button" class="fold f-${f.k}" data-fold="${f.k}"><span class="fh"><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></span><span class="fb">${body}</span><span class="fgo">افتح الفولدر<b><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></b></span></button>`}
 function renderRail(){const el=$('folders');el.innerHTML=FOLDERS.map(folderTile).filter(Boolean).join('');$('offers').hidden=false;renderStoryRail()}
 function cheapHTML(f){return f.gs.map(g=>{const L=OFFERS.filter(o=>o.g===g);if(!L.length)return '';
