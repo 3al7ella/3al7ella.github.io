@@ -606,6 +606,29 @@ body.xmas main#vHome>.sec>.sech{margin-bottom:8px}
 <link rel="stylesheet" href="daily-offer.css?v=3">
 <link rel="stylesheet" href="menu-refresh.css?v=1">
 <link rel="stylesheet" href="winter-landing.css?v=1">
+<style>
+/* ---- بلوك رمضان في الرئيسية (جنب عرض اليوم) ---- */
+.duo{display:grid;grid-template-columns:1fr;gap:12px;align-items:start;max-width:1000px;margin:12px auto 10px;padding:0 16px;box-sizing:border-box}
+.duo #doMount{width:100%;max-width:100%;margin:0}
+.duo+.tf{padding-top:10px;padding-bottom:12px}
+.ram{position:relative;order:-1;border:2px solid #B5161E;border-radius:24px;background:#FFF5E7;color:#2A1A12;padding:20px 22px;box-shadow:0 8px 24px #8E0F1614;font-family:Cairo,system-ui,sans-serif;text-align:center;box-sizing:border-box}
+.ram-cover{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.ram-top{display:flex;align-items:center;justify-content:center;gap:10px;text-align:right}
+.ram-top img{width:46px;height:46px;border-radius:50%;flex:none;background:#fff}
+.ram-top b{display:block;font-size:19px;font-weight:900;color:#8E0F16;line-height:1.35}
+.ram-top small{display:block;font-size:12px;font-weight:800;color:#744B31;letter-spacing:.4px}
+.ram-badge{display:inline-block;margin:10px 0 0;border-radius:30px;background:#B5161E;color:#fff;font-size:13px;font-weight:900;padding:3px 14px;line-height:1.8}
+.ram-title{font-size:clamp(20px,2.6vw,27px);line-height:1.55;font-weight:900;color:#8E0F16;margin:8px 0 6px}
+.ram-sub{font-size:15px;line-height:1.9;font-weight:700;margin:0 0 14px}
+.ram-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0;margin:0 0 8px}
+.ram-chips li{background:#fff;border:1px solid #E8D3B9;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;color:#8E0F16;line-height:1.7;white-space:nowrap}
+.ram-note{font-size:12.5px;font-weight:800;color:#744B31;margin:0 0 12px}
+.ram-acts{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.ram-main{display:inline-block;padding:12px 22px;border-radius:14px;background:#B5161E;color:#fff;text-decoration:none;font-size:16px;font-weight:900;line-height:1.6}
+.ram-alt{display:inline-block;padding:9px 16px;border-radius:12px;background:#fff;border:2px solid #B5161E;color:#B5161E;text-decoration:none;font-size:14px;font-weight:900;line-height:1.6}
+.ram-main:focus-visible,.ram-alt:focus-visible{outline:3px solid #E83904;outline-offset:3px}
+@media(max-width:600px){.ram-chips{gap:6px}.ram-chips li{font-size:11.5px;padding:4px 9px;line-height:1.7}.ram-note{font-size:11.5px}.ram{padding:16px 18px;border-radius:20px}.ram-title{font-size:21px}.ram-sub{font-size:14px}.ram-acts{flex-direction:column;align-items:stretch}.ram-main,.ram-alt{display:block;text-align:center}.ram-main{padding:13px 18px}.ram-alt{padding:11px 16px}}
+</style>
 <script src="daily-offer.js?v=3" defer></script>
 </head>
 <body class="xmas">
@@ -625,7 +648,19 @@ body.xmas main#vHome>.sec>.sech{margin-bottom:8px}
   <p class="wl-sr">محاشي .. خضار .. وجبات</p>
  </div>
 </section>
+<div class="duo">
 <div data-daily-offer id="doMount" hidden></div>
+<section class="ram" id="ramadanBlock" aria-labelledby="ramTitle">
+ <a class="ram-cover" href="https://wa.me/201275165496?text=%D8%B1%D9%85%D8%B6%D8%A7%D9%86+%D8%AC%D8%A7%D9%86%D8%A7+%F0%9F%8C%99+%D8%B9%D8%A7%D9%8A%D8%B2+%D9%81%D9%8A+%D8%B1%D9%85%D8%B6%D8%A7%D9%86%3A+" target="_blank" rel="noopener" tabindex="-1" aria-label="قولنا نفسك في إيه على واتساب"></a>
+ <div class="ram-top"><img src="logo.webp" alt="لوجو ع الحلة" width="46" height="46" loading="lazy" decoding="async"><span><b>رمضان جانا</b><small>ع الحلة · 3AL7ELLA</small></span></div>
+ <span class="ram-badge">🌙 رمضان والعيد</span>
+ <h2 class="ram-title" id="ramTitle">رمضان والعيد على الأبواب.. والمنيو بيتجهز بأفكاركم!</h2>
+ <p class="ram-sub">الباكدج نص كيلو للطبق اللي نفسك فيه، وكحك وبسكوت العيد بسمنة بلدي أو مستورد.</p>
+ <ul class="ram-chips"><li>كنافة</li><li>قطايف</li><li>زلبيّة</li><li>كحك العيد</li><li>بسكوت العيد</li><li>رقاق باللحمة</li><li>حواوشي</li><li>سجق إسكندري</li><li>شاورما فراخ</li><li>كفتة</li><li>ممبار</li><li>بشاميل</li><li>جولاش</li></ul>
+ <p class="ram-note">الأسعار بتتظبط وهتنزل على المنيو</p>
+ <div class="ram-acts"><a class="ram-main" href="https://wa.me/201275165496?text=%D8%B1%D9%85%D8%B6%D8%A7%D9%86+%D8%AC%D8%A7%D9%86%D8%A7+%F0%9F%8C%99+%D8%B9%D8%A7%D9%8A%D8%B2+%D9%81%D9%8A+%D8%B1%D9%85%D8%B6%D8%A7%D9%86%3A+" target="_blank" rel="noopener">قولنا نفسك في إيه</a><a class="ram-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSc6sS3FyN3B_xhqH2ToYuVhhMxBb5PpKTXVJGzuOmbWt-TQ2Q/viewform" target="_blank" rel="noopener">اختار من القايمة</a></div>
+</section>
+</div>
 <section class="tf" id="tfStrip" aria-labelledby="tfTitle">
  <h2 class="tf-title" id="tfTitle">عروض التفريزات الشهرية</h2>
  <div class="tf-row">
