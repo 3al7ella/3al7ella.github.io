@@ -620,6 +620,8 @@ body.xmas .khair{margin-top:12px}
 body.xmas main#vHome>.sec{margin-top:8px}
 body.xmas main#vHome>.sec>.sech{margin-bottom:8px}
 .tf{padding:8px 16px 0}
+/* العروض والبوسترات المثبتة تظهر في الرئيسية فقط */
+body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{display:none!important}
 </style>
 <link rel="stylesheet" href="daily-offer.css?v=3">
 <link rel="stylesheet" href="menu-refresh.css?v=1">
@@ -1265,7 +1267,7 @@ function renderList(){const q=$('q').value.trim();const L=$('list'),C=$('vchips'
  L.innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-meal-jump]');if(!b)return;const target=document.getElementById(b.dataset.mealJump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const b=e.target.closest('#vchips [data-sub],.stile[data-sub]');if(!b)return;SUB=+b.dataset.sub;const c=CATS.find(x=>x.key===CUR);if(c&&c.tiles)history.pushState({v:'cat',k:CUR,s:SUB},'','#c-'+CUR);renderList();scrollTo({top:0})});
-function show(v){VIEW=v;const home=v==='home';$('vHome').hidden=!home;$('vList').hidden=home;document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===(home?'home':v==='offers'?'offers':''))));if(!home)renderList();else renderHome()}
+function show(v){VIEW=v;const home=v==='home';document.body.classList.toggle('menu-subview',!home);$('vHome').hidden=!home;$('vList').hidden=home;document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===(home?'home':v==='offers'?'offers':''))));if(!home)renderList();else renderHome()}
 function openCat(key,sub,push=true){const cc=ALL_CATS.find(x=>x.key===key);if(sub===undefined)sub=cc&&cc.tiles?-1:0;CUR=key;SUB=sub;$('q').value='';$('qClr').hidden=true;show('cat');ensureProductSprite();scrollTo({top:0});if(push)history.pushState({v:'cat',k:key,s:sub},'','#c-'+key);const c=ALL_CATS.find(x=>x.key===key);T('open_category',{category:c?c.title:key})}
 function openOffers(push=true,fold){if(fold&&FOLDERS.some(x=>x.k===fold))FOLD=fold;if(!FOLDERS.some(x=>x.k===FOLD))FOLD='bride';$('q').value='';$('qClr').hidden=true;show('offers');scrollTo({top:0});if(push)history.pushState({v:'offers',f:FOLD},'','#offers-'+FOLD);T('open_folder',{folder:FOLD})}
 function goHome(push=true){$('q').value='';$('qClr').hidden=true;show('home');if(push)history.pushState({v:'home'},'',location.pathname+location.search)}
