@@ -177,7 +177,7 @@
         mount.append(article);
       });
     });
-    renderPop(shown);
+    closePop(); // يظهر عرض اليوم في الشريط فقط، بدون نافذة مكررة بنفس المحتوى
     const next = offers.flatMap(offer => [offer.startTime, offer.endTime]).filter(time => time > now);
     if (next.length) timer = setTimeout(render, Math.min(Math.min(next) - now + 25, 2147483647));
   }
