@@ -558,7 +558,7 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.tf-tile{transition:none}}
 .tf-modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:12px;background:#160b08e6;backdrop-filter:blur(3px)}
 .tf-modal[hidden]{display:none}
-.tf-box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%}
+.tf-box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%;position:relative}.tf-modal.tf-veg-open .tf-box:after{content:'بسلة بالجزر';position:absolute;top:52.8%;right:5.8%;width:26%;height:5.1%;display:flex;align-items:center;justify-content:center;background:#fffaf0;color:#7f2118;border-radius:4px;font-family:Cairo,Arial,sans-serif;font-size:clamp(10px,3.1vw,22px);font-weight:900;white-space:nowrap;pointer-events:none}
 .tf-modal img{max-width:min(100%,560px);max-height:76dvh;width:auto;height:auto;border-radius:14px;background:#fff;display:block}
 .tf-order{display:inline-flex;align-items:center;justify-content:center;height:46px;min-width:210px;padding:0 24px;border-radius:14px;background:#1FA855;color:#fff;font-size:16px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px #0007}
 .tf-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border:0;border-radius:50%;background:#2a1a12cc;color:#fff;font-size:26px;line-height:1;cursor:pointer}
@@ -1643,7 +1643,7 @@ document.getElementById('storyWa').addEventListener('click',()=>storyOrder(true)
 const TF_OFFERS=[{img:'tf-mix.webp',name:'عرض الميكس'},{img:'tf-meat.webp',name:'مصنعات اللحوم'},{img:'tf-chicken.webp',name:'مصنعات الفراخ'},{img:'tf-veg.webp',name:'تفريزات الخضار'}];
 const tfModal=document.getElementById('tfModal'),tfImg=document.getElementById('tfImg'),tfOrder=document.getElementById('tfOrder');
 if(tfModal&&tfImg&&tfOrder){
- const tfOpen=i=>{const o=TF_OFFERS[i];if(!o)return;tfImg.src=o.img;tfImg.alt=o.name+' — عروض التفريزات الشهرية';tfModal.hidden=false;document.body.style.overflow='hidden'};
+ const tfOpen=i=>{const o=TF_OFFERS[i];if(!o)return;tfImg.src=o.img;tfImg.alt=o.name+' — عروض التفريزات الشهرية';tfModal.classList.toggle('tf-veg-open',i===3);tfModal.hidden=false;document.body.style.overflow='hidden'};
  const tfClose=()=>{tfModal.hidden=true;document.body.style.overflow=''};
  document.querySelectorAll('.tf-tile').forEach(b=>b.addEventListener('click',()=>tfOpen(+b.dataset.tf)));
  tfModal.addEventListener('click',e=>{if(e.target===tfModal||e.target.id==='tfClose')tfClose()});
