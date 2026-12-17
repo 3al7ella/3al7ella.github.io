@@ -327,6 +327,24 @@ footer{text-align:center;color:var(--mute);font-weight:700;font-size:13px;paddin
 .adc small{display:block;color:var(--mute);font-weight:700;font-size:12.5px}
 .adc button{border:0;background:#FFF0E2;color:var(--org);font:900 13px Cairo,sans-serif;border-radius:10px;padding:6px 12px;cursor:pointer}
 .notebtn{border:0;background:none;color:var(--org);font:900 13.5px Cairo,sans-serif;padding:2px 0 10px;cursor:pointer}
+.meal-intro{grid-column:1/-1;background:linear-gradient(135deg,#fff8ed,#fff);border:1px solid #efd7bd;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.meal-intro b{font-size:17px;color:var(--red);font-weight:900}.meal-intro span{font-size:12.5px;color:var(--mute);font-weight:700;line-height:1.6}
+.meal-shortcuts{grid-column:1/-1;display:flex;gap:7px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:none}
+.meal-shortcuts::-webkit-scrollbar{display:none}
+.meal-shortcuts button{flex:none;border:1px solid #e9cdb2;background:#fff;border-radius:22px;padding:7px 12px;color:var(--brown);font:800 12px Cairo,sans-serif}
+.meal-shortcuts button:active{background:#ffe7d6;border-color:var(--org)}
+.mm{scroll-margin-top:145px}
+.mm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-bottom:8px;border-bottom:2px solid #f3e2d0}
+.mm-head h3{border:0;padding:0;margin:0;font-size:21px;line-height:1.25}
+.mm-head p{margin:2px 0 0;font-size:11.5px;color:var(--mute);font-weight:700}
+.mm-head>span{flex:none;border-radius:20px;background:#fff1e3;color:#9b3b1c;padding:4px 8px;font-size:10.5px;font-weight:900}
+.mr{align-items:center;gap:8px;padding:11px 0}
+.mr .mt{flex:1;min-width:0}.mr .mt b{display:block;font-size:14px;line-height:1.4}
+.mr .mt small{font-size:11.5px;line-height:1.45;margin-top:2px}
+.meal-buy{display:flex;align-items:center;gap:7px;flex:none}
+.meal-buy .mp{font-size:15px}
+.meal-buy .step button{width:34px;height:34px}
+@media(max-width:370px){.meal-buy{gap:4px}.meal-buy .mp{font-size:13px}.meal-buy .step button{width:30px;height:30px}.mm-head h3{font-size:19px}}
 .mm{background:#fff;border-radius:18px;padding:12px 12px 4px;margin-top:12px;box-shadow:0 3px 12px rgba(90,40,15,.07);border:1.5px solid #F1DCC8}
 .mm.main{border-color:var(--red)}
 .mm h3{margin:0 0 8px;font-family:Lalezar,Cairo;font-weight:400;font-size:22px;color:var(--red);border-bottom:2px solid var(--red);padding-bottom:4px}
@@ -1174,51 +1192,29 @@ function itemHTML(p){const unit=p.isOffer?'':` <small>/ ${esc(p.unit)}</small>`;
 function pairHTML(g){const first=g.v[g.order[0]];const photoProduct=g.order.map(k=>g.v[k]).find(p=>imageFor(p)); 
  return `<article class="it pair">${photoProduct?photoHTML(photoProduct):`<span class="ph" aria-hidden="true">${SEC_EMO[first.section]||'🍲'}</span>`}<div class="ib"><h3>${esc(g.base)}</h3>${first.desc?`<p class="idesc">${esc(first.desc)}</p>`:''}<div class="vars">${g.order.map(k=>{const p=g.v[k];const q=cart[p.id]||0;const [t,s]=VLABEL[k];return `<div class="var${q?' on':''}"><span class="vl">${t}${s?`<small>${s}</small>`:''}</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div>`}).join('')}</div></div></article>`}
 const MEAL_MENU=[
- {t:'وجبات كاملة',rows:[
-  ['p700','وجبة الكفتة','ربع فرخة + 2 كفتة + ورق عنب + أرز + مخلل'],
-  ['p701','وجبة الكرنب','ربع فرخة + كرنب محشي + 3 سمبوسك + أرز + مخلل'],
-  ['p702','وجبة الجلاش','ربع فرخة + جلاش باللحمة + بطاطس + أرز + مخلل'],
-  ['p703','وجبة الفرخة بالبانيه','ربع فرخة + قطعة بانيه + أرز + مخلل'],
-  ['p704','وجبة الشيش','3 شيش + 2 كفتة + ورق عنب + أرز'],
-  ['p705','وجبة الممبار','4 ممبار بوبس + بانيه + محشي + 3 سمبوسك + مخلل'],
-  ['p706','وجبة البانيه','قطعة بانيه + محشي مشكل + 2 سمبوسك + أرز'],
-  ['p707','وجبة المحشي','محشي مشكل + 2 كفتة + أرز + مخلل']]},
- {t:'وجبات ع الحلة',main:1,inc:'أرز بسمتي + ربع فرخة + سلطة',rows:[
-  ['p117','وجبة ربع فرخة + أرز بسمتي + سلطة + ٢ قطعة كفتة','',1],
-  ['p118','وجبة ربع فرخة + أرز بسمتي + سلطة + ٢ قطعة كفتة + ٣ سمبوسك','',2],
-  ['p119','وجبة ربع فرخة + أرز بسمتي + سلطة + ٣ قطع كفتة + ٣ سمبوسك + ٣ محشي','',3],
-  ['p120','وجبة ربع فرخة + أرز بسمتي + سلطة + ٢ قطعة كفتة + مكرونة بشاميل','',4]]},
- {t:'وجبات الفراخ',rows:[
-  ['p601','فرخة مشوية كاملة',''],
-  ['p121','نص فرخة مع ملوخية',''],
-  ['p122','نص فرخة مع أرز بالخلطة',''],
-  ['p123','ربع فرخة مع ملوخية','+ أرز'],
-  ['p132','ربع فرخة مع ورق عنب',''],
-  ['p124','كبسة فراخ (نص فرخة)',''],
-  ['p125','كبسة فراخ (فرخة كاملة)',''],
-  ['p126','صينية بطاطس بنص فرخة','+ أرز بالشعرية'],
-  ['p127','صينية بطاطس بفرخة كاملة','+ أرز'],
-  ['p128','فرخة محشية','أرز + خضار']]},
- {t:'أطباق ع الحلة',rows:[
-  ['p129','فتة لحمة','دقة وخل وعيش'],
-  ['p130','شاورما فراخ','مع أرز أبيض'],
-  ['p131','بانيه مشوي مع خضار سوتيه',''],
-  ['p133','فرد حمام','+ محشي كرنب'],
-  ['p168','وجبة بانيه بالكفتة والجلاش','2 كفتة + 2 جلاش + تبولة']]},
- {t:'وجبات موفرة',rows:[
-  ['p134','أرز + كفتة','+ سلطة'],
-  ['p136','أرز + داوود باشا','+ سلطة']]},
- {t:'عروض المحشي',rows:[
-  ['p709','٢ كيلو محشي مشكل + فرخة كاملة','المحشي مشكل من اختيارك'],
-  ['p710','٢ كيلو محشي مشكل + كيلو بانيه','المحشي مشكل من اختيارك'],
-  ['p711','٢ كيلو محشي مشكل + ٤ وراك','المحشي مشكل من اختيارك'],
-  ['p712','٢ كيلو محشي مشكل + كيلو ممبار بلدي','المحشي مشكل من اختيارك']]}];
-function mealsHTML(list){const used=new Set();const ids=new Set(list.map(p=>p.id));
- const row=(id,n,s,no)=>{const p=byId[id];used.add(id);return `<div class="mr">${no?`<span class="no num">${no}</span>`:''}<div class="mt">${esc(n)}${/جديد/.test(p.desc)?'<span class="nw">جديد</span>':''}<small>${esc(s)}</small></div><span class="mp num">${fmt(p.price)} ج</span>${stepHTML(id)}</div>`};
- let h=MEAL_MENU.map(sec=>{const rs=sec.rows.filter(r=>ids.has(r[0]));if(!rs.length)return '';
-  return `<section class="mm${sec.main?' main':''}"><h3>${sec.t}</h3>${sec.inc?`<div class="inc"><b>في كل وجبة</b>${esc(sec.inc)}</div>`:''}${rs.map(r=>row(r[0],r[1],r[2],sec.main?(r[3]||r[1].replace(/\D/g,'')):'')).join('')}</section>`}).join('');
- const rest=list.filter(p=>!used.has(p.id));if(rest.length)h+=`<section class="mm"><h3>كمان</h3>${rest.map(p=>row(p.id,p.name,p.desc==='جديد'?'':p.desc,'')).join('')}</section>`;
- return h+'<div class="mfoot">⏰ الطلب قبلها بيوم</div>'}
+ {id:'feast',t:'عزومات وسفرة كاملة',sub:'اختيارات جاهزة للمناسبات ولمّة العيلة',rows:[['p716','عزومة بطة فلاحي كاملة','بطة فلاحي 3 كيلو + 2 كيلو محشي مشكل + صينية جلاش باللحمة + بولة ملوخية + نص كيلو بتنجان مخلل']]},
+ {id:'family',t:'وجبات عائلية وعروض التوفير',sub:'أكتر من صنف في طلب واحد',rows:[
+  ['p714','فرخة محمرة أو مشوية + كيلو محشي + ملوخية','فرخة كاملة حسب اختيارك + كيلو محشي مشكل + بولة ملوخية'],
+  ['p715','فرخة مشوية + رز بسمتي + نص كيلو ورق عنب','وجبة عائلية كاملة'],
+  ['p709','2 كيلو محشي مشكل + فرخة كاملة','المحشي مشكل من اختيارك'],
+  ['p710','2 كيلو محشي مشكل + كيلو بانيه','المحشي مشكل من اختيارك'],
+  ['p711','2 كيلو محشي مشكل + 4 أوراك','المحشي مشكل من اختيارك'],
+  ['p712','2 كيلو محشي مشكل + كيلو ممبار بلدي','المحشي مشكل من اختيارك']]},
+ {id:'individual',t:'وجبات فردية',sub:'وجبات جاهزة بتشكيلات مختلفة',rows:[
+  ['p700','وجبة الكفتة','ربع فرخة + 2 كفتة + ورق عنب + أرز + مخلل'],['p701','وجبة الكرنب','ربع فرخة + كرنب محشي + 3 سمبوسك + أرز + مخلل'],['p702','وجبة الجلاش','ربع فرخة + جلاش باللحمة + بطاطس + أرز + مخلل'],['p703','وجبة الفرخة بالبانيه','ربع فرخة + قطعة بانيه + أرز + مخلل'],['p704','وجبة الشيش','3 شيش طاووق + 2 كفتة + ورق عنب + أرز'],['p705','وجبة الممبار','4 ممبار بوبس + بانيه + محشي + 3 سمبوسك + مخلل'],['p706','وجبة البانيه','قطعة بانيه + محشي مشكل + 2 سمبوسك + أرز'],['p707','وجبة المحشي','محشي مشكل + 2 كفتة + أرز + مخلل'],['p118','وجبة ربع فرخة + كفتة + سمبوسك','أرز بسمتي + سلطة + 2 كفتة + 3 سمبوسك'],['p119','وجبة ربع فرخة + كفتة + سمبوسك + محشي','أرز بسمتي + سلطة + 3 كفتة + 3 سمبوسك + 3 محشي'],['p120','وجبة ربع فرخة + كفتة + مكرونة بشاميل','أرز بسمتي + سلطة + 2 كفتة + مكرونة بشاميل'],['p168','وجبة بانيه بالكفتة والجلاش','بانيه + 2 كفتة + 2 جلاش + تبولة']]},
+ {id:'chicken',t:'الفراخ والكبسة والصواني',sub:'اختار حجم الفرخة وطريقة التقديم',rows:[
+  ['p601','فرخة مشوية كاملة',''],['p121','نص فرخة مشوية + ملوخية',''],['p122','نص فرخة مشوية + أرز بالخلطة',''],['p123','ربع فرخة مشوية + ملوخية','أرز'],['p132','ربع فرخة مشوية + ورق عنب',''],['p124','كبسة فراخ نص فرخة',''],['p125','كبسة فراخ فرخة كاملة',''],['p713','كبسة فراخ بـ 4 أوراك','رز كبسة بطعم بيتي'],['p126','صينية بطاطس + نص فرخة + أرز',''],['p127','صينية بطاطس + فرخة كاملة + أرز',''],['p128','فرخة محشية','أرز + خضار']]},
+ {id:'home',t:'أطباق بيتية ووجبات موفرة',sub:'أطباق مصرية بطعم البيت',rows:[
+  ['p129','فتة لحمة','دقة وخل وعيش'],['p130','شاورما فراخ مع أرز',''],['p131','بانيه مشوي + خضار سوتيه',''],['p133','فرد حمام + محشي كرنب',''],['p134','أرز + كفتة + سلطة',''],['p136','أرز + داوود باشا + سلطة','']]}
+];
+function mealsHTML(list){
+ const ids=new Set(list.map(p=>p.id)),used=new Set();
+ const row=(id,n,desc)=>{const p=byId[id];if(!p)return '';used.add(id);return `<article class="mr"><div class="mt"><b>${esc(n)}</b>${desc?'<small>'+esc(desc)+'</small>':''}</div><div class="meal-buy"><strong class="mp num">${fmt(p.price)} ج</strong>${stepHTML(id)}</div></article>`;};
+ const sections=MEAL_MENU.map(sec=>{const rs=sec.rows.filter(r=>ids.has(r[0]));if(!rs.length)return '';return `<section class="mm" id="meal-${sec.id}"><header class="mm-head"><div><h3>${sec.t}</h3><p>${sec.sub}</p></div><span>${rs.length} اختيارات</span></header>${rs.map(r=>row(r[0],r[1],r[2])).join('')}</section>`;}).join('');
+ const rest=list.filter(p=>!used.has(p.id));
+ const extra=rest.length?`<section class="mm"><header class="mm-head"><div><h3>أصناف إضافية</h3><p>باقي الاختيارات المتاحة</p></div></header>${rest.map(p=>row(p.id,p.name,p.desc==='جديد'?'':p.desc)).join('')}</section>`:'';
+ return `<div class="meal-intro"><b>اختار أكلك براحتك ❤️</b><span>ابدأ بالعزومات، أو اختار وجبة فردية، أو جهّز سفرة العيلة. اضغط + لإضافة الصنف للسلة.</span></div><nav class="meal-shortcuts" aria-label="أقسام الوجبات">${MEAL_MENU.map(sec=>sec.rows.some(r=>ids.has(r[0]))?`<button type="button" data-meal-jump="meal-${sec.id}">${sec.t}</button>`:'').join('')}</nav>${sections}${extra}<div class="mfoot">⏰ الأصناف العادية يفضّل طلبها قبلها بيوم · ميعاد التوصيل بيتأكد مع الطلب</div>`;
+}
 const noPh=k=>/^(meal|ml_)/.test(k||'');
 function uniqueVisibleItems(list){const canonical=new Map();items.forEach(p=>{const k=NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price;if(!canonical.has(k))canonical.set(k,p.id)});return list.filter(p=>canonical.get(NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price)===p.id)}
 function listHTML(list){const seen=new Set();return uniqueVisibleItems(list).map(p=>{const g=PAIR_OF[p.id];if(!g)return itemHTML(p);if(seen.has(g))return '';seen.add(g);return pairHTML(PAIRS[g])}).join('')}
@@ -1267,6 +1263,7 @@ function renderList(){const q=$('q').value.trim();const L=$('list'),C=$('vchips'
   if(c.tiles&&SUB<0){C.innerHTML='';L.innerHTML='<p class="fsub">اختاري الفولدر اللي محتاجاه 👇</p><div class="stiles">'+gs.map((g,i)=>{const n=new Set(groupItems(g).map(p=>p.name.replace(/\s*(ع التسوية|مستوي)$/,''))).size;return `<button type="button" class="stile" data-sub="${i}"><img src="${isFile(g[2])?g[2]:imgOf(g[2])}" alt="" loading="lazy" decoding="async"><span class="sn">${g[0]}</span><span class="sd">${g[3]||''}</span><span class="sc">${n} ${n>10||n<3?'صنف':'أصناف'} ›</span></button>`}).join('')+'</div>';return}
   const g=gs[SUB];C.innerHTML=c.tiles?`<button type="button" data-sub="-1">كل فولدرات ${c.title}</button>`:(gs.length>1?gs.map((x,xi)=>`<button type="button" data-sub="${xi}" aria-pressed="${xi===SUB}">${esc(x[0])}</button>`).join(''):'');h=g?(g[1].length===1&&g[1][0]==='الوجبات'?mealsHTML:listHTML)(groupItems(g)):'<div class="empty">مفيش أصناف هنا دلوقتي</div>'}
  L.innerHTML=h}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-meal-jump]');if(!b)return;const target=document.getElementById(b.dataset.mealJump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const b=e.target.closest('#vchips [data-sub],.stile[data-sub]');if(!b)return;SUB=+b.dataset.sub;const c=CATS.find(x=>x.key===CUR);if(c&&c.tiles)history.pushState({v:'cat',k:CUR,s:SUB},'','#c-'+CUR);renderList();scrollTo({top:0})});
 function show(v){VIEW=v;const home=v==='home';$('vHome').hidden=!home;$('vList').hidden=home;document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===(home?'home':v==='offers'?'offers':''))));if(!home)renderList();else renderHome()}
 function openCat(key,sub,push=true){const cc=ALL_CATS.find(x=>x.key===key);if(sub===undefined)sub=cc&&cc.tiles?-1:0;CUR=key;SUB=sub;$('q').value='';$('qClr').hidden=true;show('cat');ensureProductSprite();scrollTo({top:0});if(push)history.pushState({v:'cat',k:key,s:sub},'','#c-'+key);const c=ALL_CATS.find(x=>x.key===key);T('open_category',{category:c?c.title:key})}
