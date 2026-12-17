@@ -138,7 +138,7 @@ export function demoData() {
         ],
       },
       {
-        id: 't_offer_mahshi', title: 'عرض المحشي (خميس وسبت): الكيلو ١٠٠ جنيه — ٣ كيلو ع التسوية ٣٥٠', projectId: 'pr_offers',
+        id: 't_offer_mahshi', title: 'عرض المحشي (خميس وجمعة وسبت): الكيلو 110 جنيه — 3 كيلو 350', projectId: 'pr_offers',
         deptId: 'd_mahshi', ownerId: 'p_amhamza', due: t, status: 'review',
         output: '٣ كيلو محشي متغلفين', awaitingOwner: true, demo: true, amount: 350,
         createdAt: now - 86400000 * 2, updatedAt: now - 5400000,
