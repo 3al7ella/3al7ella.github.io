@@ -541,7 +541,7 @@ function render(){
  const stock=collection("stockItems");
  const closeRec=collection("months").find(x=>x._id===selectedMonth),closeSum=closeRec&&closeRec.closeSummary&&Number.isFinite(Number(closeRec.closeSummary.net))?closeRec.closeSummary:null;
  const preserveHistorical=selectedMonth==="2026-10";
- const profitExpenseRows=expenses.filter(x=>!x.excluded&&!(preserveHistorical&&/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")))&&!(expenseCategoryLabel(x)==="أجور العمالة"&&scopedCollection("labor").some(l=>monthOf(l)===monthOf(x))));
+ const profitExpenseRows=expenses.filter(x=>!x.excluded&&!(preserveHistorical&&/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")))&&!(expenseCategoryLabel(x)==="أجور العمالة"&&/أجور العمالة\s*-\s*الأسبوع/.test(String(x.item||""))&&scopedCollection("labor").some(l=>monthOf(l)===monthOf(x))));
  const incomeRows=scopedCollection("income").sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b._id||"").localeCompare(String(a._id||""))),incomeTotal=incomeRows.reduce((s,x)=>s+(Number(x.amount)||0),0),incomeToday=incomeRows.filter(x=>String(x.date||"")===today()).reduce((s,x)=>s+(Number(x.amount)||0),0);
  const validOrders=orders.filter(x=>orderStatusLabel(x)!=="ملغي"), orderSales=validOrders.reduce((s,x)=>s+(Number(x.total)||0),0), sales=closeSum?Number(closeSum.sales):(orderSales+incomeTotal), recordedExpenseTotal=profitExpenseRows.reduce((s,x)=>s+(Number(x.amount)||0),0);
  const rentRows=profitExpenseRows.filter(x=>/إيجار/.test(String(x.item||"")+" "+String(x.category||"")+" "+String(x.note||""))),bagRows=profitExpenseRows.filter(x=>/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")));
@@ -887,7 +887,7 @@ function openDrill(kind){
  }
  if(kind==="expenses"){
   const preserveHistorical=selectedMonth==="2026-10";
-  const expRows=scopedCollection("expenses").filter(x=>!x.excluded&&!(preserveHistorical&&/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")))&&!(expenseCategoryLabel(x)==="أجور العمالة"&&scopedCollection("labor").some(l=>monthOf(l)===monthOf(x))));
+  const expRows=scopedCollection("expenses").filter(x=>!x.excluded&&!(preserveHistorical&&/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")))&&!(expenseCategoryLabel(x)==="أجور العمالة"&&/أجور العمالة\s*-\s*الأسبوع/.test(String(x.item||""))&&scopedCollection("labor").some(l=>monthOf(l)===monthOf(x))));
   const g={};expRows.forEach(x=>{const k=expenseCategoryLabel(x);g[k]=(g[k]||0)+(Number(x.amount)||0)});
   const rentRows=expRows.filter(x=>/إيجار/.test(String(x.item||"")+" "+String(x.category||"")+" "+String(x.note||""))),bagRows=expRows.filter(x=>/تحميل شهري من فاتورة الأكياس/.test(String(x.item||"")));
   const rentCost=preserveHistorical||rentRows.length?0:1800,bagCost=preserveHistorical||bagRows.length?0:bagAmortizationForMonth(selectedMonth);
