@@ -544,11 +544,11 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .pack-total b{color:var(--brown);font-size:14px}
 .pack-total em{font-style:normal;font-weight:900;color:var(--org);font-size:16px}
 /* عروض ع الحلة — كروت واضحة للموبايل */
-.tf{max-width:760px;margin:14px auto 6px;padding:14px;background:linear-gradient(180deg,#FFF9F1,#F8EBDD);border:1px solid #EED9C1;border-radius:22px;box-shadow:0 8px 22px rgba(90,40,15,.08)}
+.tf{max-width:880px;margin:14px auto 6px;padding:14px;background:linear-gradient(180deg,#FFF9F1,#F8EBDD);border:1px solid #EED9C1;border-radius:22px;box-shadow:0 8px 22px rgba(90,40,15,.08)}
 .tf-head{text-align:center;margin:0 0 12px}
 .tf-title{margin:0;color:var(--brown);font-family:Lalezar,Cairo;font-size:22px;font-weight:400;line-height:1.3}
 .tf-intro{margin:4px 0 0;color:#806451;font-size:12px;font-weight:700}
-.tf-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.tf-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
 .tf-tile{min-width:0;display:flex;flex-direction:column;gap:0;padding:0;border:1px solid #EAD8C5;border-radius:15px;overflow:hidden;background:#fff;font:inherit;text-align:right;cursor:zoom-in;box-shadow:0 3px 10px rgba(90,40,15,.07);transition:transform .18s ease,box-shadow .18s ease}
 .tf-tile:active{transform:scale(.985)}
 .tf-tile img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;display:block}
@@ -660,6 +660,15 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
 .ram-offer-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center}
 .ram-offer-btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;padding:12px 22px;border-radius:14px;background:#B5161E;color:#fff;text-decoration:none;font-size:15.5px;font-weight:900;line-height:1.6}
 .ram-offer-wa{display:inline-block;padding:9px 16px;border-radius:12px;background:#fff;border:2px solid #B5161E;color:#B5161E;text-decoration:none;font-size:13.5px;font-weight:900;line-height:1.6}
+.ram-deals{position:relative;z-index:3;margin:16px auto 14px;max-width:560px;text-align:right}
+.ram-deals-title{margin:0 0 10px;font-size:17px;font-weight:900;color:#8E0F16;text-align:center}
+.ram-deals-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.ram-deals-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #E8D3B9;border-radius:14px;padding:9px 12px;text-align:right}
+.ram-deals-list span{font-size:12.5px;font-weight:800;color:#2A1A12;line-height:1.7}
+.ram-deals-list b{font-size:15px;font-weight:900;color:#B5161E;white-space:nowrap}
+.ram-deals-btn{display:block;width:100%;border:2px solid #B5161E;background:#fff;color:#B5161E;border-radius:14px;padding:11px;font-family:inherit;font-size:14.5px;font-weight:900;cursor:pointer}
+.ram-deals-btn:focus-visible{outline:3px solid #E83904;outline-offset:3px}
+@media(max-width:600px){.ram-deals-title{font-size:15px}.ram-deals-list span{font-size:11.5px}.ram-deals-list b{font-size:13.5px}.ram-deals-btn{font-size:13.5px;padding:10px}}
 @media(max-width:600px){.ram-offer{padding:10px 10px 12px;border-radius:16px;margin:14px auto 12px}.ram-offer-title{font-size:17px;margin:10px 0 7px}.ram-offer-title b{font-size:20px}.ram-offer-items{gap:6px;margin-bottom:10px}.ram-offer-items li{font-size:11.5px;padding:4px 9px}.ram-offer-acts{flex-direction:column;align-items:stretch}.ram-offer-btn{display:block;width:100%;text-align:center;font-size:15px}.ram-offer-wa{display:block;text-align:center;font-size:13px}.ram-chips{gap:6px}.ram-chips li{font-size:11.5px;padding:4px 9px;line-height:1.7}.ram-note{font-size:11.5px}.ram{padding:16px 18px;border-radius:20px}.ram-title{font-size:21px}.ram-sub{font-size:14px}.ram-acts{flex-direction:column;align-items:stretch}.ram-main,.ram-alt{display:block;text-align:center}.ram-main{padding:13px 18px}.ram-alt{padding:11px 16px}}
 
 </style>
@@ -699,6 +708,18 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
   <div class="ram-offer-acts"><button type="button" class="ram-offer-btn" data-ram-add="p723">أضف للسلة +</button>
   <a class="ram-offer-wa" href="https://wa.me/201275165496?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B3%D9%81%D8%B1%D8%A9%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20465%20%D8%AC%D9%86%D9%8A%D9%87%3A%20%D9%81%D8%B1%D8%AE%D8%A9%20%D9%85%D8%AD%D8%B4%D9%8A%D8%A9%20%D9%81%D8%B1%D9%8A%D9%83%20%2B%20%D8%B3%D9%85%D8%A8%D9%88%D8%B3%D9%83%20%D9%84%D8%AD%D9%85%D8%A9%20%D8%B9%D8%B5%D8%A7%D8%AC%20%2B%20%D8%B9%D8%B5%D9%8A%D8%B1%20%D8%B9%D9%86%D8%A7%D8%A8%20%2B%20%D9%82%D9%84%D9%82%D8%A7%D8%B3%20%D8%A8%D8%A7%D9%84%D8%B3%D9%84%D9%82%20%D9%87%D8%AF%D9%8A%D8%A9" target="_blank" rel="noopener">أو اطلبها على واتساب</a></div>
  </div>
+ <div class="ram-deals">
+  <h3 class="ram-deals-title">عروض شهر ١٢ كمان موجودة</h3>
+  <ul class="ram-deals-list">
+   <li><span>عرض 499 — ورق عنب + كرنب + ممبار مسلوق وجاهز</span><b>499 ج</b></li>
+   <li><span>عرض 590 — بانيه + كيلو ونص كرنب + كيلو ونص ورق عنب</span><b>590 ج</b></li>
+   <li><span>عرض التوفير التقيل 999 — ممبار + ٢ كرنب + ورق عنب + سمبوسك جبنة ولحمة + هدية كرنب</span><b>999 ج</b></li>
+   <li><span>عرض 1799 — ٢ فرخة متبلة + ٣ كرنب + ٣ ورق عنب + ٣ ممبار</span><b>1,799 ج</b></li>
+   <li><span>عرض 1600 — بانيه وشيش طاووق وكفتة شوي وفرخة وحمام كداب وكفتة فراخ واستربس</span><b>1,600 ج</b></li>
+   <li><span>عرض السمبوسك — لحمة + تركي + بسطرمة + نعناع</span><b>840 ج</b></li>
+  </ul>
+  <button type="button" class="ram-deals-btn" data-tf-open="4">شوف فلير عروض شهر ١٢ كامل</button>
+ </div>
  <div class="ram-acts"><a class="ram-main" href="https://wa.me/201275165496?text=%D8%B1%D9%85%D8%B6%D8%A7%D9%86+%D8%AC%D8%A7%D9%86%D8%A7+%F0%9F%8C%99+%D8%B9%D8%A7%D9%8A%D8%B2+%D9%81%D9%8A+%D8%B1%D9%85%D8%B6%D8%A7%D9%86%3A+" target="_blank" rel="noopener">قولنا نفسك في إيه</a><a class="ram-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSc6sS3FyN3B_xhqH2ToYuVhhMxBb5PpKTXVJGzuOmbWt-TQ2Q/viewform" target="_blank" rel="noopener">اختار من القايمة</a></div>
 </section>
 </div>
@@ -712,6 +733,7 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
   <button class="tf-tile" type="button" data-tf="1" aria-label="اعرض مصنعات اللحوم"><img src="tf-meat-thumb.webp" width="240" height="300" alt="مصنعات اللحوم من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">مصنعات اللحوم</span><span class="tf-desc">اختيارات لحوم جاهزة للتجهيز</span></span></button>
   <button class="tf-tile" type="button" data-tf="2" aria-label="اعرض مصنعات الفراخ"><img src="tf-chicken-thumb.webp" width="240" height="303" alt="مصنعات الفراخ من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">مصنعات الفراخ</span><span class="tf-desc">تجهيزات فراخ سهلة لوجبات البيت</span></span></button>
   <button class="tf-tile" type="button" data-tf="3" aria-label="اعرض تفريزات الخضار"><img src="tf-veg-thumb.webp" width="240" height="280" alt="تفريزات الخضار — بسلة بالجزر من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">تفريزات الخضار</span><span class="tf-desc">خضار متنضف وجاهز للطبخ</span></span></button>
+  <button class="tf-tile" type="button" data-tf="4" aria-label="اعرض عروض شهر ١٢"><img src="tf-12-thumb.webp" width="240" height="300" alt="عروض شهر ١٢ من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">عروض شهر ١٢</span><span class="tf-desc">ست عروض تجهيز جاهزة ع التسوية</span></span></button>
  </div>
 </section>
 <div class="ordm" id="ordm" hidden role="dialog" aria-modal="true" aria-label="اطلب العرض">
@@ -1665,12 +1687,13 @@ function storyOrder(toWhatsApp){
 document.getElementById('storyAdd').addEventListener('click',()=>storyOrder(false));
 document.getElementById('storyWa').addEventListener('click',()=>storyOrder(true));
 /* شريط عروض التفريزات: فتح الصورة + زرار الطلب */
-const TF_OFFERS=[{img:'tf-mix.webp',name:'عرض الميكس'},{img:'tf-meat.webp',name:'مصنعات اللحوم'},{img:'tf-chicken.webp',name:'مصنعات الفراخ'},{img:'tf-veg.webp',name:'تفريزات الخضار'}];
+const TF_OFFERS=[{img:'tf-mix.webp',name:'عرض الميكس'},{img:'tf-meat.webp',name:'مصنعات اللحوم'},{img:'tf-chicken.webp',name:'مصنعات الفراخ'},{img:'tf-veg.webp',name:'تفريزات الخضار'},{img:'tf-12.webp',name:'عروض شهر ١٢'}];
 const tfModal=document.getElementById('tfModal'),tfImg=document.getElementById('tfImg'),tfOrder=document.getElementById('tfOrder');
 if(tfModal&&tfImg&&tfOrder){
  const tfOpen=i=>{const o=TF_OFFERS[i];if(!o)return;tfImg.src=o.img;tfImg.alt=o.name+' — عروض التفريزات الشهرية';tfModal.classList.toggle('tf-veg-open',i===3);tfModal.hidden=false;document.body.style.overflow='hidden'};
  const tfClose=()=>{tfModal.hidden=true;document.body.style.overflow=''};
  document.querySelectorAll('.tf-tile').forEach(b=>b.addEventListener('click',()=>tfOpen(+b.dataset.tf)));
+ document.querySelectorAll('[data-tf-open]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.tf-tile[data-tf="'+b.dataset.tfOpen+'"]');if(t)t.click()}));
  tfModal.addEventListener('click',e=>{if(e.target===tfModal||e.target.id==='tfClose')tfClose()});
  document.addEventListener('keydown',e=>{if(!tfModal.hidden&&e.key==='Escape')tfClose()});
  tfOrder.addEventListener('click',()=>{tfClose();ordOpen()});
