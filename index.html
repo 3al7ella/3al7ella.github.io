@@ -565,6 +565,25 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .tf-modal img{max-width:min(100%,560px);max-height:76dvh;width:auto;height:auto;border-radius:14px;background:#fff;display:block}
 .tf-order{display:inline-flex;align-items:center;justify-content:center;height:46px;min-width:210px;padding:0 24px;border-radius:14px;background:#1FA855;color:#fff;font-size:16px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px #0007}
 .tf-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border:0;border-radius:50%;background:#2a1a12cc;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+/* زرار عروض النهاردة + شاشة الفلايرات */
+.tf-cta{position:relative;display:block;width:100%;border:0;cursor:pointer;font-family:inherit;border-radius:20px;padding:18px 18px 16px;background:linear-gradient(135deg,#F04A0A 0%,#C41E1A 55%,#8E0F16 100%);color:#fff;box-shadow:0 12px 28px rgba(196,30,26,.34),inset 0 1px 0 #ffffff40;text-align:center;overflow:hidden;transition:transform .16s ease,box-shadow .16s ease}
+.tf-cta::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 0%,#FFC46B66,transparent 62%);pointer-events:none}
+.tf-cta:active{transform:scale(.985)}
+.tf-cta:focus-visible{outline:3px solid #FFC46B;outline-offset:3px}
+.tf-cta-top{position:relative;display:block;font-size:25px;font-weight:900;line-height:1.35;text-shadow:0 2px 8px #00000045}
+.tf-cta-sub{position:relative;display:block;margin-top:5px;font-size:13.5px;font-weight:800;color:#FFE6C9}
+.tfv{position:fixed;inset:0;z-index:170;background:#120907f5;display:flex;flex-direction:column;font-family:Cairo,system-ui,sans-serif}
+.tfv[hidden]{display:none}
+.tfv-bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:10px 12px 4px;flex:none}
+.tfv-count{justify-self:center;background:#ffffff1f;color:#fff;font-size:14px;font-weight:900;border-radius:999px;padding:7px 16px;line-height:1.4;white-space:nowrap}
+.tfv-close{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:26px;line-height:1;cursor:pointer;flex:none}
+.tfv-track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tfv-track::-webkit-scrollbar{display:none}
+.tfv-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:4px 12px;box-sizing:border-box}
+.tfv-slide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;background:#fff;display:block;box-shadow:0 10px 30px #00000055}
+.tfv-foot{flex:none;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.tfv-order{height:48px;min-width:220px;padding:0 26px;border:0;border-radius:14px;background:#1FA855;color:#fff;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #0007}
+@media(max-width:600px){.tf-cta{padding:16px 14px 14px;border-radius:18px}.tf-cta-top{font-size:22px}.tf-cta-sub{font-size:12.5px}}
 /* اطلب العرض: خطوتين */
 .ordm{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center;background:#160b08e6;backdrop-filter:blur(3px)}
 .ordm[hidden]{display:none}
@@ -726,15 +745,12 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
 <section class="tf" id="tfStrip" aria-labelledby="tfTitle">
  <div class="tf-head">
   <h2 class="tf-title" id="tfTitle">عروض ع الحلة</h2>
-  <p class="tf-intro">اختار اللي يناسب تجهيزات بيتك — دوس على الصورة للتفاصيل</p>
+  <p class="tf-intro">كل الفلايرات في زرار واحد — افتحهم واسحب بينهم</p>
  </div>
- <div class="tf-row">
-  <button class="tf-tile" type="button" data-tf="0" aria-label="اعرض عرض الميكس"><img src="tf-mix-thumb.webp" width="240" height="300" alt="عرض الميكس من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">عرض الميكس</span><span class="tf-desc">تجميعة متنوعة لتجهيز الفريزر</span></span></button>
-  <button class="tf-tile" type="button" data-tf="1" aria-label="اعرض مصنعات اللحوم"><img src="tf-meat-thumb.webp" width="240" height="300" alt="مصنعات اللحوم من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">مصنعات اللحوم</span><span class="tf-desc">اختيارات لحوم جاهزة للتجهيز</span></span></button>
-  <button class="tf-tile" type="button" data-tf="2" aria-label="اعرض مصنعات الفراخ"><img src="tf-chicken-thumb.webp" width="240" height="303" alt="مصنعات الفراخ من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">مصنعات الفراخ</span><span class="tf-desc">تجهيزات فراخ سهلة لوجبات البيت</span></span></button>
-  <button class="tf-tile" type="button" data-tf="3" aria-label="اعرض تفريزات الخضار"><img src="tf-veg-thumb.webp" width="240" height="280" alt="تفريزات الخضار — بسلة بالجزر من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">تفريزات الخضار</span><span class="tf-desc">خضار متنضف وجاهز للطبخ</span></span></button>
-  <button class="tf-tile" type="button" data-tf="4" aria-label="اعرض عروض شهر ١٢"><img src="tf-12-thumb.webp" width="240" height="300" alt="عروض شهر ١٢ من ع الحلة" loading="lazy" decoding="async"><span class="tf-copy"><span class="tf-cap">عروض شهر ١٢</span><span class="tf-desc">ست عروض تجهيز جاهزة ع التسوية</span></span></button>
- </div>
+ <button class="tf-cta" id="tfCta" type="button" aria-label="افتح كل عروض النهاردة">
+  <span class="tf-cta-top">🔥 عروض النهاردة</span>
+  <span class="tf-cta-sub" id="tfCtaSub">٥ عروض — اسحب وشوفهم كلهم</span>
+ </button>
 </section>
 <div class="ordm" id="ordm" hidden role="dialog" aria-modal="true" aria-label="اطلب العرض">
  <div class="ordm-box">
@@ -757,12 +773,16 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
   </div>
  </div>
 </div>
-<div class="tf-modal" id="tfModal" hidden role="dialog" aria-modal="true" aria-label="عروض التفريزات الشهرية">
- <button class="tf-close" type="button" id="tfClose" aria-label="إغلاق الصورة">×</button>
- <div class="tf-box">
-  <img id="tfImg" src="tf-mix.webp" width="900" height="1503" alt="">
-  <button class="tf-order" id="tfOrder" type="button">اطلب العرض</button>
+<div class="tfv" id="tfViewer" hidden role="dialog" aria-modal="true" aria-label="كل الفلايرات — اسحب تشوف الباقي">
+ <div class="tfv-bar"><span class="tfv-spacer"></span><span class="tfv-count" id="tfvCount">١ من ٥</span><button class="tfv-close" type="button" id="tfvClose" aria-label="إغلاق">×</button></div>
+ <div class="tfv-track" id="tfvTrack">
+  <div class="tfv-slide"><img src="tf-mix.webp" alt="عرض الميكس — ع الحلة" decoding="async"></div>
+  <div class="tfv-slide"><img src="tf-meat.webp" alt="مصنعات اللحوم — ع الحلة" loading="lazy" decoding="async"></div>
+  <div class="tfv-slide"><img src="tf-chicken.webp" alt="مصنعات الفراخ — ع الحلة" loading="lazy" decoding="async"></div>
+  <div class="tfv-slide"><img src="tf-veg.webp" alt="تفريزات الخضار — ع الحلة" loading="lazy" decoding="async"></div>
+  <div class="tfv-slide"><img src="tf-12.webp" alt="عروض شهر ١٢ — ع الحلة" loading="lazy" decoding="async"></div>
  </div>
+ <div class="tfv-foot"><button class="tfv-order" id="tfvOrder" type="button">اطلب العرض</button></div>
 </div>
 <section class="khair" aria-labelledby="khairTitle">
  <div class="khair-card">
@@ -1686,18 +1706,28 @@ function storyOrder(toWhatsApp){
 }
 document.getElementById('storyAdd').addEventListener('click',()=>storyOrder(false));
 document.getElementById('storyWa').addEventListener('click',()=>storyOrder(true));
-/* شريط عروض التفريزات: فتح الصورة + زرار الطلب */
+/* عروض النهاردة: زرار واحد يفتح كل الفلايرات بسوايب */
 const TF_OFFERS=[{img:'tf-mix.webp',name:'عرض الميكس'},{img:'tf-meat.webp',name:'مصنعات اللحوم'},{img:'tf-chicken.webp',name:'مصنعات الفراخ'},{img:'tf-veg.webp',name:'تفريزات الخضار'},{img:'tf-12.webp',name:'عروض شهر ١٢'}];
-const tfModal=document.getElementById('tfModal'),tfImg=document.getElementById('tfImg'),tfOrder=document.getElementById('tfOrder');
-if(tfModal&&tfImg&&tfOrder){
- const tfOpen=i=>{const o=TF_OFFERS[i];if(!o)return;tfImg.src=o.img;tfImg.alt=o.name+' — عروض التفريزات الشهرية';tfModal.classList.toggle('tf-veg-open',i===3);tfModal.hidden=false;document.body.style.overflow='hidden'};
- const tfClose=()=>{tfModal.hidden=true;document.body.style.overflow=''};
- document.querySelectorAll('.tf-tile').forEach(b=>b.addEventListener('click',()=>tfOpen(+b.dataset.tf)));
- document.querySelectorAll('[data-tf-open]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.tf-tile[data-tf="'+b.dataset.tfOpen+'"]');if(t)t.click()}));
- tfModal.addEventListener('click',e=>{if(e.target===tfModal||e.target.id==='tfClose')tfClose()});
- document.addEventListener('keydown',e=>{if(!tfModal.hidden&&e.key==='Escape')tfClose()});
- tfOrder.addEventListener('click',()=>{tfClose();ordOpen()});
-}
+(function(){
+ const AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+ const ar=n=>String(n).split('').map(c=>AR[+c]).join('');
+ const v=document.getElementById('tfViewer'),track=document.getElementById('tfvTrack'),cnt=document.getElementById('tfvCount'),cta=document.getElementById('tfCta');
+ if(!v||!track||!cnt)return;
+ const slides=Array.prototype.slice.call(track.querySelectorAll('.tfv-slide'));
+ const sub=document.getElementById('tfCtaSub');
+ if(sub)sub.textContent=ar(slides.length)+' عروض — اسحب وشوفهم كلهم';
+ let tmr=null;
+ const idx=function(){const t=track.getBoundingClientRect(),c=t.left+t.width/2;let b=0,bd=1e9;slides.forEach(function(sl,i){const r=sl.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;b=i}});return b};
+ const paint=function(){cnt.textContent=ar(idx()+1)+' من '+ar(slides.length)};
+ const open=function(i){v.hidden=false;document.body.style.overflow='hidden';const k=Math.max(0,Math.min(i||0,slides.length-1));slides[k].scrollIntoView({block:'nearest',inline:'center'});setTimeout(paint,60)};
+ const close=function(){v.hidden=true;document.body.style.overflow=''};
+ if(cta)cta.addEventListener('click',function(){open(0)});
+ document.querySelectorAll('[data-tf-open]').forEach(function(b){b.addEventListener('click',function(){open(+b.dataset.tfOpen)})});
+ document.getElementById('tfvClose').addEventListener('click',close);
+ track.addEventListener('scroll',function(){clearTimeout(tmr);tmr=setTimeout(paint,70)},{passive:true});
+ document.getElementById('tfvOrder').addEventListener('click',function(){close();ordOpen()});
+ document.addEventListener('keydown',function(e){if(!v.hidden&&e.key==='Escape')close()});
+})();
 /* ---------- اطلب العرض: خطوة ١ اختيار العرض، خطوة ٢ طريقة الدفع ---------- */
 const ORD_GROUPS=[['boxes','بوكسات ع الحلة'],['bags','شنط ع الحلة'],['freezer','أكياس الخضار'],['storage','تجهيز وتخزين'],['bride','صواني العروسة']];
 let ORD_PICK=null;
