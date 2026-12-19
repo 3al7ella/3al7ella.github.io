@@ -581,8 +581,13 @@ body.hascart .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .tfv-track::-webkit-scrollbar{display:none}
 .tfv-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:4px 12px;box-sizing:border-box}
 .tfv-slide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;background:#fff;display:block;box-shadow:0 10px 30px #00000055}
-.tfv-foot{flex:none;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center}
-.tfv-order{height:48px;min-width:220px;padding:0 26px;border:0;border-radius:14px;background:#1FA855;color:#fff;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #0007}
+.tfv-foot{flex:none;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:block}
+.tfv-row{display:flex;gap:10px;width:100%;max-width:520px;margin:0 auto}
+.tfv-next{flex:1;height:48px;border:0;border-radius:14px;background:#fff;color:#B5161E;font-family:inherit;font-size:15.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #0006}
+.tfv-next[disabled]{opacity:.42;cursor:default;box-shadow:none}
+.tfv-prev{display:block;margin:0 auto 9px;background:#ffffff1a;color:#FFE6C9;border:1px solid #ffffff3d;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.tfv-prev[hidden]{display:none}
+.tfv-order{flex:1;height:48px;min-width:0;padding:0 18px;border:0;border-radius:14px;background:#1FA855;color:#fff;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #0007}
 @media(max-width:600px){.tf-cta{padding:16px 14px 14px;border-radius:18px}.tf-cta-top{font-size:22px}.tf-cta-sub{font-size:12.5px}}
 /* اطلب العرض: خطوتين */
 .ordm{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center;background:#160b08e6;backdrop-filter:blur(3px)}
@@ -782,7 +787,13 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
   <div class="tfv-slide"><img src="tf-veg.webp" alt="تفريزات الخضار — ع الحلة" loading="lazy" decoding="async"></div>
   <div class="tfv-slide"><img src="tf-12.webp" alt="عروض شهر ١٢ — ع الحلة" loading="lazy" decoding="async"></div>
  </div>
- <div class="tfv-foot"><button class="tfv-order" id="tfvOrder" type="button">اطلب العرض</button></div>
+ <div class="tfv-foot">
+  <button class="tfv-prev" id="tfvPrev" type="button" hidden>→ العرض السابق</button>
+  <div class="tfv-row">
+   <button class="tfv-order" id="tfvOrder" type="button">اطلب العرض</button>
+   <button class="tfv-next" id="tfvNext" type="button">العرض اللي بعده ←</button>
+  </div>
+ </div>
 </div>
 <section class="khair" aria-labelledby="khairTitle">
  <div class="khair-card">
@@ -1718,7 +1729,8 @@ const TF_OFFERS=[{img:'tf-mix.webp',name:'عرض الميكس'},{img:'tf-meat.we
  if(sub)sub.textContent=ar(slides.length)+' عروض — اسحب وشوفهم كلهم';
  let tmr=null;
  const idx=function(){const t=track.getBoundingClientRect(),c=t.left+t.width/2;let b=0,bd=1e9;slides.forEach(function(sl,i){const r=sl.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;b=i}});return b};
- const paint=function(){cnt.textContent=ar(idx()+1)+' من '+ar(slides.length)};
+ const nextB=document.getElementById('tfvNext'),prevB=document.getElementById('tfvPrev');
+ const paint=function(){const i=idx();cnt.textContent=ar(i+1)+' من '+ar(slides.length);if(nextB){nextB.disabled=i>=slides.length-1;nextB.textContent=i>=slides.length-1?'آخر عرض':'العرض اللي بعده ←'}if(prevB){prevB.hidden=i<=0}};
  const open=function(i){v.hidden=false;document.body.style.overflow='hidden';const k=Math.max(0,Math.min(i||0,slides.length-1));slides[k].scrollIntoView({block:'nearest',inline:'center'});setTimeout(paint,60)};
  const close=function(){v.hidden=true;document.body.style.overflow=''};
  if(cta)cta.addEventListener('click',function(){open(0)});
@@ -1726,6 +1738,9 @@ const TF_OFFERS=[{img:'tf-mix.webp',name:'عرض الميكس'},{img:'tf-meat.we
  document.getElementById('tfvClose').addEventListener('click',close);
  track.addEventListener('scroll',function(){clearTimeout(tmr);tmr=setTimeout(paint,70)},{passive:true});
  document.getElementById('tfvOrder').addEventListener('click',function(){close();ordOpen()});
+ const go=function(d){const i=idx()+d;if(i<0||i>slides.length-1)return;slides[i].scrollIntoView({inline:'center',block:'nearest'});setTimeout(paint,90)};
+ document.getElementById('tfvNext').addEventListener('click',function(){go(1)});
+ document.getElementById('tfvPrev').addEventListener('click',function(){go(-1)});
  document.addEventListener('keydown',function(e){if(!v.hidden&&e.key==='Escape')close()});
 })();
 /* ---------- اطلب العرض: خطوة ١ اختيار العرض، خطوة ٢ طريقة الدفع ---------- */
