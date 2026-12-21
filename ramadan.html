@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#D9381E">
+<title>رمضان جانا | ع الحلة</title>
+<meta name="description" content="شارك ع الحلة المنتجات اللي نفسك تلاقيها في رمضان والعيد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D9381E;--orange:#E97824;--cream:#FBF1E4;--ink:#2A1A12;--muted:#806b5c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Cairo,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:18px 15px 38px}
+.hero{background:linear-gradient(145deg,#fff9ef,#f7dfc5);border:1px solid #f0d5b7;border-radius:25px;padding:24px 18px;text-align:center;position:relative;overflow:hidden}
+.moon{font-size:42px;line-height:1.2}.brand{font:30px Lalezar,Cairo;color:#fff;background:var(--red);display:inline-block;padding:2px 22px 0;border-radius:12px;transform:rotate(-2deg);margin:8px 0}
+h1{font:32px Lalezar,Cairo;margin:8px 0 2px;color:#9d351e}p{margin:4px 0}.sub{color:var(--muted);font-weight:700}
+.panel{background:#fff;border:1px solid #f0dfce;border-radius:20px;padding:17px;margin-top:15px;box-shadow:0 7px 20px #6c35100d}
+h2{font:23px Lalezar,Cairo;margin:0 0 10px;color:#87350d}
+.group{margin-top:14px}.group h3{font-size:16px;margin:0 0 8px;color:#9c3b20}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+label.choice{display:flex;align-items:center;gap:8px;border:1px solid #ead7c4;border-radius:13px;padding:10px;background:#fffaf4;font-weight:800;font-size:14px;min-height:48px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);flex:none}
+textarea{width:100%;min-height:82px;border:1px solid #ead7c4;border-radius:13px;padding:12px;font:inherit;resize:vertical}
+button{width:100%;border:0;border-radius:14px;background:var(--red);color:white;font:900 17px Cairo;padding:13px;margin-top:14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.privacy{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+#status{display:none;margin-top:12px;padding:12px;border-radius:12px;font-weight:800;text-align:center}#status.ok{display:block;background:#e8f4e8;color:#286334}#status.err{display:block;background:#fff0e9;color:#9d351e}
+@media(max-width:370px){.choices{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body><main>
+<header class="hero">
+<div class="moon">🌙 🏮</div>
+<div class="brand">ع الحلة</div>
+<h1>رمضان جانا.. إنت عاوز إيه؟</h1>
+<p class="sub">شاركنا اختيارك وساعدنا نجهز منيو رمضان والعيد.</p>
+</header>
+<form id="voteForm">
+<section class="panel">
+<h2>اختار اللي نفسك تلاقيه عندنا</h2>
+<p class="sub">ممكن تختار أكتر من صنف.</p>
+<div class="group"><h3>حلويات رمضان والعيد</h3><div class="choices">
+<label class="choice"><input type="checkbox" name="items" value="كنافة نصف تسوية">كنافة نصف تسوية</label><label class="choice"><input type="checkbox" name="items" value="قطايف جاهزة للحشو">قطايف جاهزة للحشو</label><label class="choice"><input type="checkbox" name="items" value="زلابية">زلابية</label><label class="choice"><input type="checkbox" name="items" value="كحك العيد">كحك العيد</label><label class="choice"><input type="checkbox" name="items" value="بسكويت العيد">بسكويت العيد</label>
+</div></div>
+<div class="group"><h3>عجائن ومخبوزات</h3><div class="choices">
+<label class="choice"><input type="checkbox" name="items" value="قواعد بيتزا">قواعد بيتزا</label><label class="choice"><input type="checkbox" name="items" value="كريب جاهز للحشو">كريب جاهز للحشو</label><label class="choice"><input type="checkbox" name="items" value="عجينة بيتزا">عجينة بيتزا</label><label class="choice"><input type="checkbox" name="items" value="جلاش">جلاش</label><label class="choice"><input type="checkbox" name="items" value="سمبوسك">سمبوسك</label>
+</div></div>
+<div class="group"><h3>الفريزر والمقبلات</h3><div class="choices">
+<label class="choice"><input type="checkbox" name="items" value="كفتة">كفتة</label><label class="choice"><input type="checkbox" name="items" value="شاورما فراخ">شاورما فراخ</label><label class="choice"><input type="checkbox" name="items" value="بانيه">بانيه</label><label class="choice"><input type="checkbox" name="items" value="رقاق باللحمة نصف تسوية">رقاق باللحمة نصف تسوية</label><label class="choice"><input type="checkbox" name="items" value="فطائر ومقبلات">فطائر ومقبلات</label><label class="choice"><input type="checkbox" name="items" value="صواني جاهزة للتسوية">صواني جاهزة للتسوية</label><label class="choice"><input type="checkbox" name="items" value="حواوشي">حواوشي</label><label class="choice"><input type="checkbox" name="items" value="ميني بيتزا">ميني بيتزا</label>
+</div></div>
+<div class="group"><h3>العيد</h3><div class="choices">
+<label class="choice"><input type="checkbox" name="items" value="فسيخ العيد">فسيخ العيد</label><label class="choice"><input type="checkbox" name="items" value="رنجة العيد">رنجة العيد</label>
+</div></div>
+</section>
+<section class="panel">
+<h2>عندك فكرة تانية؟</h2>
+<textarea id="idea" maxlength="300" placeholder="اكتب اقتراحك هنا.."></textarea>
+<label class="choice" style="margin-top:12px"><input id="menuInterest" type="checkbox"> مهتم يوصلني منيو العيد أول ما يجهز</label>
+<button id="send" type="submit">إرسال اقتراحي 🧡</button>
+<div id="status" role="status" aria-live="polite"></div>
+<p class="privacy">مشاركتك سرية. مش بنعرض أسماء أو أصوات المشاركين للناس.</p>
+</section>
+</form>
+<p class="privacy">#ع_الحلة · أكل بيتي حقيقي</p>
+</main>
+<script type="module">
+import { db } from './fb.js';
+import { addDoc, collection, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const form=document.getElementById('voteForm'),send=document.getElementById('send'),status=document.getElementById('status');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const items=[...form.querySelectorAll('input[name="items"]:checked')].map(x=>x.value);
+ const idea=document.getElementById('idea').value.trim();
+ const menuInterest=document.getElementById('menuInterest').checked;
+ if(!items.length&&!idea&&!menuInterest){status.className='err';status.textContent='اختار صنف أو اكتب اقتراحك الأول.';return}
+ send.disabled=true;send.textContent='جاري الإرسال...';status.className='';status.style.display='none';
+ try{
+  await addDoc(collection(db,'ramadan_suggestions'),{items,idea,menuInterest,createdAt:serverTimestamp(),source:'ramadan-page'});
+  form.reset();status.className='ok';status.textContent='شكرًا لمشاركتك! اقتراحك وصل لع الحلة 🧡';
+ }catch(err){
+  console.error(err);status.className='err';status.textContent='حصلت مشكلة في إرسال الاقتراح. جرّب تاني بعد شوية.';
+ }finally{send.disabled=false;send.textContent='إرسال اقتراحي 🧡'}
+});
+</script>
+</body></html>
