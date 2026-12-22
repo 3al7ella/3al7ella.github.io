@@ -938,6 +938,34 @@ body:has(#vList:not([hidden])){background:#4b240f!important}
 }
 </style>
 
+
+<style id="category-search-and-tabs">
+/* البحث والتبويبات يظهران في كل أقسام المنيو */
+body.menu-subview .wrap>.search{
+ display:flex!important;position:sticky!important;top:0!important;z-index:35!important;
+ width:100%!important;box-sizing:border-box!important;margin:0!important;
+ padding:10px 26px 12px!important;background:#4b240f!important;
+ box-shadow:0 5px 14px rgba(35,14,4,.16)!important;
+}
+body.menu-subview .wrap>.search input{
+ height:54px!important;box-sizing:border-box!important;border:0!important;
+ border-radius:20px!important;background:#fffaf1!important;color:#302219!important;
+ padding:12px 48px 12px 16px!important;font-size:17px!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.08)!important;
+}
+body.menu-subview .wrap>.search svg{right:43px!important;stroke:#a52a20!important}
+body.menu-subview .wrap>.search .clr{left:36px!important}
+#vList .vhead{position:relative!important;top:auto!important;padding:14px 26px 12px!important}
+#vList .chips{display:flex!important;gap:9px!important;overflow-x:auto!important;white-space:nowrap!important;padding:8px 0 5px!important;margin:8px 0 0!important;scrollbar-width:none!important}
+#vList .chips::-webkit-scrollbar{display:none!important}
+#vList .chips button{flex:none!important;border:2px solid #e7d6c2!important;border-radius:28px!important;background:#fff!important;color:#63351f!important;padding:8px 17px!important;font-family:Cairo,sans-serif!important;font-size:15px!important;font-weight:900!important}
+#vList .chips button[aria-pressed="true"]{background:#302016!important;border-color:#302016!important;color:#fff!important}
+@media(max-width:600px){
+ body.menu-subview .wrap>.search{padding:9px 26px 11px!important}
+ #vList .vhead{padding:13px 26px 12px!important}
+}
+</style>
+
 </head>
 <body class="xmas">
 <section class="wl" aria-label="دخلة ع الحلة — أكل بيتي حقيقي">
@@ -5894,7 +5922,7 @@ function renderList(){const q=$('q').value.trim();const L=$('list'),C=$('vchips'
  else{const c=ALL_CATS.find(x=>x.key===CUR);if(!c){goHome(false);return}$('vTitle').textContent=c.title;$('vTitle').classList.remove('long');
   const gs=c.groups.filter(g=>groupItems(g).length>0);if(SUB<0&&!c.tiles)SUB=0;if(SUB>=gs.length)SUB=0;
   if(c.tiles&&SUB<0){C.innerHTML='';L.innerHTML='<p class="fsub">اختاري الفولدر اللي محتاجاه 👇</p><div class="stiles">'+gs.map((g,i)=>{const n=new Set(groupItems(g).map(p=>p.name.replace(/\s*(ع التسوية|مستوي)$/,''))).size;return `<button type="button" class="stile" data-sub="${i}"><img src="${isFile(g[2])?g[2]:imgOf(g[2])}" alt="" loading="lazy" decoding="async"><span class="sn">${g[0]}</span><span class="sd">${g[3]||''}</span><span class="sc">${n} ${n>10||n<3?'صنف':'أصناف'} ›</span></button>`}).join('')+'</div>';return}
-  const g=gs[SUB];C.innerHTML=c.tiles?`<button type="button" data-sub="-1">كل فولدرات ${c.title}</button>`:(gs.length>1?gs.map((x,xi)=>`<button type="button" data-sub="${xi}" aria-pressed="${xi===SUB}">${esc(x[0])}</button>`).join(''):'');h=g?(g[1].length===1&&g[1][0]==='الوجبات'?mealsHTML:listHTML)(groupItems(g)):'<div class="empty">مفيش أصناف هنا دلوقتي</div>'}
+  const g=gs[SUB];C.innerHTML=c.tiles?`<button type="button" data-sub="-1">كل فولدرات ${c.title}</button>`:gs.map((x,xi)=>`<button type="button" data-sub="${xi}" aria-pressed="${xi===SUB}">${esc(x[0])}</button>`).join('');h=g?(g[1].length===1&&g[1][0]==='الوجبات'?mealsHTML:listHTML)(groupItems(g)):'<div class="empty">مفيش أصناف هنا دلوقتي</div>'}
  L.innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-meal-jump]');if(!b)return;const target=document.getElementById(b.dataset.mealJump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const b=e.target.closest('#vchips [data-sub],.stile[data-sub]');if(!b)return;SUB=+b.dataset.sub;const c=CATS.find(x=>x.key===CUR);if(c&&c.tiles)history.pushState({v:'cat',k:CUR,s:SUB},'','#c-'+CUR);renderList();scrollTo({top:0})});
