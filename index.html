@@ -696,6 +696,51 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
 @media(max-width:600px){.ram-deals-title{font-size:15px}.ram-deals-list span{font-size:11.5px}.ram-deals-list b{font-size:13.5px}.ram-deals-btn{font-size:13.5px;padding:10px}}
 @media(max-width:600px){.ram-offer{padding:10px 10px 12px;border-radius:16px;margin:14px auto 12px}.ram-offer-title{font-size:17px;margin:10px 0 7px}.ram-offer-title b{font-size:20px}.ram-offer-items{gap:6px;margin-bottom:10px}.ram-offer-items li{font-size:11.5px;padding:4px 9px}.ram-offer-acts{flex-direction:column;align-items:stretch}.ram-offer-btn{display:block;width:100%;text-align:center;font-size:15px}.ram-offer-wa{display:block;text-align:center;font-size:13px}.ram-chips{gap:6px}.ram-chips li{font-size:11.5px;padding:4px 9px;line-height:1.7}.ram-note{font-size:11.5px}.ram{padding:16px 18px;border-radius:20px}.ram-title{font-size:21px}.ram-sub{font-size:14px}.ram-acts{flex-direction:column;align-items:stretch}.ram-main,.ram-alt{display:block;text-align:center}.ram-main{padding:13px 18px}.ram-alt{padding:11px 16px}}
 
+
+/* 3al7ella product list refresh — compact horizontal cards inspired by the approved reference */
+@media(max-width:600px){
+  .list{grid-template-columns:minmax(0,1fr);gap:9px;padding-top:10px}
+}
+@media(min-width:601px){
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+.list .it{
+  display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;
+  gap:12px;padding:10px;background:#fffdf7;border:1px solid #f0e8d8;
+  border-radius:18px;box-shadow:0 3px 12px rgba(90,40,15,.07);
+  min-width:0;flex-direction:initial;
+}
+.list .it>.ph,.list .it>.phbox{
+  width:88px;height:88px;min-width:88px;aspect-ratio:1;
+  border-radius:13px;overflow:hidden;background:#f5f1e3;
+}
+.list .it>.ph{display:grid;place-items:center;font-size:31px}
+.list .it>.phbox .ph{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:0}
+.list .it .ib{width:100%;min-width:0;display:flex;flex-direction:column;gap:3px}
+.list .it h3{font-size:16px;line-height:1.35;color:#29251f}
+.list .it .idesc{font-size:12px;line-height:1.4;margin:0;-webkit-line-clamp:2}
+.list .it .ir{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;padding-top:0;flex-wrap:nowrap}
+.list .it .ipw{display:flex;flex-direction:row;align-items:baseline;gap:4px;min-width:0}
+.list .it .ip{font-size:17px;color:#a95b24;white-space:nowrap}
+.list .it .ip small{font-size:11px}
+.list .it .step{display:flex;align-items:center;gap:5px;flex:none}
+.list .it .step button{min-width:34px;height:34px;border-radius:10px}
+.list .it .step button.add{padding:0 9px;white-space:nowrap;font-size:12px}
+.list .it .step output{font-size:13px;min-width:16px;text-align:center}
+.list .it.pair{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start}
+.list .it.pair>.ph,.list .it.pair>.phbox{width:88px;min-width:88px;height:88px}
+.list .it.pair .ib{width:100%}
+.list .it.pair .vars{gap:5px;margin-top:5px}
+.list .it.pair .var{padding:5px 7px;gap:5px}
+.list .it.pair .var .step button{width:30px;min-width:30px;height:30px}
+@media(max-width:370px){
+  .list .it{grid-template-columns:76px minmax(0,1fr);gap:9px;padding:8px}
+  .list .it>.ph,.list .it>.phbox,.list .it.pair>.ph,.list .it.pair>.phbox{width:76px;min-width:76px;height:76px}
+  .list .it h3{font-size:14px}
+  .list .it .ip{font-size:15px}
+  .list .it .step button.add{padding:0 7px;font-size:11px}
+}
+
 </style>
 </head>
 <body class="xmas">
