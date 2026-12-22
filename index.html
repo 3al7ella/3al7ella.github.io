@@ -899,6 +899,45 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
  #vList .list>.it .step button.add{min-width:66px!important;padding:0 7px!important;font-size:10px!important}
 }
 </style>
+
+<style id="menu-reference-screenshot">
+/* مطابقة شاشة الأقسام والمنتجات للصورة المرجعية المرسلة */
+body:has(#vList:not([hidden])){background:#4b240f!important}
+#vList{min-height:calc(100vh - 70px);background:#4b240f!important;color:#2c1b12!important}
+#vList .vhead{background:#fffaf4!important;color:#4b240f!important;padding:12px 14px 14px!important;box-shadow:none!important}
+#vList .vrow{align-items:center!important;gap:12px!important}
+#vList .vrow h1{font-family:Lalezar,Cairo,sans-serif!important;font-size:27px!important;color:#552b18!important}
+#vList .vrow .back{background:#fff!important;color:#2b1b12!important;border-radius:16px!important;box-shadow:0 3px 12px rgba(50,25,10,.08)!important;width:42px!important;height:42px!important}
+#vList .chips{gap:8px!important;margin-top:12px!important}
+#vList .chips button{border-radius:30px!important;padding:7px 15px!important;font-size:14px!important;font-weight:900!important}
+#vList .list{background:#4b240f!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:12px 14px 30px!important}
+#vList .list>.it{grid-template-columns: minmax(0,1fr) 108px!important;direction:rtl!important;min-height:112px!important;padding:10px 12px!important;gap:12px!important;background:#fffdf8!important;border:1px solid #eadfce!important;border-radius:20px!important;box-shadow:0 4px 12px rgba(20,8,2,.13)!important}
+#vList .list>.it>.phbox,#vList .list>.it>.ph{grid-column:2!important;grid-row:1!important;width:108px!important;height:94px!important;min-width:108px!important;max-width:108px!important;border-radius:13px!important}
+#vList .list>.it>.ib{grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:4px!important;text-align:right!important}
+#vList .list>.it .ib h3{font-size:17px!important;color:#2b2119!important;line-height:1.35!important}
+#vList .list>.it .idesc{order:3!important;font-size:11.5px!important;color:#7d7166!important;margin-top:1px!important}
+#vList .list>.it .ir{order:2!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin-top:5px!important}
+#vList .list>.it .ip{font-size:19px!important;color:#a65a2c!important}
+#vList .list>.it .step button.add{background:#e83904!important;color:#fff!important;border:0!important;border-radius:11px!important;min-height:34px!important;padding:0 10px!important;font-size:12px!important;font-weight:900!important}
+#vList .list>.it .step button:not(.add){background:#f5e8d9!important;color:#552b18!important}
+#vList .list>.it.pair{grid-template-columns:minmax(0,1fr) 108px!important}
+#vList .list>.it.pair>.phbox,#vList .list>.it.pair>.ph{grid-column:2!important}
+#vList .list>.it.pair>.ib{grid-column:1!important}
+@media(min-width:700px){
+ #vList .list{grid-template-columns:minmax(0,1fr)!important;max-width:720px!important;margin:0 auto!important}
+ #vList .list>.it{grid-template-columns:minmax(0,1fr) 200px!important;min-height:210px!important;padding:10px 12px!important;gap:16px!important}
+ #vList .list>.it>.phbox,#vList .list>.it>.ph{width:200px!important;height:176px!important;min-width:200px!important;max-width:200px!important}
+ #vList .list>.it .ib h3{font-size:27px!important}
+ #vList .list>.it .ip{font-size:27px!important}
+ #vList .list>.it .step button.add{font-size:18px!important;min-height:48px!important;padding:0 16px!important}
+ #vList .list>.it .idesc{font-size:15px!important}
+}
+@media(max-width:360px){
+ #vList .list>.it{grid-template-columns:minmax(0,1fr) 88px!important}
+ #vList .list>.it>.phbox,#vList .list>.it>.ph{width:88px!important;height:82px!important;min-width:88px!important}
+}
+</style>
+
 </head>
 <body class="xmas">
 <section class="wl" aria-label="دخلة ع الحلة — أكل بيتي حقيقي">
