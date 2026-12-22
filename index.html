@@ -741,6 +741,18 @@ body.menu-subview .duo,body.menu-subview #tfStrip,body.menu-subview .khair{displ
   .list .it .step button.add{padding:0 7px;font-size:11px}
 }
 
+#vList .list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:12px 14px 24px!important}
+#vList .list>.it{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;align-items:center!important;gap:13px!important;min-height:112px!important;padding:10px 12px!important;background:#fffdf6!important;border:1px solid #eee5d3!important;border-radius:18px!important;box-shadow:0 3px 11px rgba(80,55,25,.07)!important;flex-direction:initial!important}
+#vList .list>.it>.ph,#vList .list>.it>.phbox{width:104px!important;height:92px!important;min-width:104px!important;max-width:104px!important;aspect-ratio:1.13!important;border-radius:13px!important;overflow:hidden!important;background:#f6f2e5!important}
+#vList .list>.it>.phbox .ph{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+#vList .list>.it .ib{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important;width:100%!important}
+#vList .list>.it h3{font-size:17px!important;line-height:1.35!important;color:#29251f!important}
+#vList .list>.it .ir{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-top:5px!important;padding:0!important;flex-wrap:nowrap!important}
+#vList .list>.it .ip{font-size:19px!important;color:#a85a24!important;white-space:nowrap!important}
+#vList .list>.it .step{display:flex!important;align-items:center!important;gap:5px!important;flex:none!important}
+#vList .list>.it .step button.add{width:auto!important;padding:0 11px!important;white-space:nowrap!important;font-size:12px!important}
+@media(min-width:700px){#vList .list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#vList .list>.it{grid-template-columns:90px minmax(0,1fr)!important;min-height:104px!important}#vList .list>.it>.ph,#vList .list>.it>.phbox{width:90px!important;min-width:90px!important;height:86px!important}}
+.cat.t-fruit{background:#26784b!important}
 </style>
 </head>
 <body class="xmas">
@@ -1192,7 +1204,8 @@ const CATS=[
  {key:'prep',title:'المصنعات',desc:'فراخ ولحوم · تجهيزات متبلة وجاهزة للتسوية',img:'c-prep.webp',s1:'فراخ ولحوم',s2:'متبلة وجاهزة للتسوية',tone:'t-prep',subs:true,groups:[['مصنعات فراخ',['مصنعات الفراخ','فراخ متبلة']],['مصنعات لحوم',['مصنعات اللحمة']]]},
  {key:'mah',title:'المحاشي',desc:'محشي صح مخدوم · اختاري على التسوية أو مستوي',img:'c-mah.webp',s1:'محشي صح مخدوم',s2:'على التسوية · مستوي',tone:'t-mah',tiles:true,groups:[['المحاشي',['محاشي ع التسوية','محاشي مستوية','المحاشي'],'f-grape.webp','اختاري على التسوية أو مستوي','combined'],['محاشي باللحمة المفرومة',['محاشي باللحمة المفرومة'],'f-mahshi2.webp','خلطة رز باللحمة المفرومة'],['الممبار',['ممبار'],'f-mombarstuffed.webp','متنضف · مسلوق · محشي · متحمر'],['جاهز على الحشو',['جاهز على الحشو'],'f-zucchinicore.webp','مقور · مسلوق · خلطات']]},
  {key:'meal',title:'الوجبات',desc:'أكل بيتي حقيقي · وجبات وأطباق جاهزة',img:'c-meal.webp',s1:'أكل بيتي حقيقي',s2:'وجبات وأطباق جاهزة',tone:'t-meal',groups:[['الوجبات',['الوجبات']],['صواني الفرن',['صواني الفرن']],['طواجن وطبيخ',['طواجن وطبيخ']],['الرز المعمر',['الرز المعمر']],['بولات وشوربة',['بولات وشوربة']]]},
- {key:'tray',title:'الصواني',desc:'بشاميل وجلاش وصواني اللحمة · وسط وكبير',img:'assets/menu/hamdy-bechamel.webp',s1:'بشاميل · جلاش · صواني اللحمة',s2:'وسط وكبير · جاهزة للطلب',tone:'t-meal',tiles:true,groups:[['صواني الفرن',['صواني الفرن'],'assets/menu/hamdy-bechamel.webp','بشاميل · نجرسكو · رقاق · جلاش'],['صواني اللحمة',['__لحمة__'],'f-potstuffed.webp','كوسة باللحمة · بطاطس باللحمة · مسقعة','meat-trays']]}
+ {key:'tray',title:'الصواني',desc:'بشاميل وجلاش وصواني اللحمة · وسط وكبير',img:'assets/menu/hamdy-bechamel.webp',s1:'بشاميل · جلاش · صواني اللحمة',s2:'وسط وكبير · جاهزة للطلب',tone:'t-meal',tiles:true,groups:[['صواني الفرن',['صواني الفرن'],'assets/menu/hamdy-bechamel.webp','بشاميل · نجرسكو · رقاق · جلاش'],['صواني اللحمة',['__لحمة__'],'f-potstuffed.webp','كوسة باللحمة · بطاطس باللحمة · مسقعة','meat-trays']]},
+ {key:'fruit',title:'الفاكهة',desc:'فاكهة فريش',img:'c-veg.webp',s1:'فاكهة فريش',s2:'الأصناف والأسعار',tone:'t-fruit',groups:[['الفاكهة',['فواكه سليمة فريش','فواكه جاهزة']]]}
 ];
 const QUICK_CATS=[
  {key:'extras',title:'إضافات',icon:'🧺',groups:[['كل الإضافات',['إضافات','إضافات على الأوردر','أصناف تانية']]]},
@@ -1223,7 +1236,7 @@ const GATED_OFFERS={'p723':new Date('2027-01-01T00:00:00+02:00').getTime()};
 const gateOK=id=>!(GATED_OFFERS[id]>Date.now());
 function build(rows){byId={};items=[];OFFERS=[];FREE_DEL=new Set();
  /* old offers stay in the data but are hidden; only the approved offers (NEW_OFFERS) show */
- const rs=rows.filter(r=>!['عرض','بوكس'].includes(String(r[1]||'').trim())&&!['فواكه جاهزة','فواكه سليمة فريش'].includes(String(r[2]||'').trim()));
+ const rs=rows.filter(r=>!['عرض','بوكس'].includes(String(r[1]||'').trim()));
  const newIds=new Set(NEW_OFFERS.map(r=>r[0]));
  const extra=rows.filter(r=>newIds.has(r[0]));/* admin overrides on new offers */
  const ACTIVE_OFFER_IDS=new Set(['p301','p302','p303','p304','p350','p351','p352','p353','p354','p355','p330','p331','p305','p306','p307','p308','p309','p310','p349','p311','p312','p316','p317','p318','p319','p723','p724']);
