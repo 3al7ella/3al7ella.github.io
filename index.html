@@ -1096,7 +1096,7 @@ body.menu-subview .wrap>.search .clr{left:36px!important}
 
 <div class="wrap">
 <div class="notice" id="notice" hidden></div>
-<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على صنف.. ورق عنب، بانيه، ملوخية" autocomplete="off" enterkeyhint="search" aria-label="بحث"><button type="button" class="clr" id="qClr" hidden aria-label="مسح البحث">×</button></div>
+
 
 <div class="story-modal" id="storyModal" hidden role="dialog" aria-modal="true" aria-labelledby="storyTitle">
  <div class="story-backdrop" data-story-close></div>
@@ -1183,6 +1183,7 @@ body.menu-subview .wrap>.search .clr{left:36px!important}
 </main>
 
 <main id="vList" hidden>
+ <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على صنف.. ورق عنب، بانيه، ملوخية" autocomplete="off" enterkeyhint="search" aria-label="بحث"><button type="button" class="clr" id="qClr" hidden aria-label="مسح البحث">×</button></div>
  <div class="vhead"><div class="vrow"><button type="button" class="back" id="back" aria-label="رجوع">→</button><h1 id="vTitle"></h1></div><div class="chips" id="vchips"></div></div>
  <div class="list" id="list"></div>
 </main>
@@ -5926,7 +5927,7 @@ function renderList(){const q=$('q').value.trim();const L=$('list'),C=$('vchips'
  L.innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-meal-jump]');if(!b)return;const target=document.getElementById(b.dataset.mealJump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const b=e.target.closest('#vchips [data-sub],.stile[data-sub]');if(!b)return;SUB=+b.dataset.sub;const c=CATS.find(x=>x.key===CUR);if(c&&c.tiles)history.pushState({v:'cat',k:CUR,s:SUB},'','#c-'+CUR);renderList();scrollTo({top:0})});
-function show(v){VIEW=v;const home=v==='home';document.body.classList.toggle('menu-subview',!home);const sb=document.querySelector('.wrap>.search')||document.querySelector('#vList>.search');if(sb){if(home){if(sb.parentElement!==document.querySelector('.wrap'))document.querySelector('.wrap').insertBefore(sb,$('vHome'))}else if(sb.parentElement!==$('vList'))$('vList').insertBefore(sb,$('vList').firstChild)}$('vHome').hidden=!home;$('vList').hidden=home;document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===(home?'home':v==='offers'?'offers':''))));if(!home)renderList();else renderHome()}
+function show(v){VIEW=v;const home=v==='home';document.body.classList.toggle('menu-subview',!home);$('vHome').hidden=!home;$('vList').hidden=home;document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===(home?'home':v==='offers'?'offers':''))));if(!home)renderList();else renderHome()}
 function openCat(key,sub,push=true){const cc=ALL_CATS.find(x=>x.key===key);if(sub===undefined)sub=cc&&cc.tiles?-1:0;CUR=key;SUB=sub;$('q').value='';$('qClr').hidden=true;show('cat');ensureProductSprite();scrollTo({top:0});if(push)history.pushState({v:'cat',k:key,s:sub},'','#c-'+key);const c=ALL_CATS.find(x=>x.key===key);T('open_category',{category:c?c.title:key})}
 function openOffers(push=true,fold){if(fold&&FOLDERS.some(x=>x.k===fold))FOLD=fold;if(!FOLDERS.some(x=>x.k===FOLD))FOLD='bride';$('q').value='';$('qClr').hidden=true;show('offers');scrollTo({top:0});if(push)history.pushState({v:'offers',f:FOLD},'','#offers-'+FOLD);T('open_folder',{folder:FOLD})}
 function goHome(push=true){$('q').value='';$('qClr').hidden=true;show('home');if(push)history.pushState({v:'home'},'',location.pathname+location.search)}
