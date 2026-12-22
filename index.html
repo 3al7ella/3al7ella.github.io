@@ -941,7 +941,7 @@ body:has(#vList:not([hidden])){background:#4b240f!important}
 
 <style id="category-search-and-tabs">
 /* البحث والتبويبات يظهران في كل أقسام المنيو */
-body.menu-subview .wrap>.search{
+body.menu-subview #vList>.search{
  display:flex!important;position:sticky!important;top:0!important;z-index:35!important;
  width:100%!important;box-sizing:border-box!important;margin:0!important;
  padding:10px 26px 12px!important;background:#4b240f!important;
@@ -5922,11 +5922,11 @@ function renderList(){const q=$('q').value.trim();const L=$('list'),C=$('vchips'
  else{const c=ALL_CATS.find(x=>x.key===CUR);if(!c){goHome(false);return}$('vTitle').textContent=c.title;$('vTitle').classList.remove('long');
   const gs=c.groups.filter(g=>groupItems(g).length>0);if(SUB<0&&!c.tiles)SUB=0;if(SUB>=gs.length)SUB=0;
   if(c.tiles&&SUB<0){C.innerHTML='';L.innerHTML='<p class="fsub">اختاري الفولدر اللي محتاجاه 👇</p><div class="stiles">'+gs.map((g,i)=>{const n=new Set(groupItems(g).map(p=>p.name.replace(/\s*(ع التسوية|مستوي)$/,''))).size;return `<button type="button" class="stile" data-sub="${i}"><img src="${isFile(g[2])?g[2]:imgOf(g[2])}" alt="" loading="lazy" decoding="async"><span class="sn">${g[0]}</span><span class="sd">${g[3]||''}</span><span class="sc">${n} ${n>10||n<3?'صنف':'أصناف'} ›</span></button>`}).join('')+'</div>';return}
-  const g=gs[SUB];C.innerHTML=c.tiles?`<button type="button" data-sub="-1">كل فولدرات ${c.title}</button>`:gs.map((x,xi)=>`<button type="button" data-sub="${xi}" aria-pressed="${xi===SUB}">${esc(x[0])}</button>`).join('');h=g?(g[1].length===1&&g[1][0]==='الوجبات'?mealsHTML:listHTML)(groupItems(g)):'<div class="empty">مفيش أصناف هنا دلوقتي</div>'}
+  const g=gs[SUB];C.innerHTML=c.tiles?`<button type="button" data-sub="-1">كل فولدرات ${c.title}</button>`:(gs.length?gs.map((x,xi)=>`<button type="button" data-sub="${xi}" aria-pressed="${xi===SUB}">${esc(x[0])}</button>`).join(''):`<button type="button" data-sub="0" aria-pressed="true">كل أصناف ${c.title}</button>`);h=g?(g[1].length===1&&g[1][0]==='الوجبات'?mealsHTML:listHTML)(groupItems(g)):'<div class="empty">مفيش أصناف هنا دلوقتي</div>'}
  L.innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-meal-jump]');if(!b)return;const target=document.getElementById(b.dataset.mealJump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const b=e.target.closest('#vchips [data-sub],.stile[data-sub]');if(!b)return;SUB=+b.dataset.sub;const c=CATS.find(x=>x.key===CUR);if(c&&c.tiles)history.pushState({v:'cat',k:CUR,s:SUB},'','#c-'+CUR);renderList();scrollTo({top:0})});
-function show(v){VIEW=v;const home=v==='home';document.body.classList.toggle('menu-subview',!home);$('vHome').hidden=!home;$('vList').hidden=home;document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===(home?'home':v==='offers'?'offers':''))));if(!home)renderList();else renderHome()}
+function show(v){VIEW=v;const home=v==='home';document.body.classList.toggle('menu-subview',!home);const sb=document.querySelector('.wrap>.search')||document.querySelector('#vList>.search');if(sb){if(home){if(sb.parentElement!==document.querySelector('.wrap'))document.querySelector('.wrap').insertBefore(sb,$('vHome'))}else if(sb.parentElement!==$('vList'))$('vList').insertBefore(sb,$('vList').firstChild)}$('vHome').hidden=!home;$('vList').hidden=home;document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===(home?'home':v==='offers'?'offers':''))));if(!home)renderList();else renderHome()}
 function openCat(key,sub,push=true){const cc=ALL_CATS.find(x=>x.key===key);if(sub===undefined)sub=cc&&cc.tiles?-1:0;CUR=key;SUB=sub;$('q').value='';$('qClr').hidden=true;show('cat');ensureProductSprite();scrollTo({top:0});if(push)history.pushState({v:'cat',k:key,s:sub},'','#c-'+key);const c=ALL_CATS.find(x=>x.key===key);T('open_category',{category:c?c.title:key})}
 function openOffers(push=true,fold){if(fold&&FOLDERS.some(x=>x.k===fold))FOLD=fold;if(!FOLDERS.some(x=>x.k===FOLD))FOLD='bride';$('q').value='';$('qClr').hidden=true;show('offers');scrollTo({top:0});if(push)history.pushState({v:'offers',f:FOLD},'','#offers-'+FOLD);T('open_folder',{folder:FOLD})}
 function goHome(push=true){$('q').value='';$('qClr').hidden=true;show('home');if(push)history.pushState({v:'home'},'',location.pathname+location.search)}
