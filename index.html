@@ -976,13 +976,23 @@ body.menu-subview #vList>.search .clr{left:36px!important}
 .fit .fimg.broken img{display:none}
 .fit .fb{min-width:0;display:flex;flex-direction:column;justify-content:space-between;min-height:58px}
 .fit h3{margin:0;font-size:13px;font-weight:900;line-height:1.25;color:#2b2119;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em}
-.fit .fr2{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:4px;flex:none}
-.fit .fp{font-size:14px;font-weight:900;color:#a85a24;white-space:nowrap;line-height:1}
-.fit .fp small{font-size:9.5px;color:#806c5d;font-weight:800}
+.fit .fr2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px;margin-top:4px;flex:none}
+.fit .fp{font-size:13.5px;font-weight:900;color:#a85a24;white-space:normal;line-height:1.1;min-width:0;overflow:hidden}
+.fit .fp small{display:block;font-size:9px;color:#806c5d;font-weight:800;white-space:normal;margin-top:1px;line-height:1.15}
 .fit .step{gap:2px;flex:none;align-items:center}
 .fit .step button{width:26px;height:26px;min-width:26px;padding:0;font-size:16px;font-weight:900;line-height:1;border-radius:9px}
 .fit .step output{font-size:11px;font-weight:900;min-width:16px;text-align:center}
 .fit .step-hint{display:none!important}
+.mm .fit h3{border:0!important;padding:0!important;margin:0!important;font-family:inherit!important;font-size:13px!important;font-weight:900!important;color:#2b2119!important;line-height:1.25!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.fit .fdesc{color:#806c5d;font-weight:700;font-size:10.5px;line-height:1.2;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fgrid>.fw{grid-column:1/-1}
+.fgrid>.fw .it{height:auto}
+.fgrid>.fw .step{gap:4px;flex:none;align-items:center}
+.fgrid>.fw .step button{width:auto;min-width:26px;height:26px;padding:0 8px;font-size:11px;font-weight:900;border-radius:9px;white-space:nowrap;line-height:1}
+.fgrid>.fw .step output{font-size:11px;font-weight:900;min-width:14px;text-align:center}
+.fgrid>.fw .it.pair .var .step button.add{width:auto!important;min-width:42px!important;height:26px!important;padding:0 9px!important;font-size:11px!important;font-weight:900!important;border-radius:9px!important;white-space:nowrap!important}
+.fgrid>.fw .it.pair .var .step{gap:4px!important;flex:none!important}
+.fgrid>.fw .it.pair .var{gap:6px!important;padding:5px 8px!important}
 @media(min-width:560px){.fgrid{gap:10px}.fit{grid-template-columns:66px minmax(0,1fr);padding:9px}.fit .fimg{width:66px;height:66px}}
 </style>
 </head>
@@ -5878,9 +5888,11 @@ document.addEventListener('click',e=>{if(e.target.id!=='againBtn')return;let L=n
 /* ---------- list views (category / offers / search) ---------- */
 let VIEW='home',CUR='',SUB=0;
 const FRUIT_EMO={fr001:'🍌',fr002:'🍊',fr003:'🍈',fr004:'🍎',fr005:'🥝',fr006:'🍓',fr007:'🍎',fr008:'🍎',fr009:'🍎',fr010:'🍏',fr011:'🍊',fr012:'🍋',fr013:'🍊'};
-function fruitRowHTML(p){const im=imageFor(p);const emo=FRUIT_EMO[p.id]||'🍎';const q=cart[p.id]||0;
- const ctl=`<div class="step" data-id="${p.id}">`+(q?`<button type="button" data-d="-1" aria-label="قلّل ${esc(p.name)}">−</button><output class="num">${qtx(q,p.unit)}</output>`:'')+`<button type="button" class="add" data-d="1" aria-label="أضف ${esc(p.name)}">+</button></div>`;
- return `<article class="fit"><span class="fimg">`+(im?`<img src="${im.src}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="132" height="132" onerror="this.parentElement.classList.add('broken')">`:emo)+`</span><div class="fb"><h3>${esc(p.name)}</h3><div class="fr2"><span class="fp num">${fmt(p.price)} ج<small> / ${esc(p.unit)}</small></span>`+ctl+`</div></div></article>`}
+function rowStepHTML(id){const p=byId[id];const q=cart[id]||0;
+ return `<div class="step" data-id="${id}">`+(q?`<button type="button" data-d="-1" aria-label="قلّل ${esc(p.name)}">−</button><output class="num">${stepQtyText(q,p.unit)}</output>`:'')+`<button type="button" class="add" data-d="1" aria-label="أضف ${esc(p.name)}">+</button></div>`}
+function fruitRowHTML(p,label){const im=imageFor(p);const emo=FRUIT_EMO[p.id]||SEC_EMO[p.section]||'🍲';const q=cart[p.id]||0;const nm=label||p.name;
+ const ctl=rowStepHTML(p.id);
+ return `<article class="fit"><span class="fimg">`+(im?`<img src="${im.src}" alt="${esc(nm)}" loading="lazy" decoding="async" width="132" height="132" onerror="this.parentElement.classList.add('broken')">`:emo)+`</span><div class="fb"><h3>${esc(nm)}</h3><div class="fr2"><span class="fp num">${fmt(p.price)} ج<small> / ${esc(p.unit)}</small></span>`+ctl+`</div></div></article>`}
 function itemHTML(p){const unit=p.isOffer?'':` <small>/ ${esc(p.unit)}</small>`;
  return `<article class="it">${imageFor(p)?photoHTML(p):`<span class="ph" aria-hidden="true">${SEC_EMO[p.section]||'🍲'}</span>`}<div class="ib"><h3>${esc(p.name)}</h3>${p.desc?`<p class="idesc">${esc(p.desc)}</p>`:''}<div class="ir"><div class="ipw">${p.before>p.price?`<s class="old num">${fmt(p.before)} ج</s>`:''}<span class="ip num">${fmt(p.price)} ج${unit}</span></div>${stepHTML(p.id)}</div></div></article>`}
 function pairHTML(g){const first=g.v[g.order[0]];const photoProduct=g.order.map(k=>g.v[k]).find(p=>imageFor(p)); 
@@ -5903,15 +5915,16 @@ const MEAL_MENU=[
 ];
 function mealsHTML(list){
  const ids=new Set(list.map(p=>p.id)),used=new Set();
- const row=(id,n,desc)=>{const p=byId[id];if(!p)return '';used.add(id);return `<article class="mr"><div class="mt"><b>${esc(n)}</b>${desc?'<small>'+esc(desc)+'</small>':''}</div><div class="meal-buy"><strong class="mp num">${fmt(p.price)} ج</strong>${stepHTML(id)}</div></article>`;};
- const sections=MEAL_MENU.map(sec=>{const rs=sec.rows.filter(r=>ids.has(r[0]));if(!rs.length)return '';return `<section class="mm" id="meal-${sec.id}"><header class="mm-head"><div><h3>${sec.t}</h3><p>${sec.sub}</p></div><span>${rs.length} اختيارات</span></header>${rs.map(r=>row(r[0],r[1],r[2])).join('')}</section>`;}).join('');
+ const row=(id,n,desc)=>{const p=byId[id];if(!p)return '';used.add(id);const im=imageFor(p);const emo=SEC_EMO[p.section]||'🍱';
+  return `<article class="fit"><span class="fimg">`+(im?`<img src="${im.src}" alt="${esc(n)}" loading="lazy" decoding="async" width="132" height="132" onerror="this.parentElement.classList.add('broken')">`:emo)+`</span><div class="fb"><h3>${esc(n)}</h3>${desc?`<small class="fdesc">${esc(desc)}</small>`:''}<div class="fr2"><span class="fp num">${fmt(p.price)} ج</span>`+rowStepHTML(id)+`</div></div></article>`;};
+ const sections=MEAL_MENU.map(sec=>{const rs=sec.rows.filter(r=>ids.has(r[0]));if(!rs.length)return '';return `<section class="mm" id="meal-${sec.id}"><header class="mm-head"><div><h3>${sec.t}</h3><p>${sec.sub}</p></div><span>${rs.length} اختيارات</span></header><div class="fgrid">${rs.map(r=>row(r[0],r[1],r[2])).join('')}</div></section>`;}).join('');
  const rest=list.filter(p=>!used.has(p.id));
- const extra=rest.length?`<section class="mm"><header class="mm-head"><div><h3>أصناف إضافية</h3><p>باقي الاختيارات المتاحة</p></div></header>${rest.map(p=>row(p.id,p.name,p.desc==='جديد'?'':p.desc)).join('')}</section>`:'';
+ const extra=rest.length?`<section class="mm"><header class="mm-head"><div><h3>أصناف إضافية</h3><p>باقي الاختيارات المتاحة</p></div></header><div class="fgrid">${rest.map(p=>row(p.id,p.name,p.desc==='جديد'?'':p.desc)).join('')}</div></section>`:'';
  return `<div class="meal-intro"><b>اختار أكلك براحتك ❤️</b><span>ابدأ بالعزومات، أو اختار وجبة فردية، أو جهّز سفرة العيلة. اضغط + لإضافة الصنف للسلة.</span></div><nav class="meal-shortcuts" aria-label="أقسام الوجبات">${MEAL_MENU.map(sec=>sec.rows.some(r=>ids.has(r[0]))?`<button type="button" data-meal-jump="meal-${sec.id}">${sec.t}</button>`:'').join('')}</nav>${sections}${extra}<div class="mfoot">⏰ الأصناف العادية يفضّل طلبها قبلها بيوم · ميعاد التوصيل بيتأكد مع الطلب</div>`;
 }
 const noPh=k=>/^(meal|ml_)/.test(k||'');
 function uniqueVisibleItems(list){const canonical=new Map();items.forEach(p=>{const k=NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price;if(!canonical.has(k))canonical.set(k,p.id)});return list.filter(p=>canonical.get(NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price)===p.id)}
-function listHTML(list){const seen=new Set();return uniqueVisibleItems(list).map(p=>{const g=PAIR_OF[p.id];if(!g)return itemHTML(p);if(seen.has(g))return '';seen.add(g);return pairHTML(PAIRS[g])}).join('')}
+function listHTML(list){const seen=new Set();const out=uniqueVisibleItems(list).map(p=>{const g=PAIR_OF[p.id];if(!g)return fruitRowHTML(p);if(seen.has(g))return '';seen.add(g);return '<div class="fw">'+pairHTML(PAIRS[g])+'</div>'}).join('');return out?'<div class="fgrid">'+out+'</div>':''}
 const SEARCH_ALIASES={
  'دوالي':['ورق عنب','عنب'],
  'ملفوف':['كرنب'],
@@ -5955,7 +5968,7 @@ function renderList(){const q=$('q').value.trim();const L=$('list'),C=$('vchips'
  else{const c=ALL_CATS.find(x=>x.key===CUR);if(!c){goHome(false);return}$('vTitle').textContent=c.title;$('vTitle').classList.remove('long');
   const gs=c.groups.filter(g=>groupItems(g).length>0);if(SUB<0&&!c.tiles)SUB=0;if(SUB>=gs.length)SUB=0;
   if(c.tiles&&SUB<0){C.innerHTML='';L.innerHTML='<p class="fsub">اختاري الفولدر اللي محتاجاه 👇</p><div class="stiles">'+gs.map((g,i)=>{const n=new Set(groupItems(g).map(p=>p.name.replace(/\s*(ع التسوية|مستوي)$/,''))).size;return `<button type="button" class="stile" data-sub="${i}"><img src="${isFile(g[2])?g[2]:imgOf(g[2])}" alt="" loading="lazy" decoding="async"><span class="sn">${g[0]}</span><span class="sd">${g[3]||''}</span><span class="sc">${n} ${n>10||n<3?'صنف':'أصناف'} ›</span></button>`}).join('')+'</div>';return}
-  const g=gs[SUB];C.innerHTML=c.tiles?`<button type="button" data-sub="-1">كل فولدرات ${c.title}</button>`:(gs.length?gs.map((x,xi)=>`<button type="button" data-sub="${xi}" aria-pressed="${xi===SUB}">${esc(x[0])}</button>`).join(''):`<button type="button" data-sub="0" aria-pressed="true">كل أصناف ${c.title}</button>`);h=g?(CUR==='fruit'?'<div class="fgrid">'+groupItems(g).map(fruitRowHTML).join('')+'</div>':(g[1].length===1&&g[1][0]==='الوجبات'?mealsHTML:listHTML)(groupItems(g))):'<div class="empty">مفيش أصناف هنا دلوقتي</div>'}
+  const g=gs[SUB];C.innerHTML=c.tiles?`<button type="button" data-sub="-1">كل فولدرات ${c.title}</button>`:(gs.length?gs.map((x,xi)=>`<button type="button" data-sub="${xi}" aria-pressed="${xi===SUB}">${esc(x[0])}</button>`).join(''):`<button type="button" data-sub="0" aria-pressed="true">كل أصناف ${c.title}</button>`);h=g?((g[1].length===1&&g[1][0]==='الوجبات'?mealsHTML:listHTML)(groupItems(g))):'<div class="empty">مفيش أصناف هنا دلوقتي</div>'}
  L.innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-meal-jump]');if(!b)return;const target=document.getElementById(b.dataset.mealJump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const b=e.target.closest('#vchips [data-sub],.stile[data-sub]');if(!b)return;SUB=+b.dataset.sub;const c=CATS.find(x=>x.key===CUR);if(c&&c.tiles)history.pushState({v:'cat',k:CUR,s:SUB},'','#c-'+CUR);renderList();scrollTo({top:0})});
