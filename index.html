@@ -1201,7 +1201,7 @@ body.menu-subview #vList>.search .clr{left:36px!important}
   <a class="rvcta" href="https://wa.me/201275165496?text=%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%A8%D8%B9%D8%AA%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%F0%9F%8E%A5" target="_blank" rel="noopener"><b>🎥 صوّري فيديو لأوردرك</b><span>وخدي خصم 50 ج على الأوردر اللي بعده</span></a>
  </section>
  <section class="sec">
-  <div class="trust"><div><i>🚚</i>توصيل لكل إسكندرية</div><div><i>🎁</i>توصيل مجاني من <span class="num" id="freeTxt">1000</span> ج أو مع عروض محددة</div><div><i>💳</i>كاش · إنستاباي · محفظة</div></div>
+  <div class="trust"><div><i>🚚</i>توصيل لكل إسكندرية</div><div><i>🚚</i>التوصيل <span class="num" id="delTxt">60</span> ج · مجاني من <span class="num" id="freeTxt">1000</span> ج أو مع عروض محددة</div><div><i>💳</i>كاش · إنستاباي · محفظة</div></div>
  </section>
  <section class="sec">
   <a class="wacard" href="https://wa.me/201275165496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5c-.4-.5-1.2-1.7-1.2-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg><span><small>معاك في كل بيت ❤️ احفظ الرقم وتابع الاستوري</small><b class="num">01275165496</b></span></a>
@@ -6030,7 +6030,7 @@ function hintHTML(){
  const remain=Math.max(0,FREE_OVER-s),pct=Math.max(0,Math.min(100,s/FREE_OVER*100));
  return '<div class="delivery-progress"><div class="dp-copy"><b>🚚 فاضلك '+fmt(remain)+' جنيه</b><small>وزوّد طلبك عشان التوصيل يبقى مجاني</small></div><div class="dp-track" role="progressbar" aria-label="التقدم نحو التوصيل المجاني" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(pct)+'"><span style="width:'+pct.toFixed(1)+'%"></span></div><small class="dp-foot">وصلت لـ '+Math.round(pct)+'٪ من حد التوصيل المجاني ('+fmt(FREE_OVER)+' جنيه)</small></div>';
 }
-function totals(big){const s=sub(),d=delFee(),pd=promoDisc(),base=Math.max(0,s+d-pd),adjust=up5(base)-base,t=up5(base);return `<div class="tot"><span>الأصناف</span><span class="num">${fmt(s)} ج</span></div><div class="tot"><span>التوصيل</span><span class="num">${d?fmt(d)+' ج':'مجاني'}</span></div>${pd?`<div class="tot promo"><span>🎁 خصم (كود ${esc(F.promo.code)})</span><span class="num">−${fmt(pd)} ج</span></div>`:''}${Math.abs(adjust)>0.001?`<div class="tot"><span>تقريب الحساب</span><span class="num">${adjust>0?'+':''}${fmt(adjust)} ج</span></div>`:''}${big?`<div class="tot big"><span>الإجمالي</span><span class="num">${fmt(t)} ج</span></div>`:''}`}
+function totals(big){const s=sub(),d=delFee(),pd=promoDisc(),base=Math.max(0,s+d-pd),adjust=up5(base)-base,t=up5(base);return `<div class="tot"><span>الأصناف</span><span class="num">${fmt(s)} ج</span></div><div class="tot"><span>التوصيل</span><span class="num">${d?fmt(d)+' ج':'مجاني'}</span></div>${pd?`<div class="tot promo"><span>🎁 خصم (كود ${esc(F.promo.code)})</span><span class="num">−${fmt(pd)} ج</span></div>`:''}${big?`<div class="tot big"><span>الإجمالي</span><span class="num">${fmt(t)} ج</span></div>`:''}`}
 /* ---------- إعدادات الدفع: رقم المحفظة ولينك انستاباي من هنا وبس ---------- */
 const PAY_CFG={
  wallet:{number:'01275165496',label:'محفظة ع الحلة',steps:['افتح تطبيق محفظتك (فودافون كاش · إتصالات كاش · أورنج كاش · وي باي)','حوّل مبلغ الأوردر على رقم المحفظة اللي فوق','خُد سكرين شوت للتحويل وابعته مع رسالة الأوردر على واتساب']},
@@ -6046,7 +6046,7 @@ function drawSheet(){if(GIFTS.length&&(!giftLive()||giftAllowed()<GIFTS.length))
   const known=F.name&&/^01[0125]\d{8}$/.test(F.phone)&&F.area&&F.addr.length>=6&&!EDIT;if(!known)EDIT=true;
   const AREAS=['العجمي','البيطاش','الهانوفيل','شاطئ النخيل','الورديان','القباري','المنشية','محرم بك','سموحة','سيدي بشر','ميامي','المندرة','العصافرة','الحضرة','سبورتنج','كليوباترا','العوايد','المعمورة','العامرية','الأنفوشي'];
   B.innerHTML='<div class="cart-tools"><b>أصناف طلبك</b><button type="button" data-clear-cart>إفراغ السلة</button></div>'+ent.map(([k,q])=>{const p=byId[pidOf(k)];const detail=p.isOffer?'الكمية: '+fmt(q)+' عرض × '+fmt(p.price)+' ج للعرض':'الكمية: '+qtyText(q,p.unit)+' · السعر: '+fmt(p.price)+' ج '+priceUnitText(p.unit);return `<div class="ln"><div class="ln-head"><div class="lt">${esc(lineName(k))}<small class="num">${detail}</small></div><span class="lp num">${fmt(lineTotal(p,q))} ج</span></div><div class="ln-actions"><div class="step" data-k="${esc(k)}"><button type="button" data-kd="-1" aria-label="قلّل كمية ${esc(lineName(k))}">−</button><output class="num">${stepQtyText(q,p.unit)}</output><button type="button" class="add" data-kd="1" aria-label="زوّد كمية ${esc(lineName(k))}">+</button></div><button type="button" class="rm" data-rm="${esc(k)}"><span aria-hidden="true">🗑️</span> حذف الصنف</button></div></div>`}).join('')+giftLineHTML()+giftBandHTML()+cartUpsellHTML()+hintHTML()+'<p class="hint schedule-hint">⏰ الطلب قبلها بيوم</p>'
-  +'<p class="co-h">📍 هيوصل لـ</p>'
+  +'<p class="co-h del-line">🚚 التوصيل <span class="num" id="delTxt2">60</span> ج · مجاني من <span class="num" id="freeTxt2">1000</span> ج أو مع عروض محددة</p>'
   +(known?`<div class="adc"><div>${esc(F.name)} · <span class="num">${esc(F.phone)}</span><small>${esc(F.area)} — ${esc(F.addr)}</small></div><button type="button" id="editAd">تعديل</button></div>`
    :`<div class="row2"><label class="fld"><span>الاسم</span><input id="fName" autocomplete="name" value="${esc(F.name)}" placeholder="اسمك"></label>
   <label class="fld"><span>الموبايل</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(F.phone)}" placeholder="01xxxxxxxxx"></label></div>
@@ -6097,7 +6097,7 @@ function invoice(){
   'الأصناف: '+fmt(s)+' ج',
   'التوصيل: '+deliveryLabel,
   ...(pd?['🎁 خصم (كود '+F.promo.code+(F.promo.owner?' من '+F.promo.owner:'')+'): −'+fmt(pd)+' ج']:[]),
-  ...(Math.abs(adjust)>0.001?['تقريب الحساب: '+(adjust>0?'+':'')+fmt(adjust)+' ج']:[]),
+  
   '💰 الإجمالي: '+fmt(total)+' جنيه',
   '💳 الدفع: '+F.pay+(F.pay==='كاش'?' عند الاستلام':''),
   F.when?'🕒 موعد التسليم: '+F.when:'',
@@ -6208,7 +6208,7 @@ function doReorder(){if(!/[?&]reorder=1/.test(location.search))return;let R=[];t
  save();refresh();try{history.replaceState(history.state,'',location.pathname)}catch(_){}
  if(n){setTimeout(()=>{openSheet();toast('اتحط أوردرك القديم في السلة ✅'+(miss.length?' — مش متاح: '+miss.join('، '):''))},300)}else toast('الأصناف دي مش متاحة دلوقتي')}
 window.reMenu=()=>{if(STARTED)start(window.__BASE)};
-window.applySettings=st=>{st=st||{};if(st.freeOver>0)FREE_OVER=+st.freeOver;if(st.delivery>=0&&st.delivery!==undefined)DEF_DEL=+st.delivery;$('freeTxt').textContent=fmt(FREE_OVER);
+window.applySettings=st=>{st=st||{};if(st.freeOver>0)FREE_OVER=+st.freeOver;if(st.delivery>=0&&st.delivery!==undefined)DEF_DEL=+st.delivery;$('freeTxt').textContent=fmt(FREE_OVER);const _d1=$('delTxt'),_d2=$('delTxt2'),_f2=$('freeTxt2');if(_d1)_d1.textContent=fmt(DEF_DEL);if(_d2)_d2.textContent=fmt(DEF_DEL);if(_f2)_f2.textContent=fmt(FREE_OVER);
  window.__CLOSED=!!st.closed;const n=$('notice');const msg=(st.closed?(st.closedMsg||'معلش، المطبخ مش بيستقبل أوردرات من الموقع دلوقتي. كلمنا واتساب 01275165496'):'')||st.notice||'';n.textContent=msg;n.hidden=!msg;n.classList.toggle('closed',!!st.closed);
  if(STARTED){bar();if(!$('sheet').hidden)drawSheet()}};
 /* باقة الأسبوعين: compact home card, tap to expand contents (حمدي 2026-11-27) */
