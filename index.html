@@ -5569,7 +5569,7 @@ const save=()=>{try{localStorage.setItem('alhella-cart',JSON.stringify(cart))}ca
 const pidOf=k=>k.split('::')[0],optOf=k=>k.split('::')[1]||'';
 const clean=()=>Object.keys(cart).forEach(k=>{if(!byId[pidOf(k)]||!(cart[k]>0))delete cart[k]});
 const qtyOf=id=>Object.entries(cart).filter(([k])=>pidOf(k)===id).reduce((a,[,q])=>a+q,0);
-const lineTotal=(p,q)=>p&&p.isOffer?p.price*q:(p?p.price:0)*q;
+const lineTotal=(p,q)=>p?effPrice(p)*q:0;
 const rawSub=()=>Object.entries(cart).reduce((a,[k,q])=>a+lineTotal(byId[pidOf(k)],q),0);
 const sub=()=>rawSub();
 const freeDel=()=>Object.keys(cart).some(k=>FREE_DEL.has(pidOf(k)));
@@ -5667,6 +5667,7 @@ const MH_SEC='محاشي ع التسوية', MH_PRICE=110;
 const mhDay=()=>{const d=new Date().getDay();return d===4||d===5||d===6};
 const mhOn=p=>!!p&&p.section===MH_SEC&&mhDay();
 const mhBadge=p=>mhOn(p)?`<span class="mbadge">عرض: الكيلو ${MH_PRICE} ج</span>`:'';
+const effPrice=p=>p?(mhOn(p)?MH_PRICE:p.price):0;
 const mhStrip=()=>mhDay()?`<div class="mhoff"><img src="assets/menu/hamdy-1125-mahshi-banner.webp" alt="عرض المحشي" loading="lazy" decoding="async" width="62" height="62"><div><b>عرض المحشي — الكيلو ${MH_PRICE} ج</b><span>الخميس والجمعة والسبت · أي نوع محشي ع التسوية · السعر المكتوب على الصنف هو سعر المنيو العادي</span></div></div>`:'';
 function fruitRowHTML(p,label){const im=imageFor(p);const emo=FRUIT_EMO[p.id]||SEC_EMO[p.section]||'🍲';const q=cart[p.id]||0;const nm=label||p.name;
  const ctl=rowStepHTML(p.id);
@@ -5830,7 +5831,7 @@ function drawSheet(){if(GIFTS.length&&(!giftLive()||giftAllowed()<GIFTS.length))
   if(!ent.length){B.innerHTML='<div class="empty">السلة فاضية 🛒<br>اختار أصنافك من الأقسام أو العروض</div>';Fo.innerHTML='<button type="button" class="btn full" id="goShop">ابدأ اختيار الأصناف</button>';return}
   const known=F.name&&/^01[0125]\d{8}$/.test(F.phone)&&F.area&&F.addr.length>=6&&!EDIT;if(!known)EDIT=true;
   const AREAS=['العجمي','البيطاش','الهانوفيل','شاطئ النخيل','الورديان','القباري','المنشية','محرم بك','سموحة','سيدي بشر','ميامي','المندرة','العصافرة','الحضرة','سبورتنج','كليوباترا','العوايد','المعمورة','العامرية','الأنفوشي'];
-  B.innerHTML='<div class="cart-tools"><b>أصناف طلبك</b><button type="button" data-clear-cart>إفراغ السلة</button></div>'+ent.map(([k,q])=>{const p=byId[pidOf(k)];const detail=p.isOffer?'الكمية: '+fmt(q)+' عرض × '+fmt(p.price)+' ج للعرض':'الكمية: '+qtyText(q,p.unit)+' · السعر: '+fmt(p.price)+' ج '+priceUnitText(p.unit);return `<div class="ln"><div class="ln-head"><div class="lt">${esc(lineName(k))}<small class="num">${detail}</small></div><span class="lp num">${fmt(lineTotal(p,q))} ج</span></div><div class="ln-actions"><div class="step" data-k="${esc(k)}"><button type="button" data-kd="-1" aria-label="قلّل كمية ${esc(lineName(k))}">−</button><output class="num">${stepQtyText(q,p.unit)}</output><button type="button" class="add" data-kd="1" aria-label="زوّد كمية ${esc(lineName(k))}">+</button></div><button type="button" class="rm" data-rm="${esc(k)}"><span aria-hidden="true">🗑️</span> حذف الصنف</button></div></div>`}).join('')+giftLineHTML()+giftBandHTML()+cartUpsellHTML()+hintHTML()+'<p class="hint schedule-hint">⏰ الطلب قبلها بيوم</p>'
+  B.innerHTML='<div class="cart-tools"><b>أصناف طلبك</b><button type="button" data-clear-cart>إفراغ السلة</button></div>'+ent.map(([k,q])=>{const p=byId[pidOf(k)];const detail=p.isOffer?'الكمية: '+fmt(q)+' عرض × '+fmt(effPrice(p))+' ج للعرض':'الكمية: '+qtyText(q,p.unit)+' · السعر: '+fmt(effPrice(p))+' ج '+priceUnitText(p.unit);return `<div class="ln"><div class="ln-head"><div class="lt">${esc(lineName(k))}<small class="num">${detail}</small></div><span class="lp num">${fmt(lineTotal(p,q))} ج</span></div><div class="ln-actions"><div class="step" data-k="${esc(k)}"><button type="button" data-kd="-1" aria-label="قلّل كمية ${esc(lineName(k))}">−</button><output class="num">${stepQtyText(q,p.unit)}</output><button type="button" class="add" data-kd="1" aria-label="زوّد كمية ${esc(lineName(k))}">+</button></div><button type="button" class="rm" data-rm="${esc(k)}"><span aria-hidden="true">🗑️</span> حذف الصنف</button></div></div>`}).join('')+giftLineHTML()+giftBandHTML()+cartUpsellHTML()+hintHTML()+'<p class="hint schedule-hint">⏰ الطلب قبلها بيوم</p>'
   +'<p class="co-h del-line">🚚 التوصيل <span class="num" id="delTxt2">60</span> ج · مجاني من <span class="num" id="freeTxt2">1000</span> ج أو مع عروض محددة</p>'
   +(known?`<div class="adc"><div>${esc(F.name)} · <span class="num">${esc(F.phone)}</span><small>${esc(F.area)} — ${esc(F.addr)}</small></div><button type="button" id="editAd">تعديل</button></div>`
    :`<div class="row2"><label class="fld"><span>الاسم</span><input id="fName" autocomplete="name" value="${esc(F.name)}" placeholder="اسمك"></label>
@@ -5921,7 +5922,7 @@ async function sendOrder(){if(window.__CLOSED)return;
  try{
   if(!window.FB||typeof FB.newId!=='function'||typeof FB.save!=='function')throw new Error('Firebase is not ready');
   const oid=FB.newId();
-  const payload={ref:REF,name:F.name,phone:F.phone,area:F.area,addr:F.addr,when:F.when,pay:F.pay,note:F.note,weekly:false,deliveryEst:d,items:[...ent.map(([k,q])=>{const p=byId[pidOf(k)];return {k,name:lineName(k),qty:q,unit:p.isOffer?'':p.unit,price:p.price,total:lineTotal(p,q)}}),...(GIFTS.length&&giftLive()?Object.entries(giftAgg()).map(([gid,gq])=>({k:gid+'::هدية',name:giftName(gid)+' (هدية)',qty:gq,unit:'كيلو',price:0,total:0})):[])],sub:s,delivery:d,deliveryFree:isFree(),promoCode:pd?F.promo.code:'',promoDiscount:pd,promoOwner:pd?F.promo.owner||'':'',total:up5(Math.max(0,s+d-pd)),src:'site'+(SRC?'-'+SRC:'')};
+  const payload={ref:REF,name:F.name,phone:F.phone,area:F.area,addr:F.addr,when:F.when,pay:F.pay,note:F.note,weekly:false,deliveryEst:d,items:[...ent.map(([k,q])=>{const p=byId[pidOf(k)];return {k,name:lineName(k),qty:q,unit:p.isOffer?'':p.unit,price:effPrice(p),total:lineTotal(p,q)}}),...(GIFTS.length&&giftLive()?Object.entries(giftAgg()).map(([gid,gq])=>({k:gid+'::هدية',name:giftName(gid)+' (هدية)',qty:gq,unit:'كيلو',price:0,total:0})):[])],sub:s,delivery:d,deliveryFree:isFree(),promoCode:pd?F.promo.code:'',promoDiscount:pd,promoOwner:pd?F.promo.owner||'':'',total:up5(Math.max(0,s+d-pd)),src:'site'+(SRC?'-'+SRC:'')};
   await FB.save(oid,payload);
   if(pd)markPromoUsed(F.promo.code);
   if(waWin&&!waWin.closed){waWin.location.href=url}else{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
