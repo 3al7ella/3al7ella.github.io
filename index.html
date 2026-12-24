@@ -984,6 +984,11 @@ body.menu-subview #vList>.search .clr{left:36px!important}
 .fit .step output{font-size:11px;font-weight:900;min-width:16px;text-align:center}
 .fit .step-hint{display:none!important}
 .mm .fit h3{border:0!important;padding:0!important;margin:0!important;font-family:inherit!important;font-size:12.5px!important;font-weight:900!important;color:#2b2119!important;line-height:1.3!important;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;min-height:0!important}
+.mhoff{margin:0 0 10px;display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#fff3e6,#fff);border:1px solid #f0c9a8;border-radius:14px;padding:9px 10px}
+.mhoff img{width:62px;height:62px;border-radius:11px;object-fit:cover;flex:none}
+.mhoff b{display:block;font-size:14.5px;font-weight:900;color:#b3261e}
+.mhoff span{display:block;font-size:11.5px;font-weight:700;color:#7a4a2b;line-height:1.45;margin-top:2px}
+.mbadge{display:inline-block;margin:5px 0 2px;max-width:100%;background:#fff1e2;color:#b3261e;border:1px solid #f0c9a8;border-radius:8px;font:800 10.5px Cairo,sans-serif;padding:2px 6px;white-space:nowrap}
 .fit>.fdesc{grid-column:1/-1;color:#806c5d;font-weight:700;font-size:10.5px;line-height:1.35;margin-top:5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .fgrid>.fw{grid-column:1/-1}
 .fgrid>.fw .it{height:auto}
@@ -5657,13 +5662,19 @@ let VIEW='home',CUR='',SUB=0;
 const FRUIT_EMO={fr001:'🍌',fr002:'🍊',fr003:'🍈',fr004:'🍎',fr005:'🥝',fr006:'🍓',fr007:'🍎',fr008:'🍎',fr009:'🍎',fr010:'🍏',fr011:'🍊',fr012:'🍋',fr013:'🍊'};
 function rowStepHTML(id){const p=byId[id];const q=cart[id]||0;
  return `<div class="step" data-id="${id}">`+(q?`<button type="button" data-d="-1" aria-label="قلّل ${esc(p.name)}">−</button><output class="num">${stepQtyText(q,p.unit)}</output>`:'')+`<button type="button" class="add" data-d="1" aria-label="أضف ${esc(p.name)}">+</button></div>`}
+/* عرض المحشي ١١٠ ج/كيلو — عرض منفصل عن أسعار المنيو، الخميس والجمعة والسبت بس */
+const MH_SEC='محاشي ع التسوية', MH_PRICE=110;
+const mhDay=()=>{const d=new Date().getDay();return d===4||d===5||d===6};
+const mhOn=p=>!!p&&p.section===MH_SEC&&mhDay();
+const mhBadge=p=>mhOn(p)?`<span class="mbadge">عرض: الكيلو ${MH_PRICE} ج</span>`:'';
+const mhStrip=()=>mhDay()?`<div class="mhoff"><img src="assets/menu/hamdy-1125-mahshi-banner.webp" alt="عرض المحشي" loading="lazy" decoding="async" width="62" height="62"><div><b>عرض المحشي — الكيلو ${MH_PRICE} ج</b><span>الخميس والجمعة والسبت · أي نوع محشي ع التسوية · السعر المكتوب على الصنف هو سعر المنيو العادي</span></div></div>`:'';
 function fruitRowHTML(p,label){const im=imageFor(p);const emo=FRUIT_EMO[p.id]||SEC_EMO[p.section]||'🍲';const q=cart[p.id]||0;const nm=label||p.name;
  const ctl=rowStepHTML(p.id);
- return `<article class="fit"><span class="fimg">`+(im?`<img src="${im.src}" alt="${esc(nm)}" loading="lazy" decoding="async" width="132" height="132" onerror="this.parentElement.classList.add('broken')">`:emo)+`</span><div class="fb"><h3>${esc(nm)}</h3><div class="fr2"><span class="fp num">${fmt(p.price)} ج<small> / ${esc(p.unit)}</small></span>`+ctl+`</div></div></article>`}
+ return `<article class="fit"><span class="fimg">`+(im?`<img src="${im.src}" alt="${esc(nm)}" loading="lazy" decoding="async" width="132" height="132" onerror="this.parentElement.classList.add('broken')">`:emo)+`</span><div class="fb"><h3>${esc(nm)}</h3><div class="fr2"><span class="fp num">${fmt(p.price)} ج<small> / ${esc(p.unit)}</small></span>`+ctl+`</div>`+mhBadge(p)+`</div></article>`}
 function itemHTML(p){const unit=p.isOffer?'':` <small>/ ${esc(p.unit)}</small>`;
- return `<article class="it">${imageFor(p)?photoHTML(p):`<span class="ph" aria-hidden="true">${SEC_EMO[p.section]||'🍲'}</span>`}<div class="ib"><h3>${esc(p.name)}</h3>${p.desc?`<p class="idesc">${esc(p.desc)}</p>`:''}<div class="ir"><div class="ipw">${p.before>p.price?`<s class="old num">${fmt(p.before)} ج</s>`:''}<span class="ip num">${fmt(p.price)} ج${unit}</span></div>${stepHTML(p.id)}</div></div></article>`}
+ return `<article class="it">${imageFor(p)?photoHTML(p):`<span class="ph" aria-hidden="true">${SEC_EMO[p.section]||'🍲'}</span>`}<div class="ib"><h3>${esc(p.name)}</h3>${p.desc?`<p class="idesc">${esc(p.desc)}</p>`:''}<div class="ir"><div class="ipw">${p.before>p.price?`<s class="old num">${fmt(p.before)} ج</s>`:''}<span class="ip num">${fmt(p.price)} ج${unit}</span>${mhBadge(p)}</div>${stepHTML(p.id)}</div></div></article>`}
 function pairHTML(g){const first=g.v[g.order[0]];const photoProduct=g.order.map(k=>g.v[k]).find(p=>imageFor(p)); 
- return `<article class="it pair">${photoProduct?photoHTML(photoProduct):`<span class="ph" aria-hidden="true">${SEC_EMO[first.section]||'🍲'}</span>`}<div class="ib"><h3>${esc(g.base)}</h3>${first.desc?`<p class="idesc">${esc(first.desc)}</p>`:''}<div class="vars">${g.order.map(k=>{const p=g.v[k];const q=cart[p.id]||0;const [t,s]=VLABEL[k];return `<div class="var${q?' on':''}"><span class="vl">${t}${s?`<small>${s}</small>`:''}</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div>`}).join('')}</div></div></article>`}
+ return `<article class="it pair">${photoProduct?photoHTML(photoProduct):`<span class="ph" aria-hidden="true">${SEC_EMO[first.section]||'🍲'}</span>`}<div class="ib"><h3>${esc(g.base)}</h3>${first.desc?`<p class="idesc">${esc(first.desc)}</p>`:''}${g.order.some(k=>mhOn(g.v[k]))?`<span class="mbadge">عرض ع التسوية: الكيلو ${MH_PRICE} ج</span>`:''}<div class="vars">${g.order.map(k=>{const p=g.v[k];const q=cart[p.id]||0;const [t,s]=VLABEL[k];return `<div class="var${q?' on':''}"><span class="vl">${t}${s?`<small>${s}</small>`:''}</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div>`}).join('')}</div></div></article>`}
 const MEAL_MENU=[
  {id:'feast',t:'عزومات وسفرة كاملة',sub:'اختيارات جاهزة للمناسبات ولمّة العيلة',rows:[['p716','عزومة بطة فلاحي كاملة','بطة ٣ كيلو + ٢ كيلو محشي + جلاش باللحمة + ملوخية + مخلل']]},
  {id:'family',t:'وجبات عائلية وعروض التوفير',sub:'أكتر من صنف في طلب واحد',rows:[
@@ -5692,7 +5703,7 @@ function mealsHTML(list){
 }
 const noPh=k=>/^(meal|ml_)/.test(k||'');
 function uniqueVisibleItems(list){const canonical=new Map();items.forEach(p=>{const k=NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price;if(!canonical.has(k))canonical.set(k,p.id)});return list.filter(p=>canonical.get(NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price)===p.id)}
-function listHTML(list){const seen=new Set();const out=uniqueVisibleItems(list).map(p=>{const g=PAIR_OF[p.id];if(!g)return fruitRowHTML(p);if(seen.has(g))return '';seen.add(g);return '<div class="fw">'+pairHTML(PAIRS[g])+'</div>'}).join('');return out?'<div class="fgrid">'+out+'</div>':''}
+function listHTML(list){const seen=new Set();const mhStripHTML=list.some(p=>p.section===MH_SEC)?mhStrip():'';const out=uniqueVisibleItems(list).map(p=>{const g=PAIR_OF[p.id];if(!g)return fruitRowHTML(p);if(seen.has(g))return '';seen.add(g);return '<div class="fw">'+pairHTML(PAIRS[g])+'</div>'}).join('');return (out||mhStripHTML)?(mhStripHTML+'<div class="fgrid">'+out+'</div>'):''}
 const SEARCH_ALIASES={
  'دوالي':['ورق عنب','عنب'],
  'ملفوف':['كرنب'],
