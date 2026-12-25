@@ -5720,7 +5720,9 @@ function mealsHTML(list){
 }
 const noPh=k=>/^(meal|ml_)/.test(k||'');
 function uniqueVisibleItems(list){const canonical=new Map();items.forEach(p=>{const k=NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price;if(!canonical.has(k))canonical.set(k,p.id)});return list.filter(p=>canonical.get(NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price)===p.id)}
-function listHTML(list){const seen=new Set();const mhStripHTML=list.some(p=>p.section===MH_SEC)?mhStrip():'';const out=uniqueVisibleItems(list).map(p=>{const g=PAIR_OF[p.id];if(!g)return fruitRowHTML(p);if(seen.has(g))return '';seen.add(g);return '<div class="fw">'+pairHTML(PAIRS[g])+'</div>'}).join('');return (out||mhStripHTML)?(mhStripHTML+'<div class="fgrid">'+out+'</div>'):''}
+function sweetSingleHTML(p){const base=p.name.replace(/\s*بلدي$/,'').trim();const im=imageFor(p);const emo=SEC_EMO[p.section]||'🍪';
+ return `<article class="it pair">${im?photoHTML(p):`<span class="ph" aria-hidden="true">${emo}</span>`}<div class="ib"><h3>${esc(base)}</h3><div class="vars"><div class="var${cart[p.id]?' on':''}"><span class="vl">سمنة بلدي</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div></div></div></article>`}
+function listHTML(list){const seen=new Set();const mhStripHTML=list.some(p=>p.section===MH_SEC)?mhStrip():'';const out=uniqueVisibleItems(list).map(p=>{const g=PAIR_OF[p.id];if(!g)return p.section===SWEETS_SEC?('<div class="fw">'+sweetSingleHTML(p)+'</div>'):fruitRowHTML(p);if(seen.has(g))return '';seen.add(g);return '<div class="fw">'+pairHTML(PAIRS[g])+'</div>'}).join('');return (out||mhStripHTML)?(mhStripHTML+'<div class="fgrid">'+out+'</div>'):''}
 const SEARCH_ALIASES={
  'دوالي':['ورق عنب','عنب'],
  'ملفوف':['كرنب'],
