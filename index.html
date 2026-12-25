@@ -1001,11 +1001,27 @@ body.menu-subview #vList>.search .clr{left:36px!important}
 @media(min-width:560px){.fgrid{gap:10px}.fit{grid-template-columns:66px minmax(0,1fr);padding:9px}.fit .fimg{width:66px;height:66px}}
 </style>
 </head>
-<body class="xmas"><section class="eidtop" aria-label="حلويات العيد — احجز على واتساب">
- <a class="eidtop-a" href="https://wa.me/201275165496?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B9%D9%8A%D8%AF+%F0%9F%8E%89+%D9%83%D8%AD%D9%83+%D9%88%D8%A8%D8%B3%D9%83%D9%88%D8%AA+%D9%88%D9%82%D8%B1%D8%B5+%D9%88%D8%BA%D8%B1%D9%8A%D8%A8%D8%A9+%E2%80%94+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">
-  <img src="assets/sweets/eid-sweets-top.webp" srcset="assets/sweets/eid-sweets-top-720.webp 720w, assets/sweets/eid-sweets-top.webp 1080w" sizes="100vw" width="1080" height="1350" alt="حلويات العيد من ع الحلة — الأسعار بالجنيه للكيلو: كحك ملبن/عجوة 220 عادي و320 بلدي، كحك ساده 200/310، كحك مكسرات 270/400، بسكوت ساده 260/295، بسكوت شوكولاتة 240/330، قرص ساده 150/295، غريبة 220/350، سابليه 300/380، بيتي فور 400 بلدي — الحجز على واتساب 01275165496" fetchpriority="high" decoding="async">
- </a>
+<body class="xmas"><section class="eidtop" id="eidTop" aria-label="حلويات العيد">
+ <button class="eidtop-bar" id="eidTopBtn" type="button" aria-expanded="false" aria-controls="eidTopBody">
+  <span class="eidtop-ico" aria-hidden="true">🌙</span>
+  <span class="eidtop-t"><b>حلويات العيد</b><small>كحك وبسكوت وقرص وغريبة</small></span>
+  <span class="eidtop-cta">اعرض الأسعار <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+ </button>
+ <div class="eidtop-body" id="eidTopBody" hidden>
+  <a class="eidtop-a" href="https://wa.me/201275165496?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B9%D9%8A%D8%AF+%F0%9F%8E%89+%D9%83%D8%AD%D9%83+%D9%88%D8%A8%D8%B3%D9%83%D9%88%D8%AA+%D9%88%D9%82%D8%B1%D8%B5+%D9%88%D8%BA%D8%B1%D9%8A%D8%A8%D8%A9+%E2%80%94+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">
+   <img src="assets/sweets/eid-sweets-top.webp" srcset="assets/sweets/eid-sweets-top-720.webp 720w, assets/sweets/eid-sweets-top.webp 1080w" sizes="100vw" width="1080" height="1350" alt="حلويات العيد من ع الحلة — الأسعار بالجنيه للكيلو: كحك ملبن/عجوة 220 عادي و320 بلدي، كحك ساده 200/310، كحك مكسرات 270/400، بسكوت ساده 260/295، بسكوت شوكولاتة 240/330، قرص ساده 150/295، غريبة 220/350، سابليه 300/380، بيتي فور 400 بلدي — الحجز على واتساب 01275165496" fetchpriority="high" decoding="async">
+  </a>
+  <button class="eidtop-close" id="eidTopClose" type="button">اقفل الكارت <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+ </div>
 </section>
+<script>
+(function(){var b=document.getElementById("eidTopBtn"),x=document.getElementById("eidTopBody"),c=document.getElementById("eidTopClose");if(!b||!x)return;
+ function set(open){x.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false");if(open){var im=x.querySelector("img");if(im&&!im.complete)im.loading="eager"}}
+ b.addEventListener("click",function(){set(x.hidden)});
+ if(c)c.addEventListener("click",function(){set(false);try{b.scrollIntoView({block:"start"})}catch(e){}});
+})();
+</script>
+
 
 <section class="wl" aria-label="دخلة ع الحلة — أكل بيتي حقيقي">
  <header class="wl-top">
