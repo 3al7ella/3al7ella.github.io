@@ -408,7 +408,7 @@ function renderTodayStock(rows){
 }
 
 let menuRows=null,menuLoading=false;
-async function loadMenuRows(){if(menuRows||menuLoading)return;menuLoading=true;try{const t=await (await fetch("index.html?v="+Date.now(),{cache:"no-store"})).text();const i=t.indexOf("const ROWS="),j=t.indexOf("const NEW_OFFERS=",i);const raw=(j>i?t.slice(i+"const ROWS=".length,j):t.slice(i+"const ROWS=".length)).trim().replace(/;\s*$/,"");const m=[null,raw];menuRows=JSON.parse(m[1]).filter(r=>r[1]==="صنف"&&Number(r[5])>0).map(r=>({id:r[0],cat:r[2],name:r[3],unit:r[4],price:Number(r[5])}))}catch(e){menuRows=[]}menuLoading=false;renderCosts();renderRecipes();orderPickerOptions()}
+async function loadMenuRows(){if(menuRows||menuLoading)return;menuLoading=true;try{const t=await (await fetch("index.html?v="+Date.now(),{cache:"no-store"})).text();const i=t.indexOf("const ROWS="),j=t.indexOf("const NEW_OFFERS=",i);const raw=(j>i?t.slice(i+"const ROWS=".length,j):t.slice(i+"const ROWS=".length)).trim().replace(/;\s*$/,"");const m=[null,raw];menuRows=JSON.parse(m[1]).filter(r=>r[1]==="صنف"&&Number(r[5])>0).map(r=>({id:r[0],cat:r[2],name:r[3],unit:r[4],price:Number(r[5])}))}catch(e){menuRows=[]}menuLoading=false;renderCosts();renderRecipes();orderPickerOptions();try{renderEid()}catch(_){}}
 /* ---------- شغل العيد: حساب منفصل لحلويات العيد (قراءة وحساب فقط) ---------- */
 const EID_CAT="مصروفات العيد",EID_SECTION="حلويات العيد";
 function eidSweetsIds(){const set=new Set();(menuRows||[]).forEach(r=>{if(r.cat===EID_SECTION)set.add(r.id)});return set}
@@ -429,7 +429,6 @@ function eidData(){
 }
 function renderEid(){
  if(!$("eidRevenue"))return;
- if(!menuRows){loadMenuRows().then(()=>{try{renderEid()}catch(_){}});}
  const d=eidData(),sign=d.profit>=0?"مكسب ":"خسارة ";
  $("eidRevenue").textContent=money(d.revenue);
  $("eidExpense").textContent=money(d.spend);
