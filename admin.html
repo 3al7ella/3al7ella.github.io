@@ -302,7 +302,7 @@ let BASE=[],OV={o:{},add:{}},ED={o:{},add:{}};
 const clone=x=>JSON.parse(JSON.stringify(x||{}));
 const dirty=()=>JSON.stringify(ED)!==JSON.stringify(OV);
 async function startMenu(){
-  try{const t=await (await fetch('index.html?t='+Date.now())).text();const m=t.match(/^const ROWS=(\[.*\]);\s*$/m);BASE=JSON.parse(m[1])}catch(e){$('mlist').innerHTML='<p class="muted">مش قادر أقرا المنيو من الموقع.</p>';return}
+  try{const t=await (await fetch('index.html?t='+Date.now())).text();const i=t.indexOf("const ROWS="),j=t.indexOf("const NEW_OFFERS=",i);const raw=(j>i?t.slice(i+"const ROWS=".length,j):t.slice(i+"const ROWS=".length)).trim().replace(/;\s*$/,"");BASE=JSON.parse(raw)}catch(e){$('mlist').innerHTML='<p class="muted">مش قادر أقرا المنيو من الموقع.</p>';return}
   onSnapshot(doc(db,'menu','main'),s=>{const d=s.exists()?s.data():{};const nv={o:d.o||{},add:d.add||{}};const wasDirty=dirty();OV=nv;if(!wasDirty)ED=clone(OV);drawMenu()})}
 function rowsAll(){return [...BASE.map(r=>({id:r[0],type:r[1],sec:r[2],name:r[3],unit:r[4],price:+r[5]||0,before:+r[10]||0,on:/نعم/.test(r[6]||'')})),...Object.entries(ED.add).map(([id,a])=>({id,type:a.type||'صنف',sec:a.sec||'أخرى',name:a.name,unit:a.unit,price:+a.price,before:+a.before||0,on:true,added:true}))]}
 function eff(r){const x=ED.o[r.id]||{};return {price:x.price>0?x.price:r.price,before:'before' in x?(+x.before||0):r.before,on:r.on&&!x.off}}

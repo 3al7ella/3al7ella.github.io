@@ -391,7 +391,7 @@ function renderTodayStock(rows){
 }
 
 let menuRows=null,menuLoading=false;
-async function loadMenuRows(){if(menuRows||menuLoading)return;menuLoading=true;try{const t=await (await fetch("index.html?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const ROWS=(\[\[[\s\S]*?\]\]);/);menuRows=JSON.parse(m[1]).filter(r=>r[1]==="صنف"&&Number(r[5])>0).map(r=>({id:r[0],cat:r[2],name:r[3],unit:r[4],price:Number(r[5])}))}catch(e){menuRows=[]}menuLoading=false;renderCosts();renderRecipes();orderPickerOptions()}
+async function loadMenuRows(){if(menuRows||menuLoading)return;menuLoading=true;try{const t=await (await fetch("index.html?v="+Date.now(),{cache:"no-store"})).text();const i=t.indexOf("const ROWS="),j=t.indexOf("const NEW_OFFERS=",i);const raw=(j>i?t.slice(i+"const ROWS=".length,j):t.slice(i+"const ROWS=".length)).trim().replace(/;\s*$/,"");const m=[null,raw];menuRows=JSON.parse(m[1]).filter(r=>r[1]==="صنف"&&Number(r[5])>0).map(r=>({id:r[0],cat:r[2],name:r[3],unit:r[4],price:Number(r[5])}))}catch(e){menuRows=[]}menuLoading=false;renderCosts();renderRecipes();orderPickerOptions()}
 function costMap(){const m=new Map();collection("config").filter(x=>x.kind==="itemCost").forEach(x=>m.set(x.item,x));return m}
 function renderCosts(){
  if(!$("costList"))return;
