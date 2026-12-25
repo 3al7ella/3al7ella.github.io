@@ -150,3 +150,13 @@ body.xmas .fold.f-cheap .fh{color:#fff;background:linear-gradient(135deg,#d9381e
 body.xmas .fold.f-box .fh{color:#fff;background:linear-gradient(135deg,#f05a1a,#e83904)}
 body.xmas .fold.f-bride .fh small,body.xmas .fold.f-cheap .fh small,body.xmas .fold.f-box .fh small{color:#ffe08a}
 body.xmas .trust div,body.xmas .steps div,body.xmas .packcard,body.xmas .story-area{color:var(--ink)}
+
+/* ===== كارت حلويات العيد في أول الصفحة (فوق أي حاجة) ===== */
+.eidtop{margin:calc(-1lh) 0 0;padding:0;background:#8E1F17}
+.eidtop-a{display:block;line-height:0;-webkit-tap-highlight-color:transparent}
+.eidtop img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover;object-position:center top;border:0}
+@media(min-width:760px){
+  .eidtop{display:flex;justify-content:center;background:#8E1F17}
+  .eidtop-a{width:min(100%,560px)}
+  .eidtop img{max-height:none}
+}
