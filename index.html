@@ -188,6 +188,44 @@ a{color:inherit}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1.5px solid #E7CDB3;background:#fff;border-radius:30px;padding:6px 14px;font-weight:900;font-size:13.5px;color:var(--brown)}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ===== بحث وشرائح الأقسام في أول المنيو ===== */
+.menufind{margin:2px 0 12px}
+.mfsearch{position:relative}
+.mfsearch svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:#A08877;fill:none;stroke-width:2.4;pointer-events:none}
+.mfsearch input{width:100%;border:1.5px solid #EED8BD;border-radius:18px;padding:14px 44px;font:700 15px Cairo,sans-serif;color:var(--ink);background:#fff;box-shadow:0 6px 16px rgba(90,40,15,.10);outline:none}
+.mfsearch input:focus{box-shadow:0 0 0 3px #FFC9A8}
+.mfsearch .mclr{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:#F3E6DA;border-radius:50%;width:28px;height:28px;font-size:16px;line-height:1;display:none;align-items:center;justify-content:center;color:var(--brown);padding:0}
+.mfsearch.has .mclr{display:flex}
+.mfcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:10px 16px 2px;margin:0 -16px}
+.mfcats::-webkit-scrollbar{display:none}
+.mfcats .mchip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #E7CDB3;background:#fff;border-radius:30px;padding:7px 13px;font-weight:900;font-size:13.5px;color:var(--brown);white-space:nowrap;font-family:inherit}
+.mfcats .mchip b{background:var(--cream2);color:var(--brown);border-radius:20px;padding:0 7px;font-size:12px;font-weight:900;min-width:22px;text-align:center}
+.mfcats .mchip:active{transform:scale(.97)}
+.mfres{margin-top:10px;background:#fff;border:1.5px solid #F0DCC4;border-radius:18px;padding:6px 4px;box-shadow:var(--sh)}
+.mfres .mfh{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:12px;font-weight:900;color:var(--mute)}
+.mfr{display:flex;align-items:center;gap:8px;width:100%;text-align:right;border:0;background:transparent;border-top:1px solid #F6E9DA;padding:10px 12px;font-family:inherit}
+.mfr .mfn{font-weight:900;font-size:14.5px;color:var(--ink);flex:1;min-width:0}
+.mfr .mfs{font-size:11.5px;font-weight:800;color:var(--mute);display:block;margin-top:1px}
+.mfr .mfp{font-weight:900;font-size:14px;color:var(--red);white-space:nowrap}
+.mfr .mfg{font-size:13px;font-weight:900;color:var(--brown);white-space:nowrap;opacity:.7}
+.mfmore{display:block;width:calc(100% - 16px);margin:8px;border:0;border-radius:14px;background:var(--cream2);color:var(--brown);font-weight:900;font-size:13px;padding:10px;font-family:inherit}
+.mfempty{padding:14px 12px;font-weight:800;font-size:13.5px;color:var(--mute);text-align:center;line-height:1.9}
+.cbar .cbgo{flex:none;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:900;white-space:nowrap}
+/* ===== أسئلة بتتسأل كتير ===== */
+.faq{margin:14px 0 4px}
+.faq h2{font-size:17px;font-weight:900;color:var(--ink);margin:0 0 4px}
+.faq .fqsub{font-size:12.5px;font-weight:800;color:var(--mute);margin:0 0 10px}
+.faq details{background:#fff;border:1.5px solid #F0DCC4;border-radius:16px;margin-bottom:8px;overflow:hidden;box-shadow:0 3px 10px rgba(90,40,15,.06)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 14px;font-size:14.5px;font-weight:900;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .fqi{flex:none;width:22px;height:22px;border-radius:50%;background:var(--cream2);color:var(--red);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;line-height:1}
+.faq summary .fqi::before{content:"+"}
+.faq details[open] summary .fqi::before{content:"−"}
+.faq summary span.fqt{flex:1;min-width:0}
+.faq details[open] summary{border-bottom:1px solid #F6E9DA}
+.faq .fqa{padding:11px 14px 13px;font-size:13.5px;font-weight:700;color:#4A3327;line-height:1.75}
+.faq .fqa b{color:var(--ink)}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 16px 10px;margin:0 -16px}
 .rail::-webkit-scrollbar{display:none}
 .of{flex:0 0 76%;max-width:300px;scroll-snap-align:start;background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
@@ -225,6 +263,9 @@ a{color:inherit}
 .wacard small{display:block;font-weight:800;font-size:13px;color:#FFE2CC}
 .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .links a{background:#fff;border-radius:30px;padding:7px 14px;font-weight:900;font-size:13px;text-decoration:none;color:var(--brown);box-shadow:0 2px 8px rgba(90,40,15,.07)}
+.wl-call{background:#fff;color:#b5161e;border:1.5px solid #f3ddc2;padding:9px 11px;line-height:0;box-shadow:0 3px 10px rgba(120,30,20,.12)}
+.wl-call svg{width:19px;height:19px;fill:#b5161e}
+.links a.call{background:#b5161e;color:#fff}
 footer{text-align:center;color:var(--mute);font-weight:700;font-size:13px;padding:22px 16px 10px}
 /* category view */
 .vhead{position:sticky;top:64px;z-index:20;background:var(--cream);padding:10px 16px 8px;box-shadow:0 6px 12px -10px rgba(0,0,0,.25)}
@@ -1013,6 +1054,7 @@ body.menu-subview #vList>.search .clr{left:36px!important}
    <a href="https://wa.me/201275165496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg>حسابي</a>
   </nav>
   <a class="wl-cta" href="https://wa.me/201275165496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5c-.4-.5-1.2-1.7-1.2-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg>تواصل معنا</a>
+  <a class="wl-cta wl-call" href="tel:+201275165496" aria-label="اتصل بينا على 01275165496"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.5 21 3 12.5 3 3.7c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1z"/></svg></a>
  </header>
  <div class="wl-hero" role="img" aria-label="أكل بيتي حقيقي من ع الحلة — محاشي .. خضار .. وجبات">
   <h1 class="wl-sr">أكل بيتي حقيقي من ع الحلة</h1>
@@ -1238,10 +1280,30 @@ body.menu-subview #vList>.search .clr{left:36px!important}
  <section class="sec" id="menu">
   <div class="sech"><h2>اطلب إيه النهارده؟</h2></div>
   <div class="order-rule" role="note">⏰ الطلب قبلها بيوم</div>
+ <section class="menufind" id="menuFind" aria-label="ابحث في المنيو">
+  <div class="mfsearch" id="mfWrap">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="hq" type="search" placeholder="دوّر على صنف.. ورق عنب، بانيه، ملوخية" autocomplete="off" enterkeyhint="search" aria-label="ابحث في كل أصناف المنيو">
+   <button type="button" class="mclr" id="hqClr" aria-label="مسح البحث">×</button>
+  </div>
+  <div class="mfcats" id="hcats" aria-label="أقسام المنيو وأعداد أصنافها"></div>
+  <div class="mfres" id="hqRes" hidden></div>
+ </section>
   <div class="cats" id="cats"></div>
   <div class="quick-title">اختصارات توصّلك للي محتاجه بسرعة</div>
   <div class="quick-cats" id="quickCats" aria-label="اختصارات سريعة"></div>
-  <div class="withyou"><a class="wapill" href="https://wa.me/201275165496" target="_blank" rel="noopener"><b class="num"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5c-.4-.5-1.2-1.7-1.2-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg>01275165496</b><small>🔖 احفظ الرقم وتابع الاستوري</small></a><p>معاك في كل بيت</p></div>
+  <section class="faq" id="faq" aria-labelledby="faqT">
+  <h2 id="faqT">أسئلة بتتسأل كتير</h2>
+  <p class="fqsub">اضغط على أي سؤال تشوف إجابته</p>
+  <details><summary><span class="fqi" aria-hidden="true"></span><span class="fqt">التوصيل بكام؟</span></summary><div class="fqa">التوصيل <b>٦٠ جنيه</b>، ومجاني لو إجمالي طلبك <b>١٠٠٠ جنيه أو أكتر</b> أو لو طلبت عرض من العروض اللي فيها توصيل مجاني.</div></details>
+  <details><summary><span class="fqi" aria-hidden="true"></span><span class="fqt">بتوصلوا فين؟</span></summary><div class="fqa">بنوصّل لكل مناطق إسكندرية — العجمي والبيطاش والهانوفيل والورديان والقباري والمنشية ومحرم بك وسموحة وسيدي بشر وميامي والمندرة والعصافرة والحضرة وسبورتنج وكليوباترا والعوايد والمعمورة والأنفوشي. آخرنا <b>العامرية</b>، ومفيش توصيل البرج.</div></details>
+  <details><summary><span class="fqi" aria-hidden="true"></span><span class="fqt">الطلب بيوصل امتى؟</span></summary><div class="fqa">الطلب <b>قبلها بيوم</b>، والتوصيل من <b>١ لـ ٥ العصر</b>. مفيش توصيل نفس اليوم.</div></details>
+  <details><summary><span class="fqi" aria-hidden="true"></span><span class="fqt">أدفع إزاي؟</span></summary><div class="fqa">كاش مع المندوب، أو محفظة موبايل، أو <b>إنستاباي</b> — بتختار الطريقة في آخر الطلب، وزرار إنستاباي بيحوّلك على لينك الدفع على طول.</div></details>
+  <details><summary><span class="fqi" aria-hidden="true"></span><span class="fqt">الكميات والأحجام إيه؟</span></summary><div class="fqa">الأصناف بالكيلو، وتقدر تطلب <b>نص كيلو</b> أو <b>ربع كيلو</b> حسب الصنف — كل ضغطة على «+» بتزوّد نص كيلو. المحاشي تختارها <b>ع التسوية</b> (جاهز للطبخ) أو <b>مستوي</b> (جاهز للأكل).</div></details>
+  <details><summary><span class="fqi" aria-hidden="true"></span><span class="fqt">فيه حد أدنى للطلب؟</span></summary><div class="fqa">لأ، مفيش حد أدنى — تقدر تطلب أي كمية تحبها.</div></details>
+  <details><summary><span class="fqi" aria-hidden="true"></span><span class="fqt">أقدر أعدّل أو ألغي الطلب؟</span></summary><div class="fqa">أيوه، كلّمنا على واتساب <b>قبل يوم التسليم</b> وبنعدّل أو نلغي على طول. بعد ما الطلب ينزل مع المندوب كلّمنا على ٠١٢٧٥١٦٥٤٩٦ وبنشوف اللي نقدر نعمله.</div></details>
+ </section>
+ <div class="withyou"><a class="wapill" href="https://wa.me/201275165496" target="_blank" rel="noopener"><b class="num"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5c-.4-.5-1.2-1.7-1.2-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg>01275165496</b><small>🔖 احفظ الرقم وتابع الاستوري</small></a><p>معاك في كل بيت</p></div>
  </section>
  <section class="sec" id="howto">
   <div class="sech"><h2>تطلب إزاي؟ في ٣ خطوات</h2></div>
@@ -1271,7 +1333,7 @@ body.menu-subview #vList>.search .clr{left:36px!important}
  </section>
  <section class="sec">
   <a class="wacard" href="https://wa.me/201275165496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5c-.4-.5-1.2-1.7-1.2-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg><span><small>معاك في كل بيت ❤️ احفظ الرقم وتابع الاستوري</small><b class="num">01275165496</b></span></a>
-  <div class="links"><a href="https://www.facebook.com/share/1EgNztqKUU" target="_blank" rel="noopener">فيسبوك</a><a href="https://chat.whatsapp.com/FTyRn4mrCAN8ObW6lknmHV?s=cl&p=a&iam=2" target="_blank" rel="noopener">جروب العروض</a><a href="https://t.me/al7ella" target="_blank" rel="noopener">تليجرام</a><a href="https://www.google.com/maps?cid=9591686363582871615" target="_blank" rel="noopener">📍 جوجل</a><a href="https://g.page/r/CT-4UMLtgxyFEBM/review" target="_blank" rel="noopener">⭐ قيّمنا</a></div>
+  <div class="links"><a class="call" href="tel:+201275165496">📞 اتصل بينا</a><a href="https://www.facebook.com/share/1EgNztqKUU" target="_blank" rel="noopener">فيسبوك</a><a href="https://chat.whatsapp.com/FTyRn4mrCAN8ObW6lknmHV?s=cl&p=a&iam=2" target="_blank" rel="noopener">جروب العروض</a><a href="https://t.me/al7ella" target="_blank" rel="noopener">تليجرام</a><a href="https://www.google.com/maps?cid=9591686363582871615" target="_blank" rel="noopener">📍 جوجل</a><a href="https://g.page/r/CT-4UMLtgxyFEBM/review" target="_blank" rel="noopener">⭐ قيّمنا</a></div>
  </section>
 <noscript><section style="padding:16px;line-height:1.9"><h2>منيو ع الحلة: أكل بيتي في إسكندرية</h2><p>ع الحلة مطبخ أكل بيتي بيوصّل لكل مناطق إسكندرية. فعّل الجافاسكربت عشان تطلب من الموقع، أو اطلب على واتساب 01275165496.</p><h3>الخضار</h3><ul><li>بسلة بالجزر</li><li>ثوم مفروم صافي</li><li>قلقاس متقطع</li><li>سبانخ متقطعة</li><li>بسلة مفصصة</li><li>فاصوليا خضرا</li><li>خضار مشكل تورلي</li><li>جزر متقطع</li><li>شوربة خضار</li><li>بصل مفروم</li><li>فلفل ألوان متقطع</li><li>صلصة متسبكة</li><li>ملوخية مخرطة طازة</li><li>طبق سلق جاهز</li><li>فلفل أخضر بارد مفروم</li><li>كوسة حلقات</li><li>قرنبيط مسلوق</li><li>قرنبيط نص مقلي</li></ul><h3>المحاشي</h3><ul><li>كرنب محشي رز باللحمة المفرومة ع التسوية</li><li>كرنب محشي رز باللحمة المفرومة مستوي</li><li>ورق عنب محشي رز باللحمة المفرومة ع التسوية</li><li>ورق عنب محشي رز باللحمة المفرومة مستوي</li><li>كوسة محشي رز باللحمة المفرومة ع التسوية</li><li>كوسة محشي رز باللحمة المفرومة مستوي</li><li>باذنجان محشي رز باللحمة المفرومة ع التسوية</li><li>باذنجان محشي رز باللحمة المفرومة مستوي</li><li>فلفل محشي رز باللحمة المفرومة ع التسوية</li><li>فلفل محشي رز باللحمة المفرومة مستوي</li><li>طماطم محشي رز باللحمة المفرومة ع التسوية</li><li>طماطم محشي رز باللحمة المفرومة مستوي</li><li>بصل محشي رز باللحمة المفرومة ع التسوية</li><li>بصل محشي رز باللحمة المفرومة مستوي</li><li>ممبار متحمر (مستوي)</li><li>ورق عنب ع التسوية</li><li>ورق عنب مستوي</li><li>كرنب محشي ع التسوية</li><li>كرنب محشي مستوي</li><li>محشي مشكل ع التسوية</li><li>محشي مشكل مستوي</li><li>كوسة محشية ع التسوية</li><li>كوسة محشية مستوي</li><li>باذنجان محشي ع التسوية</li><li>باذنجان محشي مستوي</li><li>فلفل ألوان ع التسوية</li><li>فلفل ألوان مستوي</li><li>طماطم محشية ع التسوية</li><li>طماطم محشية مستوي</li><li>بصل محشي ع التسوية</li><li>بصل محشي مستوي</li><li>ممبار محشي فقط (ع التسوية)</li><li>ممبار مسلوق جاهز ع التحمير</li><li>باذنجان مقور</li><li>كوسة مقورة</li><li>بطاطس مقورة</li><li>فلفل مقور</li><li>كرنب مسلوق ومتقطع</li><li>ورق عنب مسلوق</li><li>خلطة محشي بالرز</li><li>خلطة متسبكة من غير رز</li><li>طبق خضرة محشي</li><li>ممبار متنضف فقط (من غير حشو)</li><li>ممبار بوبس</li></ul><h3>المصنعات (فراخ ولحوم)</h3><ul><li>أوراك روستو</li><li>أوراك تندوري</li><li>أوراك شوي</li><li>أوراك أعشاب</li><li>دبابيس بروست</li><li>فرخة إيطالي كبيرة</li><li>فرخة إيطالي وسط</li><li>فرخة تندوري كبيرة</li><li>فرخة تندوري وسط</li><li>فرخة شرقي كبيرة</li><li>فرخة شرقي وسط</li><li>فرخة مكسيكي كبيرة</li><li>فرخة مكسيكي وسط</li><li>فرخة نضيفة متبلة 1.25 كيلو</li><li>بانيه بتتبيلة ع الحلة</li><li>بانيه تندوري</li><li>بانيه أعشاب وليمون</li><li>بانيه مسطردة وعسل</li><li>بانيه شوي عادي</li><li>بانيه متبل بالكاري بدون توم</li><li>كوردن بلو</li><li>استربس</li><li>شيش طاووق</li><li>زنجر</li><li>ناجتس</li><li>شاورما فراخ</li><li>كفتة فراخ</li><li>برجر فراخ</li><li>كفتة حاتي</li><li>كفتة رز</li><li>داوود باشا</li><li>برجر لحم</li><li>لحمة مفرومة متعصجة</li><li>سجق إسكندراني</li><li>كبدة إسكندراني بالردة</li><li>كبدة إسكندراني عادي</li><li>كباب حلة مكعبات</li><li>بفتيك متبل استيك</li><li>شاورما لحم</li><li>خلطة حواوشي</li><li>كبيبة شامي</li><li>طرب</li><li>حواوشي محشي جاهز للفرن (6 أرغفة)</li><li>حواوشي محشي جاهز للفرن (12 رغيف)</li></ul><h3>الوجبات والأطباق</h3><ul><li>وجبة 1 (ربع فرخة + أرز + سلطة + 2 كفتة)</li><li>وجبة 2 (ربع فرخة + أرز + سلطة + 2 كفتة + 3 سمبوسك)</li><li>وجبة 3 (ربع فرخة + أرز + سلطة + 3 كفتة + 3 سمبوسك + 3 محشي)</li><li>وجبة 4 (ربع فرخة + أرز + سلطة + 2 كفتة + مكرونة بشاميل)</li><li>فرخة مشوية</li><li>نص فرخة مشوية + ملوخية</li><li>نص فرخة مشوية + أرز بالخلطة</li><li>ربع فرخة مشوية + أرز + ملوخية</li><li>كبسة فراخ نص فرخة</li><li>كبسة فراخ فرخة كاملة</li><li>صينية بطاطس + نص فرخة + أرز</li><li>صينية بطاطس + فرخة كاملة + أرز</li><li>فرخة محشية</li><li>فتة لحمة</li><li>شاورما فراخ مع أرز</li><li>بانيه مشوي + خضار سوتيه</li><li>ربع فرخة مشوية + ورق عنب</li><li>فرد حمام + محشي كرنب</li><li>أرز + كفتة + سلطة</li><li>أرز + ربع فرخة + ملوخية</li><li>أرز + داوود باشا + سلطة</li><li>وجبة بانيه + 2 كفتة + 2 جلاش + تبولة</li><li>مكرونة بشاميل وسط</li><li>مكرونة بشاميل كبير</li><li>نجرسكو فراخ وسط</li><li>نجرسكو فراخ كبير</li><li>رقاق باللحمة وسط</li><li>رقاق باللحمة كبير</li><li>جلاش مورق باللحمة وسط</li><li>جلاش مورق باللحمة كبير</li><li>جلاش ميكس جبن وبسطرمة وسط</li><li>جلاش ميكس جبن وبسطرمة كبير</li><li>جلاش جبنة وسط</li><li>جلاش جبنة كبير</li><li>جلاش مشكل جبن وسط</li><li>جلاش مشكل جبن كبير</li><li>جلاش فراخ وسط</li><li>جلاش فراخ كبير</li><li>بشاميل لحمة وسط</li><li>بشاميل لحمة كبير</li><li>بشاميل فراخ وسط</li><li>بشاميل فراخ كبير</li><li>بشاميل بسطرمة بالجبن وسط</li><li>بشاميل بسطرمة بالجبن كبير</li><li>بشاميل مشكل جبن وسط</li><li>بشاميل مشكل جبن كبير</li><li>بشاميل جبنة وسط</li><li>بشاميل جبنة كبير</li><li>مسقعة باللحمة والبشاميل</li><li>كوسة بالبشاميل وسط</li><li>كوسة بالبشاميل كبير</li><li>بطاطس بالبشاميل وسط</li><li>بطاطس بالبشاميل كبير</li><li>صينية بطاطس محشية لحمة</li><li>صينية بطاطس محشية لحمة ع التسوية</li><li>طاجن خضار باللحمة</li><li>قرنبيط متحمر كفتة</li><li>قرنبيط متحمر ورد</li><li>بولة ملوخية</li><li>بولة قلقاس</li><li>بولة بصارة</li><li>بولة عدس أصفر</li><li>بولة شوربة لسان عصفور</li><li>حلبة معقودة</li><li>رز معمر سادة فرد</li><li>رز معمر سادة لمة</li><li>رز معمر سادة عيلة</li><li>رز معمر بالفراخ فرد</li><li>رز معمر بالفراخ لمة</li><li>رز معمر بالفراخ عيلة</li><li>رز معمر باللحمة فرد</li><li>رز معمر باللحمة لمة</li><li>رز معمر باللحمة عيلة</li><li>رز معمر بالكبد والقوانص فرد</li><li>رز معمر بالكبد والقوانص لمة</li><li>رز معمر بالكبد والقوانص عيلة</li><li>برام فخار (إضافة)</li></ul></section></noscript>
  <footer>ع الحلة · مطبخ أكل بيتي في إسكندرية<br><small style="font-weight:600">محاشي ع التسوية ومستوية · ورق عنب · خضار متنضف وجاهز للطبخ · فراخ متبلة · توصيل لكل إسكندرية</small><br><small style="font-weight:600;font-size:11px;opacity:.8">بنوصّل أكل بيتي ومحاشي في العجمي · البيطاش · الهانوفيل · شاطئ النخيل · الورديان · القباري · المنشية · محرم بك · سموحة · سيدي بشر · ميامي · المندرة · العصافرة · الحضرة · سبورتنج · كليوباترا · العوايد · المعمورة · العامرية · الأنفوشي وباقي مناطق إسكندرية</small></footer>
@@ -1284,7 +1346,7 @@ body.menu-subview #vList>.search .clr{left:36px!important}
 </main>
 </div>
 
-<button type="button" class="cbar" id="cbar" hidden><span><b id="cbCnt"></b><small id="cbHint"></small></span><em id="cbTot"></em></button>
+<button type="button" class="cbar" id="cbar" hidden><span><b id="cbCnt"></b><small id="cbHint"></small></span><em id="cbTot"></em><span class="cbgo">ابعت طلبك ›</span></button>
 
 <nav class="nav" aria-label="التنقل">
  <button type="button" data-nav="home" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
@@ -5834,6 +5896,28 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-meal-jump]
 document.addEventListener('click',e=>{const b=e.target.closest('#vchips [data-sub],.stile[data-sub]');if(!b)return;SUB=+b.dataset.sub;const c=CATS.find(x=>x.key===CUR);if(c&&c.tiles)history.pushState({v:'cat',k:CUR,s:SUB},'','#c-'+CUR);renderList();scrollTo({top:0})});
 function show(v){VIEW=v;const home=v==='home';document.body.classList.toggle('menu-subview',!home);$('vHome').hidden=!home;$('vList').hidden=home;document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===(home?'home':v==='offers'?'offers':''))));if(!home)renderList();else renderHome()}
 function openCat(key,sub,push=true){const cc=ALL_CATS.find(x=>x.key===key);if(sub===undefined)sub=cc&&cc.tiles?-1:0;CUR=key;SUB=sub;$('q').value='';$('qClr').hidden=true;show('cat');ensureProductSprite();scrollTo({top:0});if(push)history.pushState({v:'cat',k:key,s:sub},'','#c-'+key);const c=ALL_CATS.find(x=>x.key===key);T('open_category',{category:c?c.title:key})}
+
+/* ---------- بحث وشرائح الأقسام في أول المنيو ---------- */
+function catCount(c){const s=new Set();(c.groups||[]).forEach(g=>{try{groupItems(g).forEach(p=>s.add(p.id))}catch(_){}});return s.size}
+function catOfSection(sec){for(const c of ALL_CATS){for(const g of (c.groups||[])){try{if(groupItems(g).some(p=>p.section===sec))return c.key}catch(_){}}}return null}
+function hqRender(){const inp=$('hq'),box=$('hqRes'),wrap=$('mfWrap');if(!inp||!box||!wrap)return;const q=inp.value.trim();wrap.classList.toggle('has',!!q);
+ if(NORM(q).length<2){box.hidden=true;box.innerHTML='';return}
+ const its=uniqueVisibleItems(search(q).its);const MAX=12;const shown=its.slice(0,MAX);
+ let h=`<div class="mfh"><span>${fmt(its.length)} نتيجة</span><span>الصنف · القسم · السعر</span></div>`;
+ if(!its.length){h+=`<div class="mfempty">مفيش صنف بالاسم ده 🤔<br>جرّب كلمة تانية، أو <a href="https://wa.me/${PHONE}?text=${encodeURIComponent('عاوز أسأل على: '+q)}" target="_blank" rel="noopener">اسألنا على واتساب</a></div>`}
+ else{h+=shown.map(p=>`<button type="button" class="mfr" data-fpid="${p.id}"><span class="mfn">${esc(p.name)}<span class="mfs">${esc(p.section)}</span></span><span class="mfp num">${fmt(p.price)} ج</span><span class="mfg">›</span></button>`).join('');
+  if(its.length>MAX)h+=`<button type="button" class="mfmore" id="hqAll">شوف كل الـ${fmt(its.length)} نتيجة</button>`}
+ box.innerHTML=h;box.hidden=false}
+function renderFind(){const W=$('hcats');if(!W)return;W.innerHTML=ALL_CATS.map(c=>`<button type="button" class="mchip" data-fcat="${c.key}">${esc(c.title)}<b class="num">${fmt(catCount(c))}</b></button>`).join('');hqRender()}
+(function(){const inp=$('hq');if(!inp)return;let t;
+ inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(hqRender,120)});
+ inp.addEventListener('search',hqRender);
+ $('hqClr').addEventListener('click',()=>{inp.value='';hqRender();inp.focus()});
+ $('hcats').addEventListener('click',e=>{const b=e.target.closest('[data-fcat]');if(!b)return;e.preventDefault();openCat(b.dataset.fcat)});
+ $('hqRes').addEventListener('click',e=>{const all=e.target.closest('#hqAll');
+  if(all){$('q').value=inp.value.trim();$('qClr').hidden=false;show('search');scrollTo({top:0});T('search_all',{q:inp.value.trim()});return}
+  const b=e.target.closest('[data-fpid]');if(!b)return;const p=byId[b.dataset.fpid];if(!p)return;const k=catOfSection(p.section);T('search_pick',{item:p.id});if(k)openCat(k)});
+})();
 function openOffers(push=true,fold){if(fold&&FOLDERS.some(x=>x.k===fold))FOLD=fold;if(!FOLDERS.some(x=>x.k===FOLD))FOLD='bride';$('q').value='';$('qClr').hidden=true;show('offers');scrollTo({top:0});if(push)history.pushState({v:'offers',f:FOLD},'','#offers-'+FOLD);T('open_folder',{folder:FOLD})}
 function goHome(push=true){$('q').value='';$('qClr').hidden=true;show('home');if(push)history.pushState({v:'home'},'',location.pathname+location.search)}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-sub][data-cat]');if(s){e.stopPropagation();openCat(s.dataset.cat,+s.dataset.sub);return}const c=e.target.closest('.cat[data-cat],.quick-cat[data-cat]');if(c)openCat(c.dataset.cat)});
@@ -6053,7 +6137,7 @@ function openReviews(push=true){document.querySelectorAll('.rv video').forEach(x
 document.addEventListener('click',e=>{if(e.target.closest('[data-rvall]'))openReviews()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const v=b.parentElement.querySelector('video');document.querySelectorAll('.rv video').forEach(x=>{if(x!==v)x.pause()});b.remove();v.controls=true;v.play().catch(()=>{});T('review_play',{n:b.dataset.play})});
 document.addEventListener('play',e=>{if(e.target.matches&&e.target.matches('.rv video'))document.querySelectorAll('.rv video').forEach(x=>{if(x!==e.target)x.pause()})},true);
-function renderHome(){renderCats();renderRail();renderReviews();showAgain()}
+function renderHome(){renderCats();renderFind();renderRail();renderReviews();showAgain()}
 function refresh(){if(VIEW==='home'){renderRail();showAgain()}else renderList();bar()}
 
 /* ---------- start ---------- */
