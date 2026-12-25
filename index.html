@@ -290,7 +290,11 @@ footer{text-align:center;color:var(--mute);font-weight:700;font-size:13px;paddin
 .it{min-width:0;flex-direction:column;gap:8px;padding:9px;border-radius:16px}
 .it .ph{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
 .it .phbox{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--cream2)}.it .phbox .ph{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}.it .phnote{position:absolute;right:6px;bottom:6px;background:rgba(42,26,18,.72);color:#fff;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:800}
-.it .phbox.broken img,.it .phbox.broken .phnote{display:none!important}.it .phbox.broken::after{content:attr(data-fallback);height:100%;display:grid;place-items:center;font-size:34px}
+.it .phbox.broken img,.it .phbox.broken .phnote{display:none!important}.it .phv{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;background:#FFF7EC;border:1.5px dashed #EBD3B4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.phv img{width:54px;height:54px;object-fit:contain;opacity:.9}
+.phv small{font-size:11.5px;font-weight:900;color:#B8231F}
+.phbox.broken{background:#FFF7EC url(logo.webp) center 38%/44px no-repeat;border:1.5px dashed #EBD3B4}
+.phbox.broken::after{content:'صورة قريبًا';height:100%;display:grid;place-items:end center;padding-bottom:7px;font-size:11px;font-weight:900;color:#B8231F}
 .it .ib{width:100%;min-width:0}
 .it h3{font-size:14px;line-height:1.35}
 .it .idesc{-webkit-line-clamp:3;font-size:12px}
@@ -5469,7 +5473,6 @@ const EXTRA_IMG={
  p623:"assets/menu/hamdy-bechamel.webp",
  p624:"assets/menu/hamdy-bechamel.webp",
  p625:"assets/menu/hamdy-bechamel.webp",
- p626:"assets/menu/5724557-b6269e87.webp",
  p627:"assets/menu/hamdy-bechamel.webp",
  p628:"assets/menu/hamdy-bechamel.webp",
  p164:"assets/menu/hamdy-1122-pickled-eggplant.webp",
@@ -5563,12 +5566,7 @@ const EXTRA_IMG={
  p159:"assets/menu/canva-02-06.webp",
  p161:"assets/menu/hamdy-1122-chili.webp",
  p209:"assets/menu/5792484-afda316f.webp",
- p083:"assets/menu/5724557-b6269e87.webp",
- p084:"assets/menu/5724557-b6269e87.webp",
- p085:"assets/menu/5724557-b6269e87.webp",
- p086:"assets/menu/5724557-b6269e87.webp",
  p091:"assets/menu/canva-01-43.webp",
- p092:"assets/menu/5724557-b6269e87.webp",
  p096:"assets/menu/39019921-9b2e346a.webp",
  p111:"rice",
  p177:"assets/menu/hamdy-breaded-balls.webp",
@@ -5603,10 +5601,6 @@ const EXTRA_IMG={
  p235:"assets/menu/canva-01-15.webp",
  p236:"onionst",
  p237:"onionst",
- p241:"assets/menu/37182338-114ffbab.webp",
- p242:"assets/menu/37182338-114ffbab.webp",
- p243:"assets/menu/37182338-114ffbab.webp",
- p244:"assets/menu/37182338-114ffbab.webp",
  fj001:"assets/menu/canva-04-02.webp",
  fj002:"assets/menu/8668726-2e820f22.webp",
  fj003:"assets/menu/7937023-e5add113.webp",
@@ -5620,7 +5614,8 @@ const EXTRA_IMG={
 };
 const imgOf=k=>isFile(k)?k:(TH[k]||'');
 const imageFor=p=>{const own=imgOf(p.img);if(own)return {src:own,stock:false};const x=EXTRA_IMG[p.id];if(!x)return null;return {src:imgOf(x)||x,stock:/^https?:/.test(x)}};
-function photoHTML(p){const im=imageFor(p);return im?'<div class="phbox" data-fallback="'+(SEC_EMO[p.section]||'🍲')+'"><img class="ph" src="'+im.src+'" alt="'+esc((im.stock?'صورة توضيحية لـ ':'')+p.name)+'" loading="lazy" decoding="async" width="300" height="225" onerror="this.onerror=null;this.parentElement.classList.add(\'broken\')">'+(im.stock?'<small class="phnote">صورة توضيحية</small>':'')+'</div>':`<span class="ph" aria-hidden="true">${SEC_EMO[p.section]||'🍲'}</span>`}
+const NOIMG_HTML='<div class="phv"><img src="logo.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><small>صورة قريبًا</small></div>';
+function photoHTML(p){const im=imageFor(p);return im?'<div class="phbox" data-fallback="'+(SEC_EMO[p.section]||'🍲')+'"><img class="ph" src="'+im.src+'" alt="'+esc((im.stock?'صورة توضيحية لـ ':'')+p.name)+'" loading="lazy" decoding="async" width="300" height="225" onerror="this.onerror=null;this.parentElement.classList.add(\'broken\')">'+(im.stock?'<small class="phnote">صورة توضيحية</small>':'')+'</div>':`${NOIMG_HTML}`}
 function T(n,p){try{gtag('event',n,p||{})}catch(_){}}
 const SEC_EMO={'المحاشي':'🫑','محاشي ع التسوية':'🫑','محاشي مستوية':'🍲','محاشي باللحمة المفرومة':'🥩','ممبار':'🌭','جاهز على الحشو':'🥒','الخضار المتنضف':'🥬','فراخ متبلة':'🍗','مصنعات الفراخ':'🍗','مصنعات اللحمة':'🥩','الحمام والبط':'🕊️','المقبلات':'🥟','الوجبات':'🍱','صواني الفرن':'🥘','طواجن وطبيخ':'🍲','بولات وشوربة':'🥣','الرز المعمر':'🍚','مخللات وصوصات':'🫙','إضافات':'🧺','فواكه جاهزة':'🍓','فواكه سليمة فريش':'🍎','حلويات العيد':'🍪'};
 
@@ -5809,9 +5804,9 @@ function fruitRowHTML(p,label){const im=imageFor(p);const emo=FRUIT_EMO[p.id]||S
  const ctl=rowStepHTML(p.id);
  return `<article class="fit"><span class="fimg">`+(im?`<img src="${im.src}" alt="${esc(nm)}" loading="lazy" decoding="async" width="132" height="132" onerror="this.parentElement.classList.add('broken')">`:emo)+`</span><div class="fb"><h3>${esc(nm)}</h3><div class="fr2"><span class="fp num">${fmt(p.price)} ج<small> / ${esc(p.unit)}</small></span>`+ctl+`</div>`+mhBadge(p)+`</div></article>`}
 function itemHTML(p){const unit=p.isOffer?'':` <small>/ ${esc(p.unit)}</small>`;
- return `<article class="it">${imageFor(p)?photoHTML(p):`<span class="ph" aria-hidden="true">${SEC_EMO[p.section]||'🍲'}</span>`}<div class="ib"><h3>${esc(p.name)}</h3>${p.desc?`<p class="idesc">${esc(p.desc)}</p>`:''}<div class="ir"><div class="ipw">${p.before>p.price?`<s class="old num">${fmt(p.before)} ج</s>`:''}<span class="ip num">${fmt(p.price)} ج${unit}</span>${mhBadge(p)}</div>${stepHTML(p.id)}</div></div></article>`}
+ return `<article class="it">${imageFor(p)?photoHTML(p):`${NOIMG_HTML}`}<div class="ib"><h3>${esc(p.name)}</h3>${p.desc?`<p class="idesc">${esc(p.desc)}</p>`:''}<div class="ir"><div class="ipw">${p.before>p.price?`<s class="old num">${fmt(p.before)} ج</s>`:''}<span class="ip num">${fmt(p.price)} ج${unit}</span>${mhBadge(p)}</div>${stepHTML(p.id)}</div></div></article>`}
 function pairHTML(g){const first=g.v[g.order[0]];const photoProduct=g.order.map(k=>g.v[k]).find(p=>imageFor(p)); 
- return `<article class="it pair">${photoProduct?photoHTML(photoProduct):`<span class="ph" aria-hidden="true">${SEC_EMO[first.section]||'🍲'}</span>`}<div class="ib"><h3>${esc(g.base)}</h3>${first.desc?`<p class="idesc">${esc(first.desc)}</p>`:''}${g.order.some(k=>mhOn(g.v[k]))?`<span class="mbadge">عرض ع التسوية: الكيلو ${MH_PRICE} ج</span>`:''}<div class="vars">${g.order.map(k=>{const p=g.v[k];const q=cart[p.id]||0;const [t,s]=VLABEL[k];return `<div class="var${q?' on':''}"><span class="vl">${t}${s?`<small>${s}</small>`:''}</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div>`}).join('')}</div></div></article>`}
+ return `<article class="it pair">${photoProduct?photoHTML(photoProduct):`${NOIMG_HTML}`}<div class="ib"><h3>${esc(g.base)}</h3>${first.desc?`<p class="idesc">${esc(first.desc)}</p>`:''}${g.order.some(k=>mhOn(g.v[k]))?`<span class="mbadge">عرض ع التسوية: الكيلو ${MH_PRICE} ج</span>`:''}<div class="vars">${g.order.map(k=>{const p=g.v[k];const q=cart[p.id]||0;const [t,s]=VLABEL[k];return `<div class="var${q?' on':''}"><span class="vl">${t}${s?`<small>${s}</small>`:''}</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div>`}).join('')}</div></div></article>`}
 const MEAL_MENU=[
  {id:'feast',t:'عزومات وسفرة كاملة',sub:'اختيارات جاهزة للمناسبات ولمّة العيلة',rows:[['p716','عزومة بطة فلاحي كاملة','بطة ٣ كيلو + ٢ كيلو محشي + جلاش باللحمة + ملوخية + مخلل']]},
  {id:'family',t:'وجبات عائلية وعروض التوفير',sub:'أكتر من صنف في طلب واحد',rows:[
@@ -5841,7 +5836,7 @@ function mealsHTML(list){
 const noPh=k=>/^(meal|ml_)/.test(k||'');
 function uniqueVisibleItems(list){const canonical=new Map();items.forEach(p=>{const k=NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price;if(!canonical.has(k))canonical.set(k,p.id)});return list.filter(p=>canonical.get(NORM(p.name)+'|'+NORM(p.unit)+'|'+p.price)===p.id)}
 function sweetSingleHTML(p){const base=p.name.replace(/\s*بلدي$/,'').trim();const im=imageFor(p);const emo=SEC_EMO[p.section]||'🍪';
- return `<article class="it pair">${im?photoHTML(p):`<span class="ph" aria-hidden="true">${emo}</span>`}<div class="ib"><h3>${esc(base)}</h3><div class="vars"><div class="var${cart[p.id]?' on':''}"><span class="vl">سمنة بلدي</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div></div></div></article>`}
+ return `<article class="it pair">${im?photoHTML(p):`${NOIMG_HTML}`}<div class="ib"><h3>${esc(base)}</h3><div class="vars"><div class="var${cart[p.id]?' on':''}"><span class="vl">سمنة بلدي</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div></div></div></article>`}
 function listHTML(list){const seen=new Set();const mhStripHTML=list.some(p=>p.section===MH_SEC)?mhStrip():'';const out=uniqueVisibleItems(list).map(p=>{const g=PAIR_OF[p.id];if(!g)return p.section===SWEETS_SEC?('<div class="fw">'+sweetSingleHTML(p)+'</div>'):fruitRowHTML(p);if(seen.has(g))return '';seen.add(g);return '<div class="fw">'+pairHTML(PAIRS[g])+'</div>'}).join('');return (out||mhStripHTML)?(mhStripHTML+'<div class="fgrid">'+out+'</div>'):''}
 const SEARCH_ALIASES={
  'دوالي':['ورق عنب','عنب'],
