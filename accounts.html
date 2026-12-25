@@ -411,14 +411,31 @@ let menuRows=null,menuLoading=false;
 async function loadMenuRows(){if(menuRows||menuLoading)return;menuLoading=true;try{const t=await (await fetch("index.html?v="+Date.now(),{cache:"no-store"})).text();const i=t.indexOf("const ROWS="),j=t.indexOf("const NEW_OFFERS=",i);const raw=(j>i?t.slice(i+"const ROWS=".length,j):t.slice(i+"const ROWS=".length)).trim().replace(/;\s*$/,"");const m=[null,raw];menuRows=JSON.parse(m[1]).filter(r=>r[1]==="صنف"&&Number(r[5])>0).map(r=>({id:r[0],cat:r[2],name:r[3],unit:r[4],price:Number(r[5])}))}catch(e){menuRows=[]}menuLoading=false;renderCosts();renderRecipes();orderPickerOptions();try{renderEid()}catch(_){}}
 /* ---------- شغل العيد: حساب منفصل لحلويات العيد (قراءة وحساب فقط) ---------- */
 const EID_CAT="مصروفات العيد",EID_SECTION="حلويات العيد";
+const EID_KEYS=["كحك","بسكوت","بسكويت","غريبة","قرص","سابليه","سابلي","بيتي فور","كوكيز"];
 function eidSweetsIds(){const set=new Set();(menuRows||[]).forEach(r=>{if(r.cat===EID_SECTION)set.add(r.id)});return set}
+/* السطر بيتحسب حلويات لو مربوط بصنف من قسم حلويات العيد، أو مكتوب بإيده واسمه من أصناف الحلويات */
+function eidIsSweetsLine(l,catOf){
+ const pid=String((l&&l.pid)||"");
+ if(pid&&catOf[pid])return catOf[pid]===EID_SECTION;
+ const nm=String((l&&l.name)||"");
+ if(!nm)return false;
+ for(const k of EID_KEYS){if(nm.indexOf(k)>=0)return true}
+ return false;
+}
 function eidData(){
- const ids=eidSweetsIds(),rows=[];
+ const ids=eidSweetsIds(),catOf={};
+ (menuRows||[]).forEach(r=>{catOf[r.id]=r.cat});
+ const rows=[];
  collection("orders").forEach(o=>{
   const st=String(o.status||"").toLowerCase();
   if(st==="cancelled"||String(o.status||"")==="ملغي")return;
   let sum=0;const names=[];
-  (o.items||[]).forEach(l=>{const pid=String(l.pid||"");if(pid&&ids.has(pid)){const v=(Number(l.qty)||0)*(Number(l.price)||0);if(v>0){sum+=v;names.push(String(l.name||""))}}});
+  (o.items||[]).forEach(l=>{
+   const isSweet=(l&&l.pid&&ids.has(String(l.pid)))||eidIsSweetsLine(l,catOf);
+   if(!isSweet)return;
+   const v=(Number(l.qty)||0)*(Number(l.price)||0);
+   if(v>0){sum+=v;names.push(String(l.name||""))}
+  });
   if(sum>0)rows.push({date:String(o.date||""),customer:String(o.customer||"عميل"),sum:Math.round(sum*100)/100,names:names});
  });
  rows.sort((a,b)=>b.date.localeCompare(a.date));
