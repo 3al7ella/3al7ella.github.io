@@ -5130,29 +5130,29 @@ const ROWS=[
   "p730",
   "صنف",
   "حلويات العيد",
-  "كعك ملبن / عجوة عادي",
+  "كحك ملبن / عجوة عادي",
   "كيلو",
   220,
   "نعم",
-  "",
+  "assets/sweets/kahk-malban.webp",
   ""
  ],
  [
   "p731",
   "صنف",
   "حلويات العيد",
-  "كعك ملبن / عجوة بلدي",
+  "كحك ملبن / عجوة بلدي",
   "كيلو",
   320,
   "نعم",
-  "",
+  "assets/sweets/kahk-malban.webp",
   ""
  ],
  [
   "p732",
   "صنف",
   "حلويات العيد",
-  "كعك سادة عادي",
+  "كحك ساده عادي",
   "كيلو",
   200,
   "نعم",
@@ -5163,7 +5163,7 @@ const ROWS=[
   "p733",
   "صنف",
   "حلويات العيد",
-  "كعك سادة بلدي",
+  "كحك ساده بلدي",
   "كيلو",
   310,
   "نعم",
@@ -5174,7 +5174,7 @@ const ROWS=[
   "p734",
   "صنف",
   "حلويات العيد",
-  "كعك مكسرات عادي",
+  "كحك مكسرات عادي",
   "كيلو",
   270,
   "نعم",
@@ -5185,7 +5185,7 @@ const ROWS=[
   "p735",
   "صنف",
   "حلويات العيد",
-  "كعك مكسرات بلدي",
+  "كحك مكسرات بلدي",
   "كيلو",
   400,
   "نعم",
@@ -5196,22 +5196,22 @@ const ROWS=[
   "p736",
   "صنف",
   "حلويات العيد",
-  "بسكوت سادة عادي",
+  "بسكوت ساده عادي",
   "كيلو",
   260,
   "نعم",
-  "",
+  "assets/sweets/bascuit-sada.webp",
   ""
  ],
  [
   "p737",
   "صنف",
   "حلويات العيد",
-  "بسكوت سادة بلدي",
+  "بسكوت ساده بلدي",
   "كيلو",
   295,
   "نعم",
-  "",
+  "assets/sweets/bascuit-sada.webp",
   ""
  ],
  [
@@ -5240,22 +5240,22 @@ const ROWS=[
   "p740",
   "صنف",
   "حلويات العيد",
-  "قرص سادة عادي",
+  "قرص ساده عادي",
   "كيلو",
   150,
   "نعم",
-  "",
+  "assets/sweets/qurs-sada.webp",
   ""
  ],
  [
   "p741",
   "صنف",
   "حلويات العيد",
-  "قرص سادة بلدي",
+  "قرص ساده بلدي",
   "كيلو",
   295,
   "نعم",
-  "",
+  "assets/sweets/qurs-sada.webp",
   ""
  ],
  [
@@ -5266,7 +5266,7 @@ const ROWS=[
   "كيلو",
   220,
   "نعم",
-  "",
+  "assets/sweets/ghariba.webp",
   ""
  ],
  [
@@ -5277,7 +5277,7 @@ const ROWS=[
   "كيلو",
   350,
   "نعم",
-  "",
+  "assets/sweets/ghariba.webp",
   ""
  ],
  [
@@ -5300,6 +5300,17 @@ const ROWS=[
   380,
   "نعم",
   "",
+  ""
+ ],
+ [
+  "p746",
+  "صنف",
+  "حلويات العيد",
+  "بيتي فور بلدي",
+  "كيلو",
+  400,
+  "نعم",
+  "assets/sweets/petit-four.webp",
   ""
  ]
 ]
@@ -5497,8 +5508,8 @@ const SEC_EMO={'المحاشي':'🫑','محاشي ع التسوية':'🫑','م
 /* categories shown on home (4 main cards + compact shortcuts) */
 /* قسم حلويات العيد: مخفي لحد ١ يناير ٢٠٢٧ (قرار حمدي ٢٤ ديسمبر ٥:٤٠ ص) */
 const SWEETS_SEC='حلويات العيد';
-const SWEETS_FROM=new Date('2027-01-01T00:00:00+02:00').getTime();
-const sweetsLive=()=>Date.now()>=SWEETS_FROM;
+const SWEETS_FROM=0; /* حمدي وافق ٢٥ ديسمبر ٢٠٢٦: قسم حلويات العيد ظاهر على المنيو من دلوقتي */
+const sweetsLive=()=>true;
 const catsLive=()=>CATS.filter(c=>c.key!=='sweets'||sweetsLive());
 const CATS=[
  {key:'sweets',title:'حلويات العيد',desc:'كحك وبسكوت وقرص وغريبة · سعر الكيلو',img:'c-sweets.svg',s1:'كحك · بسكوت · قرص · غريبة',s2:'سعر الكيلو · عادي وبلدي',tone:'t-extra',groups:[['كل الحلويات',['حلويات العيد']]]},
@@ -5566,7 +5577,7 @@ function buildPairs(){PAIRS={};PAIR_OF={};const by={};
  else{const z=p.name.match(/^(.*?)\s+—\s+(نص كيلو|كيلو)$/);if(!z)return;base=z[1].trim();kind=z[2]==='كيلو'?'kilo':'half'}
   const key=(kind==='raw'||kind==='done'?'mahshi':p.section)+'|'+base;(by[key]=by[key]||{base,section:p.section,v:{}}).v[kind]=p});
  Object.values(by).forEach(g=>{if(Object.keys(g.v).length<2)return;g.id='g'+Object.keys(PAIRS).length;g.order=['aadi','baladi','raw','done','boiled','large','medium','small','half','kilo'].filter(k=>g.v[k]);PAIRS[g.id]=g;g.order.forEach(k=>PAIR_OF[g.v[k].id]=g.id)})}
-const VLABEL={aadi:['عادي',''],baladi:['بلدي',''],raw:['ع التسوية','تطبخه في البيت'],done:['مستوي','جاهز للأكل'],boiled:['مسلوق جاهز ع التحمير','تحمّره وتقدّمه'],large:['كبير / كبيرة',''],medium:['وسط',''],small:['صغير / صغيرة',''],half:['نص كيلو',''],kilo:['كيلو','']};
+const VLABEL={aadi:['سمنة عادي',''],baladi:['سمنة بلدي',''],raw:['ع التسوية','تطبخه في البيت'],done:['مستوي','جاهز للأكل'],boiled:['مسلوق جاهز ع التحمير','تحمّره وتقدّمه'],large:['كبير / كبيرة',''],medium:['وسط',''],small:['صغير / صغيرة',''],half:['نص كيلو',''],kilo:['كيلو','']};
 
 /* ---------- cart ---------- */
 let cart={};try{cart=JSON.parse(localStorage.getItem('alhella-cart')||'{}')||{}}catch(_){cart={}}
