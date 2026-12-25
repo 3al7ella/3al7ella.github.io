@@ -173,8 +173,37 @@ body.xmas .trust div,body.xmas .steps div,body.xmas .packcard,body.xmas .story-a
 .eidtop-cta svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .eidtop-bar[aria-expanded="true"] .eidtop-cta svg{transform:rotate(180deg)}
 .eidtop-body{background:transparent}
-.eidtop-a{display:block;line-height:0;margin-top:7px;border-radius:13px;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.eidtop img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover;object-position:center top;border:0}
+.eidtop-head{display:flex;align-items:center;gap:9px;padding:9px 3px 8px}
+.eidtop-ht{min-width:0;display:block}
+.eidtop-ht b{display:block;font-family:Lalezar,Cairo;font-size:17px;font-weight:400;color:#B3261A;line-height:1.2}
+.eidtop-ht small{display:block;margin-top:1px;font-size:10.5px;font-weight:700;color:#806451;line-height:1.3}
+.eidtop-tbl{border:1px solid #EED9C1;border-radius:14px;overflow:hidden;background:#fff}
+.eidtop-th,.eidtop-tr{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px;align-items:center;gap:3px}
+.eidtop-th{padding:6px 8px;background:linear-gradient(135deg,#D9381E,#B3261A);color:#fff;font-size:11px;font-weight:900}
+.eidtop-th span{text-align:center}
+.eidtop-th span:first-child{text-align:start;padding-inline-start:2px}
+.eidtop-tr{padding:4px 8px;border-top:1px solid #F4E6D5}
+.eidtop-tr:nth-child(even){background:#FFFBF5}
+.eidtop-en{display:flex;align-items:center;gap:6px;min-width:0}
+.eidtop-en img{width:30px;height:30px;border-radius:8px;object-fit:cover;flex:none;border:1px solid #F0E0CC}
+.eidtop-ph{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;background:#FBEFE0;font-size:14px;font-style:normal}
+.eidtop-en b{font-size:12px;font-weight:900;color:#3A1A0C;line-height:1.25;overflow-wrap:anywhere}
+.eidtop-ec{display:flex;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
+.eidtop-ec em{font-style:normal;font-size:12.5px;font-weight:900;color:#B3261A;white-space:nowrap}
+.eidtop-ec em small{font-size:9px;font-weight:800;color:#A9805F;margin-inline-start:1px}
+.eidtop-dash{justify-content:center;color:#B9A18C;font-size:13px;font-weight:900}
+.eidtop .estep{gap:2px}
+.eidtop .estep button{width:25px;height:25px;border-radius:8px;font-size:16px;font-weight:900;line-height:1}
+.eidtop .estep button.add{background:var(--org);color:#fff}
+.eidtop .estep button.add.first-add{width:25px;min-width:0;padding:0;font-size:17px}
+.eidtop .estep output{min-width:15px;font-size:10.5px;font-weight:900;text-align:center}
+.eidtop-note{margin:8px 2px 0;font-size:10.5px;font-weight:700;color:#806451;line-height:1.45;text-align:center}
+.eidtop-note b{color:#B3261A}
+.eidtop-wa{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;height:42px;border-radius:13px;
+  background:linear-gradient(180deg,#22B45C,#199A4B);color:#fff;font-size:13.5px;font-weight:900;text-decoration:none;
+  box-shadow:0 6px 16px rgba(25,154,75,.28)}
+.eidtop-wa svg{width:18px;height:18px;flex:none}
+.eidtop-wa .num{font-weight:900}
 .eidtop-close{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border:0;border-top:1px solid #EED9C1;
   margin-top:7px;cursor:pointer;background:transparent;color:#B3261A;font-family:inherit;font-size:11.5px;font-weight:900;padding:7px 0 1px;border-radius:0}
 .eidtop-close svg{width:13px;height:13px;fill:none;stroke:#B3261A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
