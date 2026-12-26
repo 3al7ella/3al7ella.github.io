@@ -196,9 +196,6 @@ body:has(#vList:not([hidden])){background-color:#FBF2E2!important;
   justify-content:space-between!important;gap:6px!important;width:100%!important;flex-wrap:nowrap!important}
 .fit .fp{flex:1 1 auto!important;min-width:0!important}
 .fit .step{flex:0 0 auto!important;position:static!important;margin:0!important;right:auto!important;left:auto!important;bottom:auto!important;top:auto!important}
-/* ٢) زرار إضافة واحد لكل صف في جدول الحلويات (البلدي) */
-.eidtop-tr:has(>span:nth-child(3) .step)>span:nth-child(2) .step{display:none!important}
-.eidtop-tr>span:nth-child(3) .step button.add{min-width:34px!important}
 /* ٣) مفيش نص شاردة أعلى الصفحة */
 body>.xmas-ribbon,body>a.skip,body>.ribbon{display:none!important}
 /* الزرار تحت السعر والوحدة في سطر لوحده — مفيش تراكب */
@@ -210,3 +207,18 @@ body>.xmas-ribbon,body>a.skip,body>.ribbon{display:none!important}
 .eidtop-ec em,.eidtop-ec em.num,.eidtop-ec em small,.eidtop-tr>span:nth-child(2) em,.eidtop-tr>span:nth-child(3) em{text-decoration:none!important}
 .eidtop-th span{white-space:nowrap!important}
 .eidtop-tr .eidtop-ec em small{display:none!important}
+
+/* ---------- زرار + صغير جوه خانة كل سعر في كارت الحلويات ---------- */
+.eidtop-th,.eidtop-tr{grid-template-columns:minmax(0,1fr) 80px 80px!important;gap:4px!important}
+.eidtop-ec{flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;gap:2px!important;min-width:0!important}
+.eidtop-ec em{line-height:1.15!important}
+.eidtop .eidtop-ec .estep{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;flex:none!important}
+.eidtop .eidtop-ec .estep button{width:19px!important;min-width:19px!important;height:19px!important;border-radius:6px!important;
+  font-size:12px!important;line-height:1!important;padding:0!important;box-shadow:none!important;
+  background:#FFF1E4!important;color:#B3261A!important;border:1px solid #F0D3BA!important;font-weight:900!important}
+.eidtop .eidtop-ec .estep button.add{background:#FFF1E4!important;color:#B3261A!important}
+.eidtop .eidtop-ec .estep button.add.first-add{width:19px!important;min-width:19px!important;padding:0!important;font-size:12px!important}
+.eidtop .eidtop-ec .estep output{min-width:11px!important;font-size:10px!important;line-height:1!important;color:#7E150F!important}
+.eidtop-ec.eidtop-dash{justify-content:flex-end!important;align-items:flex-end!important;padding-inline-end:5px!important}
+.eidtop-tr{padding:4px 8px!important}
+.eidtop-en img,.eidtop-ph{width:26px!important;height:26px!important}
