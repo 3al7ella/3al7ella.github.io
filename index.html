@@ -6063,7 +6063,6 @@ function invoice(){
   const qty=qtyText(q,p.unit);
   return '• '+lineName(k)+' — '+qty+' — '+fmt(lineTotal(p,q))+' ج';
  });
- const deliveryLabel=d?fmt(d)+' ج':'مجاني';
  return [
   '🧾 #ع_الحله | فاتورة طلب',
   'رقم الطلب: '+REF+'  •  '+date,
@@ -6075,7 +6074,6 @@ function invoice(){
   ...(GIFTS.length&&giftLive()?Object.entries(giftAgg()).map(([gid,gq])=>'🎁 هدية: '+giftName(gid)+' — '+qtx(gq,'كيلو')+' كيلو — 0 ج'):[]),
   L,
   'الأصناف: '+fmt(s)+' ج',
-  'التوصيل: '+deliveryLabel,
   ...(pd?['🎁 خصم (كود '+F.promo.code+(F.promo.owner?' من '+F.promo.owner:'')+'): −'+fmt(pd)+' ج']:[]),
   
   '💰 الإجمالي: '+fmt(total)+' جنيه',
