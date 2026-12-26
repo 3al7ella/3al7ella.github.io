@@ -6074,7 +6074,6 @@ function invoice(){
   ...lines,
   ...(GIFTS.length&&giftLive()?Object.entries(giftAgg()).map(([gid,gq])=>'🎁 هدية: '+giftName(gid)+' — '+qtx(gq,'كيلو')+' كيلو — 0 ج'):[]),
   L,
-  'الأصناف: '+fmt(s)+' ج',
   ...(pd?['🎁 خصم (كود '+F.promo.code+(F.promo.owner?' من '+F.promo.owner:'')+'): −'+fmt(pd)+' ج']:[]),
   
   '💰 الإجمالي: '+fmt(total)+' جنيه',
