@@ -63,7 +63,7 @@ label.f{display:block;font-weight:800;margin:10px 0 4px}
   </div>
 
   <div id="app" hidden>
-    <div class="tabs"><button data-t="orders" aria-pressed="true">📦 أوردرات</button><button data-t="prep" aria-pressed="false">🍳 تجهيز</button><button data-t="menu" aria-pressed="false">💰 أسعار</button><button data-t="set" aria-pressed="false">⚙️ إعدادات</button><button data-t="promo" aria-pressed="false">🎁 دعوات</button></div>
+    <div class="tabs"><button data-t="orders" aria-pressed="true">📦 أوردرات</button><button data-t="prep" aria-pressed="false">🍳 تجهيز</button><button data-t="menu" aria-pressed="false">💰 أسعار</button><button data-t="set" aria-pressed="false">⚙️ إعدادات</button><button data-t="promo" aria-pressed="false">🎁 دعوات</button><button data-t="rev" aria-pressed="false">⭐ تقييمات</button></div>
 
     <section id="t-orders">
       <div class="stats"><div class="stat"><b id="sNew">0</b><small>جديد</small></div><div class="stat"><b id="sAct">0</b><small>شغالين</small></div><div class="stat"><b id="sDay">0</b><small>إجمالي المعروض</small></div></div>
@@ -138,6 +138,17 @@ label.f{display:block;font-weight:800;margin:10px 0 4px}
         <div id="pList" style="margin-top:8px"></div>
       </div>
     </section>
+    <section id="t-rev" hidden>
+      <div class="card">
+        <h3 style="margin:0 0 6px">⭐ تقييمات مستنية موافقة</h3>
+        <p class="muted">التقييم بيظهر على الموقع بعد ما توافق عليه بس. «ارفض» بيخليه مخفي للأبد.</p>
+        <div id="revPend" style="margin-top:8px"></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin:0 0 6px">التقييمات المنشورة</h3>
+        <div id="revPub" style="margin-top:8px"></div>
+      </div>
+    </section>
   </div>
 </div>
 <div class="save" id="mSaveBar" hidden><span class="muted" id="mChg" style="align-self:center"></span><button class="b" id="mUndo">تراجع</button><button class="b main" id="mSave">احفظ التغييرات</button></div>
@@ -180,12 +191,40 @@ onAuthStateChanged(auth,u=>{
   const ok=u&&ADMINS.includes((u.email||'').toLowerCase());
   $('login').hidden=!!ok;$('app').hidden=!ok;$('out').hidden=!u;$('who').textContent=u?u.email:'';
   if(u&&!ok){$('loginMsg').textContent='الإيميل ده ('+u.email+') مش مسموحله يدخل. اخرج وادخل بإيميل المطبخ.'}
-  if(ok&&!started){started=true;startOrders();startMenu();startSettings()}
+  if(ok&&!started){started=true;startOrders();startMenu();startSettings();startRevs()}
 });
 
 /* tabs */
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  ['orders','prep','menu','set','promo'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t);$('mSaveBar').hidden=b.dataset.t!=='menu'||!dirty();if(b.dataset.t==='prep')drawPrep();if(b.dataset.t==='promo')drawPromos()};
+  ['orders','prep','menu','set','promo','rev'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t);if(b.dataset.t==='rev')drawPendRevs();$('mSaveBar').hidden=b.dataset.t!=='menu'||!dirty();if(b.dataset.t==='prep')drawPrep();if(b.dataset.t==='promo')drawPromos()};
+
+/* ---------- تقييمات الزباين ---------- */
+let REVP=[],REVA=[];
+function revStars(n){let t='';for(let i=0;i<5;i++)t+=(i<(+n||0)?'★':'☆');return '<span style="color:#F2A33C;font-size:16px;letter-spacing:1px">'+t+'</span>'}
+function revCard(r,buttons){const when=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar-EG'):'';
+ return `<div class="card" style="padding:10px;margin-top:8px" data-rv="${esc(r.id)}">
+  <div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><b>${r.ref?('أوردر '+esc(r.ref)):'عميل'}</b>${revStars(r.stars)}</div>
+  ${r.note?`<p style="margin:6px 0">${esc(r.note)}</p>`:''}
+  <div class="muted" style="font-size:12px">${esc(when)}</div>
+  ${buttons?`<div style="display:flex;gap:8px;margin-top:8px"><button class="b ok sm" data-rvok="1">موافق · يظهر على الموقع</button><button class="b red sm" data-rvno="1">ارفض</button></div>`:''}
+ </div>`}
+function drawPendRevs(){
+ const p=$('revPend'),a=$('revPub');if(!p||!a)return;
+ p.innerHTML=REVP.length?REVP.map(r=>revCard(r,true)).join(''):'<p class="muted">مفيش تقييمات مستنية.</p>';
+ a.innerHTML=REVA.length?REVA.map(r=>revCard(r,false)).join(''):'<p class="muted">لسه مفيش تقييمات منشورة.</p>';
+}
+function startRevs(){
+ try{
+  onSnapshot(query(collection(db,'reviews'),where('status','==','pending')),s=>{REVP=s.docs.map(d=>({id:d.id,...d.data()}));drawPendRevs()},()=>{});
+  onSnapshot(query(collection(db,'reviews'),where('status','==','approved')),s=>{REVA=s.docs.map(d=>({id:d.id,...d.data()}));drawPendRevs()},()=>{});
+ }catch(_){}
+}
+document.addEventListener('click',async e=>{
+ const ok=e.target.closest&&e.target.closest('[data-rvok]'),no=e.target.closest&&e.target.closest('[data-rvno]');
+ if(!ok&&!no)return;
+ const id=(ok||no).closest('[data-rv]').dataset.rv;
+ try{await updateDoc(doc(db,'reviews',id),{status:ok?'approved':'rejected',reviewedAt:serverTimestamp(),reviewedBy:(auth&&auth.currentUser&&auth.currentUser.email)||''});toast(ok?'اتنشر على الموقع ✓':'اترفض')}catch(err){toast('حصلت مشكلة: '+err.message)}
+});
 
 /* ---------- referral invites (promos) ---------- */
 const PROMO_LINK=c=>'https://3al7ella.github.io/?code='+c;

@@ -190,6 +190,14 @@ a{color:inherit}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .fimg-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:100%;background:#FBF3E7;color:#8a6a4f;font-weight:900;text-align:center}
 .fimg-ph small{font-size:10px;line-height:1}
+.revbox{margin-top:14px;padding-top:12px;border-top:1px dashed #E7CDB3;text-align:center}
+.revbox h4{margin:0 0 4px;font-size:15.5px;font-weight:900;color:var(--ink)}
+.revq{margin:0 0 8px;font-size:12.5px;color:#8a6a4f;font-weight:700}
+.rstars{display:flex;justify-content:center;gap:6px;direction:ltr;margin-bottom:8px}
+.rstars button{border:0;background:none;font-size:30px;line-height:1;color:#E0CDB8;cursor:pointer;padding:2px 3px}
+.rstars button.on{color:#F2A33C}
+#rNote{width:100%;box-sizing:border-box;border:1.5px solid #E7CDB3;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:13.5px;margin-bottom:8px}
+#rMsg{margin:6px 0 0;font-size:12.5px;font-weight:800;color:#2F7A3E}
 .perks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 16px 2px}
 .perks span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E7CDB3;border-radius:30px;padding:7px 13px;font-weight:900;font-size:12.5px;color:var(--brown);line-height:1.2}
 .perks b{font-weight:900}
@@ -5915,7 +5923,7 @@ function renderList(){const q=$('q').value.trim();const L=$('list'),C=$('vchips'
   if(r.ofs.length)h+=`<p class="gtitle">العروض</p>`+r.ofs.map(o=>itemHTML(byId[o.id])).join('');
   if(r.its.length)h+=(r.ofs.length?`<p class="gtitle">الأصناف</p>`:'')+listHTML(r.its);
   if(!h)h=`<div class="empty">مفيش صنف بالاسم ده 🤔<br>جرّب كلمة تانية، أو <a href="https://wa.me/${PHONE}?text=${encodeURIComponent('عاوز أسأل على: '+q)}" target="_blank" rel="noopener">اسألنا على واتساب</a></div>`}
- else if(VIEW==='reviews'){$('vTitle').textContent='آراء زباينا ❤️';$('vTitle').classList.remove('long');C.innerHTML='';h=`<p class="fsub">${REVIEWS.length} رأي حقيقي من زباينا على الواتساب</p><div class="rvgrid">${REVIEWS.map(rvCard).join('')}</div>`}
+ else if(VIEW==='reviews'){$('vTitle').textContent='آراء زباينا ❤️';$('vTitle').classList.remove('long');C.innerHTML='';h=`<p class="fsub">${REVIEWS.length} رأي حقيقي من زباينا على الواتساب</p><div class="rvgrid">${REVIEWS.map(rvCard).join('')}${(window.__REVS||[]).map(rvDbCard).join('')}</div>`}
  else if(VIEW==='offers'){const f=FOLDERS.find(x=>x.k===FOLD)||FOLDERS[0];const T1=$('vTitle');T1.textContent=f.title;T1.classList.toggle('long',f.title.length>18);
   C.innerHTML=FOLDERS.filter(x=>OFFERS.some(o=>x.gs.includes(o.g))).map(x=>`<button type="button" data-fold="${x.k}" aria-pressed="${x.k===f.k}">${FCHIP[x.k]||x.title}</button>`).join('');
   h=`<p class="fsub">${esc(f.sub)}</p>`+boxHTML(f)}
@@ -6038,7 +6046,7 @@ function drawSheet(){if(GIFTS.length&&(!giftLive()||giftAllowed()<GIFTS.length))
   Fo.innerHTML=totals(true)+`<button type="button" class="btn full wa" id="reviewOrder" ${window.__CLOSED?'disabled':''}>راجع الفاتورة قبل الإرسال</button>`}
  else if(STEP===3){$('shTitle').textContent='راجع الفاتورة';B.innerHTML=`<div class="inv" id="inv">${esc(invoice())}</div>`+'<button type="button" class="btn full ghost" id="editDetails" style="margin-top:10px">تعديل الأصناف أو البيانات</button>'+(window.__CLOSED?'<p class="hint">معلش، مش بنستقبل أوردرات من الموقع دلوقتي — كلمنا واتساب</p>':'');
   Fo.innerHTML=`<button type="button" class="btn full wa" id="send" ${window.__CLOSED?'disabled':''}>تأكيد وإرسال على واتساب ✓</button>`}
- else if(STEP===4){$('shTitle').textContent='تم تسجيل الطلب 🎉';B.innerHTML=`<div class="done"><div class="big">✅</div><h3>طلبك اتسجل عندنا</h3><p>رقم الأوردر <b class="num">${esc(LAST.ref)}</b></p><p>فاضل خطوة مهمة: اضغط <b>إرسال</b> في واتساب عشان تفاصيل الأوردر توصلنا.</p><a class="btn full wa" href="${LAST.url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px">افتح واتساب واضغط إرسال</a>${F.pay==='إنستاباي'?'<button type="button" class="btn full ipay" id="payIpay" style="margin-bottom:8px">ادفع دلوقتي بانستاباي 🏦</button><p class="hint">الأوردر اتسجل — اللينك هيفتح في تاب جديد</p>':''}<button type="button" class="btn full ghost" id="copyInv">انسخ الفاتورة</button></div>`;
+ else if(STEP===4){$('shTitle').textContent='تم تسجيل الطلب 🎉';B.innerHTML=`<div class="done"><div class="big">✅</div><h3>طلبك اتسجل عندنا</h3><p>رقم الأوردر <b class="num">${esc(LAST.ref)}</b></p><p>فاضل خطوة مهمة: اضغط <b>إرسال</b> في واتساب عشان تفاصيل الأوردر توصلنا.</p><a class="btn full wa" href="${LAST.url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px">افتح واتساب واضغط إرسال</a>${F.pay==='إنستاباي'?'<button type="button" class="btn full ipay" id="payIpay" style="margin-bottom:8px">ادفع دلوقتي بانستاباي 🏦</button><p class="hint">الأوردر اتسجل — اللينك هيفتح في تاب جديد</p>':''}<button type="button" class="btn full ghost" id="copyInv">انسخ الفاتورة</button><div class="revbox" id="revBox"><h4>قيّم طلبك ⭐</h4><p class="revq">الأكل والخدمة عاجبينك؟ اختار النجوم</p><div class="rstars" id="rStars" role="group" aria-label="تقييم من ٥ نجوم"><button type="button" data-s="1" aria-label="١ نجمة">★</button><button type="button" data-s="2" aria-label="٢ نجمة">★</button><button type="button" data-s="3" aria-label="٣ نجمة">★</button><button type="button" data-s="4" aria-label="٤ نجمة">★</button><button type="button" data-s="5" aria-label="٥ نجوم">★</button></div><input type="text" id="rNote" maxlength="120" placeholder="سطر واحد لو حابب (اختياري)"><button type="button" class="btn full" id="rSend" disabled>ابعت التقييم</button><p class="hint" id="rMsg"></p></div></div>`;
   Fo.innerHTML='<button type="button" class="btn full dark" id="newOrder">أوردر جديد</button>'}
  else{$('shTitle').textContent='محتاجين تأكيد الطلب';B.innerHTML=`<div class="done"><div class="big">⚠️</div><h3>الطلب ما اتسجلش على الموقع</h3><p>لكن جهزنا رسالة الأوردر. افتح واتساب واضغط <b>إرسال</b> عشان توصلنا مباشرة.</p><p>رقم الأوردر <b class="num">${esc(LAST.ref)}</b></p><a class="btn full wa" href="${LAST.url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px">إرسال الأوردر على واتساب</a><button type="button" class="btn full ghost" id="copyInv">انسخ الفاتورة</button></div>`;
   Fo.innerHTML='<button type="button" class="btn full dark" id="newOrder">أوردر جديد</button>'}}
@@ -6162,6 +6170,8 @@ const REVIEWS=[
 const RV_HOME=8;
 function rvCard(r,i){return r.t==='video'?`<article class="rv"><div class="vb"><video preload="none" playsinline poster="${r.poster}" src="${r.src}" data-rv="${i}"></video><button type="button" class="play" data-play="${i}" aria-label="شغّل الفيديو"><span><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button></div><p>${esc(r.cap||'')}</p></article>`
   :`<article class="rv img"><div class="vb"><img src="${r.src}" alt="${esc(r.cap||'ريفيو زبون')}" loading="lazy" decoding="async"></div>${r.cap?`<p>${esc(r.cap)}</p>`:''}</article>`}
+function rvDbCard(r){var st='';for(var i=0;i<5;i++)st+=(i<(+r.stars||0)?'★':'☆');return '<div class="rvcard"><div class="rvtop"><span class="rvname">'+esc(r.ref?('أوردر '+r.ref):'عميل')+'</span><span class="rvstars">'+st+'</span></div>'+(r.note?'<p class="rvtext">'+esc(r.note)+'</p>':'')+'</div>'}
+
 function renderReviews(){const el=$('rvs');if(!REVIEWS.length){$('reviews').hidden=true;return}
  const more=REVIEWS.length-RV_HOME;$('rvAll').textContent=`كل الآراء (${REVIEWS.length})`;$('rvAll').hidden=more<=0;
  el.innerHTML=REVIEWS.slice(0,RV_HOME).map(rvCard).join('')+(more>0?`<button type="button" class="rv rvmore" data-rvall><b>+${more}</b><span>شوف كل آراء زباينا</span></button>`:'')}
@@ -6210,11 +6220,13 @@ function tryLinkCode(){try{const pc=sessionStorage.getItem('alhella-promo');if(!
 </script>
 <script>window.addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-EPB6MMGYDX';s.async=true;document.head.appendChild(s)},1200));window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPB6MMGYDX');</script>
 <script type="module">
-import {db,doc,collection,setDoc,onSnapshot,serverTimestamp,getDoc,runTransaction} from './fb.js';
+import {db,doc,collection,setDoc,onSnapshot,serverTimestamp,getDoc,runTransaction,query,where} from './fb.js';
 window.FB={newId:()=>doc(collection(db,'orders')).id,save:(id,d)=>setDoc(doc(db,'orders',id),{...d,status:'new',createdAt:serverTimestamp()}),
  promoGet:async code=>{const s=await getDoc(doc(db,'promos',code));return s.exists()?s.data():null},
- promoUse:code=>runTransaction(db,async tx=>{const r=doc(db,'promos',code);const s=await tx.get(r);if(!s.exists())throw Error('missing');const d=s.data();if(d.active!==true||(d.used||0)>=(d.max||10))throw Error('exhausted');tx.update(r,{used:(d.used||0)+1});return d})};
+ saveReview:d=>setDoc(doc(collection(db,'reviews')),{...d,status:'pending',createdAt:serverTimestamp()}),
+promoUse:code=>runTransaction(db,async tx=>{const r=doc(db,'promos',code);const s=await tx.get(r);if(!s.exists())throw Error('missing');const d=s.data();if(d.active!==true||(d.used||0)>=(d.max||10))throw Error('exhausted');tx.update(r,{used:(d.used||0)+1});return d})};
 onSnapshot(doc(db,'menu','main'),s=>{window.__OV=s.exists()?s.data():null;window.reMenu()},()=>{});
+try{onSnapshot(query(collection(db,'reviews'),where('status','==','approved')),function(s){window.__REVS=s.docs.map(function(d){return d.data()});if(typeof renderList==='function'&&typeof VIEW!=='undefined'&&VIEW==='reviews')renderList();},function(){});}catch(_){}
 onSnapshot(doc(db,'settings','main'),s=>{window.applySettings(s.exists()?s.data():{})},()=>{});
 </script>
 
@@ -6409,6 +6421,28 @@ if(VIEW==='cat')ensureProductSprite();
   var showFrom=new Date('2027-01-01T00:00:00+02:00');
   if(new Date()>=showFrom){ b.hidden=false; b.style.display=''; }
   else { b.hidden=true; b.style.display='none'; }
+})();
+</script>
+<script>
+(function(){
+ var val=0;
+ document.addEventListener('click',function(e){
+  var st=e.target.closest&&e.target.closest('#rStars button');
+  if(st){var v=+st.dataset.s;val=v;var all=document.querySelectorAll('#rStars button');for(var i=0;i<all.length;i++){all[i].classList.toggle('on',+all[i].dataset.s<=v)}var sb=document.getElementById('rSend');if(sb)sb.disabled=false;return}
+  if(e.target&&e.target.id==='rSend'){
+   var sb2=document.getElementById('rSend'),msg=document.getElementById('rMsg'),nt=document.getElementById('rNote');
+   if(!val||!sb2)return; sb2.disabled=true; if(msg)msg.textContent='بنبعت…';
+   (async function(){
+     try{
+      if(!window.FB||typeof FB.saveReview!=='function')throw new Error('not ready');
+      await FB.saveReview({ref:(typeof LAST!=='undefined'&&LAST&&LAST.ref)||'',stars:val,note:((nt&&nt.value)||'').trim().slice(0,120)});
+      if(msg)msg.textContent='وصلنا تقييمك — شكرًا ❤️';
+      var g=document.getElementById('rStars');if(g)g.style.display='none';
+      if(nt)nt.style.display='none';sb2.style.display='none';
+     }catch(err){ if(msg)msg.textContent='التقييم ما اتبعتش — جرّب تاني بعد شوية'; sb2.disabled=false; }
+   })();
+  }
+ });
 })();
 </script>
 </body>
