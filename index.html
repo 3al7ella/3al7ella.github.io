@@ -2238,7 +2238,7 @@ const ROWS=[
   "صنف",
   "الخضار المتنضف",
   "بسلة مفصصة",
-  "كيس 400 جرام",
+  "كيس 400 جم",
   50,
   "نعم",
   "",
@@ -4424,21 +4424,6 @@ const ROWS=[
   ""
  ],
  [
-  "p185",
-  "صنف",
-  "بولات وشوربة",
-  "حلبة معقودة",
-  "نص كيلو",
-  80,
-  "لا",
-  "",
-  "",
-  "",
-  "",
-  "",
-  ""
- ],
- [
   "p099",
   "صنف",
   "الرز المعمر",
@@ -5700,14 +5685,15 @@ function applyOv(rows){const ov=window.__OV;if(!ov)return rows;const o=ov.o||{};
  const add=ov.add||{};Object.keys(add).forEach(id=>{const a=add[id];if(!a||!a.name||!(a.price>0)||(o[id]&&o[id].off)||/بام[ية]/.test([a.name,a.desc,a.inc].join(' ')))return;out.push([id,a.type||'صنف',a.sec||'أخرى',a.name,a.unit||'كيلو',a.price,'نعم',a.img||'',a.desc||'',a.inc||'',a.before||'',a.free?'نعم':'',a.badge||''])});return out.filter(r=>!/بام[ية]/.test([r[2],r[3],r[8],r[9]].join(' ')))}
 const PACK_ID='p600';
 /* عروض بتبدأ في تاريخ: متظهرش في المنيو قبل ميعادها (سفرة رمضان تبدأ ١ يناير ٢٠٢٧) */
+const RAMADAN_ON=false; /* مفتاح واحد: خليه true ترجع عروض رمضان */
 const GATED_OFFERS={'p723':new Date('2027-01-01T00:00:00+02:00').getTime(),'p725':new Date('2027-01-01T00:00:00+02:00').getTime()};
-const gateOK=id=>!(GATED_OFFERS[id]>Date.now());
+const gateOK=id=>RAMADAN_ON&&!(GATED_OFFERS[id]>Date.now());
 function build(rows){byId={};items=[];OFFERS=[];FREE_DEL=new Set();
  /* old offers stay in the data but are hidden; only the approved offers (NEW_OFFERS) show */
  const rs=rows.filter(r=>!['عرض','بوكس'].includes(String(r[1]||'').trim()));
  const newIds=new Set(NEW_OFFERS.map(r=>r[0]));
  const extra=rows.filter(r=>newIds.has(r[0]));/* admin overrides on new offers */
- const ACTIVE_OFFER_IDS=new Set(['p301','p302','p303','p304','p350','p351','p352','p353','p354','p355','p330','p331','p305','p306','p307','p308','p309','p310','p349','p311','p312','p316','p317','p318','p319','p723','p724','p725']);
+ const ACTIVE_OFFER_IDS=new Set(['p301','p302','p304','p350','p351','p352','p353','p354','p355','p330','p331','p305','p306','p307','p308','p309','p310','p349','p311','p312','p316','p317','p318','p319','p723','p724','p725']);
  const offers=NEW_OFFERS.filter(r=>ACTIVE_OFFER_IDS.has(r[0])&&gateOK(r[0])).map(r=>{const src=extra.find(x=>x[0]===r[0])||r;const c=src.slice();c[6]='نعم';if(['p301','p302','p303','p304'].includes(r[0]))c[11]='نعم';return c});
  rs.concat(offers).forEach(r=>{const id=String(r[0]||'').trim(),type=String(r[1]||'').trim(),name=String(r[3]||'').trim(),price=num(r[5]);
   if(!id||!name||!(price>0)||!yes(r[6]))return;
@@ -5842,8 +5828,8 @@ const effPrice=p=>p?(mhOn(p)?MH_PRICE:p.price):0;
 const mhStrip=()=>mhDay()?`<div class="mhoff"><img src="assets/menu/hamdy-1125-mahshi-banner.webp" alt="عرض المحشي" loading="lazy" decoding="async" width="62" height="62"><div><b>عرض المحشي — الكيلو ${MH_PRICE} ج</b><span>الخميس والجمعة والسبت · أي نوع محشي ع التسوية · السعر المكتوب على الصنف هو سعر المنيو العادي</span></div></div>`:'';
 function fruitRowHTML(p,label){const im=imageFor(p);const emo=PH_HTML;const q=cart[p.id]||0;const nm=label||p.name;
  const ctl=rowStepHTML(p.id);
- return `<article class="fit"><span class="fimg">`+(im?`<img src="${im.src}" alt="${esc(nm)}" loading="lazy" decoding="async" width="132" height="132" onerror="this.parentElement.classList.add('broken')">`:emo)+`</span><div class="fb"><h3>${esc(nm)}</h3><div class="fr2"><span class="fp num">${fmt(p.price)} ج<small> / ${esc(p.unit)}</small></span>`+ctl+`</div>`+mhBadge(p)+`</div></article>`}
-function itemHTML(p){const unit=p.isOffer?'':` <small>/ ${esc(p.unit)}</small>`;
+ return `<article class="fit"><span class="fimg">`+(im?`<img src="${im.src}" alt="${esc(nm)}" loading="lazy" decoding="async" width="132" height="132" onerror="this.parentElement.classList.add('broken')">`:emo)+`</span><div class="fb"><h3>${esc(nm)}</h3><div class="fr2"><span class="fp num">${fmt(p.price)} ج<small>${esc(p.unit)}</small></span>`+ctl+`</div>`+mhBadge(p)+`</div></article>`}
+function itemHTML(p){const unit=p.isOffer?'':` <small>${esc(p.unit)}</small>`;
  return `<article class="it">${imageFor(p)?photoHTML(p):`${NOIMG_HTML}`}<div class="ib"><h3>${esc(p.name)}</h3>${p.desc?`<p class="idesc">${esc(p.desc)}</p>`:''}<div class="ir"><div class="ipw">${p.before>p.price?`<s class="old num">${fmt(p.before)} ج</s>`:''}<span class="ip num">${fmt(p.price)} ج${unit}</span>${mhBadge(p)}</div>${stepHTML(p.id)}</div></div></article>`}
 function pairHTML(g){const first=g.v[g.order[0]];const photoProduct=g.order.map(k=>g.v[k]).find(p=>imageFor(p)); 
  return `<article class="it pair">${photoProduct?photoHTML(photoProduct):`${NOIMG_HTML}`}<div class="ib"><h3>${esc(g.base)}</h3>${first.desc?`<p class="idesc">${esc(first.desc)}</p>`:''}${g.order.some(k=>mhOn(g.v[k]))?`<span class="mbadge">عرض ع التسوية: الكيلو ${MH_PRICE} ج</span>`:''}<div class="vars">${g.order.map(k=>{const p=g.v[k];const q=cart[p.id]||0;const [t,s]=VLABEL[k];return `<div class="var${q?' on':''}"><span class="vl">${t}${s?`<small>${s}</small>`:''}</span><span class="vp num">${fmt(p.price)} ج</span>${stepHTML(p.id)}</div>`}).join('')}</div></div></article>`}
@@ -6409,7 +6395,7 @@ if(VIEW==='cat')ensureProductSprite();
 (function(){
   var b=document.getElementById('ramadanBlock'); if(!b) return;
   var showFrom=new Date('2027-01-01T00:00:00+02:00');
-  if(new Date()>=showFrom){ b.hidden=false; b.style.display=''; }
+  if(RAMADAN_ON&&new Date()>=showFrom){ b.hidden=false; b.style.display=''; }
   else { b.hidden=true; b.style.display='none'; }
 })();
 </script>
