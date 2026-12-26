@@ -205,3 +205,8 @@ body>.xmas-ribbon,body>a.skip,body>.ribbon{display:none!important}
 .fit .fr2{flex-wrap:wrap!important;row-gap:4px!important}
 .fit .step{flex:1 0 100%!important;display:flex!important;justify-content:flex-end!important}
 .fit .fp small{white-space:nowrap!important}
+
+/* ---------- كارت حلويات العيد: عمودين سعر باسمائهم، بدون أي شطب ---------- */
+.eidtop-ec em,.eidtop-ec em.num,.eidtop-ec em small,.eidtop-tr>span:nth-child(2) em,.eidtop-tr>span:nth-child(3) em{text-decoration:none!important}
+.eidtop-th span{white-space:nowrap!important}
+.eidtop-tr .eidtop-ec em small{display:none!important}
