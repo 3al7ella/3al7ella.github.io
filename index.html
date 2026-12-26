@@ -5819,9 +5819,11 @@ let VIEW='home',CUR='',SUB=0;
 const FRUIT_EMO={fr001:'🍌',fr002:'🍊',fr003:'🍈',fr004:'🍎',fr005:'🥝',fr006:'🍓',fr007:'🍎',fr008:'🍎',fr009:'🍎',fr010:'🍏',fr011:'🍊',fr012:'🍋',fr013:'🍊'};
 function rowStepHTML(id){const p=byId[id];const q=cart[id]||0;
  return `<div class="step" data-id="${id}">`+(q?`<button type="button" data-d="-1" aria-label="قلّل ${esc(p.name)}">−</button><output class="num">${stepQtyText(q,p.unit)}</output>`:'')+`<button type="button" class="add" data-d="1" aria-label="أضف ${esc(p.name)}">+</button></div>`}
-/* عرض المحشي ١١٠ ج/كيلو — عرض منفصل عن أسعار المنيو، الخميس والجمعة والسبت بس */
+/* عرض المحشي ١١٠ ج/كيلو — خلص نهائي. قفله بطلب حمدي ٢٦ ديسمبر ٢٠٢٦:
+   العرض شغال لحد ١٢ بالليل ٢٦/١٢ وبعدها بيقفل خالص ومش بيرجع الخميس تاني. */
+const MH_OFFER_UNTIL=Date.parse('2026-12-27T00:00:00+02:00');
 const MH_SEC='محاشي ع التسوية', MH_PRICE=110;
-const mhDay=()=>{const d=new Date().getDay();return d===4||d===5||d===6};
+const mhDay=()=>Date.now()<MH_OFFER_UNTIL&&(function(){const d=new Date().getDay();return d===4||d===5||d===6})();
 const mhOn=p=>!!p&&p.section===MH_SEC&&mhDay();
 const mhBadge=p=>mhOn(p)?`<span class="mbadge">عرض: الكيلو ${MH_PRICE} ج</span>`:'';
 const effPrice=p=>p?(mhOn(p)?MH_PRICE:p.price):0;
