@@ -1,0 +1,178 @@
+/* ============================================================
+   هوية منيو «ع الحلة» — نسخة البوستر (أحمر متدرّج + ذهبي + كريمي)
+   ملف مستقل: بيتحمّل بعد winter-landing.css فبيلغي عليه.
+   مفيش أي تغيير في الأصناف أو الأسعار أو الترتيب.
+   ============================================================ */
+:root{
+  --red:#C01F22;--red2:#7E150F;--red3:#9E1712;
+  --gold:#C9A227;--gold-l:#EBD79A;--gold-d:#A8841C;
+  --cream:#FBF2E2;--cream2:#F5E6C9;
+  --ink:#3A1A12;--wine:#7E150F;--brown:#7E150F;
+}
+
+/* ---------- الخلفية ---------- */
+html{background:#FBF2E2!important}
+body{background:linear-gradient(180deg,#FDF8EF 0%,#FBF2E2 45%,#F9EEDA 100%)!important;color:var(--ink)!important}
+
+/* ---------- الهيدر الأحمر المتدرّج ---------- */
+.wl{background:linear-gradient(180deg,#7E150F 0%,#A8191A 55%,#C01F22 100%)!important;
+  border-bottom:2px solid var(--gold)!important;border-radius:0 0 24px 24px!important;
+  box-shadow:0 10px 26px rgba(126,21,15,.22)!important;padding:14px 12px 18px!important}
+.wl-top{background:transparent!important;border:0!important;box-shadow:none!important}
+.wl-brand img{border:2px solid var(--gold)!important;border-radius:50%!important;background:#fff!important;
+  padding:3px!important;box-shadow:0 0 0 4px rgba(201,162,39,.20),0 6px 14px rgba(0,0,0,.28)!important}
+.wl-brand b{color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.20)!important}
+.wl-brand small{color:var(--gold-l)!important;letter-spacing:.08em!important}
+.wl-nav a{color:#fff!important}
+.wl-nav a[aria-current="page"]{color:#fff!important;background:rgba(0,0,0,.18)!important;border-radius:999px!important}
+.wl-nav svg{fill:#fff!important;stroke:#fff!important}
+.wl-cta,.wl-call{background:linear-gradient(180deg,#E03A26,#9E1712)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 6px 14px rgba(0,0,0,.26)!important}
+
+/* شريط ذهبي رفيع تحت اللوجو + عنوان أبيض عريض + كبسولة الوصف */
+.wl-hero{background:none!important;min-height:0!important;height:auto!important;padding:4px 0 2px!important;
+  display:block!important;text-align:center!important;overflow:visible!important}
+.wl-hero::after{content:"";display:block;width:84px;height:2px;margin:12px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:2px}
+.wl-hero .wl-sr{position:static!important;width:auto!important;height:auto!important;clip:auto!important;
+  clip-path:none!important;overflow:visible!important;white-space:normal!important;margin:0!important}
+.wl-hero .wl-sr:first-child{font-family:Lalezar,Cairo,sans-serif!important;font-weight:400!important;
+  font-size:33px!important;line-height:1.22!important;color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.18)!important}
+.wl-hero .wl-sr:last-child{display:inline-block!important;margin-top:11px!important;background:#fff!important;
+  color:#7E150F!important;font-weight:900!important;font-size:13.5px!important;padding:8px 20px!important;
+  border-radius:999px!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important}
+.perks span{background:#fff!important;color:#7E150F!important;border:1px solid var(--gold-l)!important;
+  box-shadow:0 3px 10px rgba(126,21,15,.14)!important}
+
+/* ---------- عناوين الأقسام بين خطين ذهبيين ---------- */
+.vhead{background:transparent!important;box-shadow:none!important;padding:14px 16px 8px!important}
+#vTitle,.vhead h1{color:#7E150F!important;font-family:Lalezar,Cairo,sans-serif!important;font-weight:400!important;
+  display:flex!important;align-items:center!important;gap:12px!important;justify-content:center!important;
+  text-align:center!important;font-size:26px!important;white-space:normal!important}
+#vTitle::before,#vTitle::after,.vhead h1::before,.vhead h1::after{
+  content:"";flex:1 1 0;height:1px;min-width:24px;
+  background:linear-gradient(90deg,transparent,var(--gold) 35%,var(--gold) 65%,transparent)}
+.vhead .fsub,.fsub{color:#7E150F!important;text-align:center!important}
+.mm-head h3,.tf-title,.khair-title,.eidtop-ht b,.eidtop-t b,.ram-deals-title{color:#7E150F!important}
+.mm-head p{color:#8A6A4E!important}
+
+/* ---------- كروت الأصناف ---------- */
+.it,.fit,.pair{background:#fff!important;border:1px solid #F0E2C8!important;
+  box-shadow:0 6px 16px rgba(126,21,15,.10)!important;border-radius:16px!important}
+#vList .list>.it{background:#fff!important;border:1px solid #F0E2C8!important;
+  box-shadow:0 6px 16px rgba(126,21,15,.10)!important;border-radius:18px!important}
+.it h3,.fit h3{color:#3A1A12!important;font-weight:900!important}
+.fimg,.phbox,.ph{border-radius:12px!important;background:#FBF2E2!important}
+
+/* ---------- الأسعار ---------- */
+.ip,.fp,.vp,.eidtop-ec em,.mfp,.fp .num{color:#8E1F17!important;font-weight:900!important}
+.ip small,.fp small,.vp small,.eidtop-ec em small{color:var(--gold-d)!important;font-weight:900!important;font-size:.72em!important}
+.old{color:#A08A76!important}
+.eidtop-tr>span:nth-child(3) em,.eidtop-tr>span:nth-child(3) em small{color:var(--gold-d)!important}
+.eidtop-tr>span:nth-child(2) em,.eidtop-tr>span:nth-child(2) em small{color:#8E1F17!important}
+
+/* ---------- أزرار الإضافة والطلب ---------- */
+.step button.add,.list .it .step button.add,#vList .list>.it .step button.add,.btn,.oAdd{
+  background:linear-gradient(180deg,#D9281F,#8E1F17)!important;color:#fff!important;border:0!important;
+  border-radius:12px!important;box-shadow:0 4px 10px rgba(126,21,15,.30)!important;font-weight:900!important}
+.step button:not(.add),.estep button[data-d="-1"]{background:#FBF2E2!important;color:#8E1F17!important;
+  border:1px solid #EBD79A!important;border-radius:11px!important}
+.eidtop-wa,.ram-offer-wa,.ram-main,.eidtop-bar .eidtop-cta{
+  background:linear-gradient(180deg,#2BB741,#128C3E)!important;color:#fff!important;border:0!important;
+  box-shadow:0 5px 12px rgba(18,140,62,.30)!important}
+.ram-offer-btn,.ram-deals-btn{background:linear-gradient(180deg,#D9281F,#8E1F17)!important;color:#fff!important;
+  border:0!important;box-shadow:0 4px 10px rgba(126,21,15,.30)!important}
+
+/* ---------- جدول حلويات العيد ---------- */
+.eidtop-tbl{background:#fff!important;border-radius:16px!important;overflow:hidden!important;
+  border:1px solid #F0E2C8!important;box-shadow:0 8px 20px rgba(126,21,15,.12)!important}
+.eidtop-th{background:linear-gradient(180deg,#C01F22,#8E1F17)!important;color:#fff!important;font-weight:900!important}
+.eidtop-tr{background:#fff!important;border-bottom:1px solid #F5E9D2!important}
+.eidtop-tr:nth-child(even){background:#FBF2E2!important}
+.eidtop-en b{color:#3A1A12!important;font-weight:900!important}
+.eidtop-note{color:#7E150F!important}
+.eidtop-bar{background:linear-gradient(135deg,#7E150F,#C01F22)!important;color:#fff!important;
+  border:1px solid var(--gold)!important;box-shadow:0 6px 16px rgba(126,21,15,.22)!important}
+.eidtop-bar .eidtop-t small{color:var(--gold-l)!important}
+.eidtop-bar .eidtop-t b{color:#fff!important}
+.eidtop-body{background:#fff!important;border:1px solid #F0E2C8!important}
+
+/* ---------- كروت الأقسام في الرئيسية ---------- */
+.cat{border:1px solid rgba(201,162,39,.55)!important;box-shadow:0 6px 16px rgba(126,21,15,.12)!important}
+.cat .ttl{font-weight:900!important}
+
+/* ---------- شرائح/بحث ---------- */
+.chips button[aria-pressed="true"],#vchips button[aria-pressed="true"]{
+  background:linear-gradient(180deg,#C01F22,#8E1F17)!important;color:#fff!important;border-color:var(--gold)!important}
+.search input,.mf input{border:1px solid #EBD79A!important;background:#fff!important}
+
+/* ---------- إصلاحات النسخة الثانية ---------- */
+/* شيل شريط الموسم القديم من فوق */
+.xmas-ribbon,.xmas-snow{display:none!important}
+body.xmas{padding-top:0!important}
+/* اللوجو فوق والاسم تحته، من غير تراكب */
+.wl-top{justify-content:space-between!important;align-items:center!important}
+.wl-brand{order:2!important;flex-direction:column!important;align-items:center!important;gap:6px!important;
+  margin:0 auto!important;max-width:none!important}
+.wl-brand span{min-width:0!important}
+.wl-brand b{white-space:nowrap!important;font-size:17px!important}
+.wl-brand small{white-space:nowrap!important}
+/* شيل إطار البانر القديم */
+.wl-hero{border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
+/* زرار «اعرض الأسعار» أحمر مش أخضر */
+.eidtop-bar .eidtop-cta{background:linear-gradient(180deg,#E03A26,#9E1712)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.4)!important;box-shadow:0 4px 10px rgba(0,0,0,.22)!important}
+/* الشرائح بلون الهوية */
+.chips button,#vchips button{background:#fff!important;color:#7E150F!important;border:1px solid #EBD79A!important;font-weight:900!important}
+.chips button[aria-pressed="true"],#vchips button[aria-pressed="true"]{background:linear-gradient(180deg,#C01F22,#8E1F17)!important;color:#fff!important;border-color:var(--gold)!important}
+/* خطين ذهبيين حوالين عناوين الأقسام الداخلية */
+.mm-head h3,.tf-title,.khair-title,.eidtop-ht b,.ram-deals-title{
+  display:flex!important;align-items:center!important;gap:10px!important;justify-content:center!important}
+.mm-head h3::before,.mm-head h3::after,.tf-title::before,.tf-title::after,
+.khair-title::before,.khair-title::after,.eidtop-ht b::before,.eidtop-ht b::after{
+  content:"";flex:1 1 0;height:1px;min-width:18px;
+  background:linear-gradient(90deg,transparent,var(--gold) 35%,var(--gold) 65%,transparent)}
+.eidtop-ht{width:100%!important}
+
+/* ---------- إصلاحات النسخة الثالثة ---------- */
+body.xmas{
+  background:linear-gradient(180deg,#FDF8EF 0%,#FBF2E2 45%,#F9EEDA 100%)!important;
+  background-attachment:scroll!important}
+body.xmas::before,.wl::before{display:none!important}
+.wl{margin:0!important;padding-bottom:26px!important}
+.wl-brand{order:-1!important;flex:1 0 100%!important;margin:0 auto 10px!important;
+  flex-direction:row!important;justify-content:center!important}
+.wl-brand b{font-size:18px!important}
+.wl-hero .wl-sr:last-child{margin-bottom:2px!important}
+
+/* ---------- النسخة الرابعة: اللوجو فوق الاسم زي البوستر ---------- */
+.wl-brand{flex-direction:column!important;align-items:center!important;gap:6px!important;text-align:center!important}
+.wl-brand span{display:flex!important;flex-direction:column!important;align-items:center!important}
+.wl-brand b{font-size:19px!important;letter-spacing:.02em!important}
+.wl-brand small{color:var(--gold-l)!important;letter-spacing:.22em!important}
+
+/* ---------- النسخة الخامسة: خلفية كريمي في صفحات الأقسام ---------- */
+#vList,#vList .vhead,#vList>.search,.vwrap,.list,#vHome{background:transparent!important}
+body.menu-subview,body.menu-subview #vList{background:linear-gradient(180deg,#FDF8EF,#FBF2E2)!important;color:var(--ink)!important}
+#vList .vhead{background:linear-gradient(180deg,#FFF9EE,#FBF2E2)!important;border-bottom:1px solid #EBD79A!important}
+.wl-hero .wl-sr:last-child{margin-bottom:12px!important}
+
+/* ---------- النسخة السادسة: إلغاء الخلفية البنية نهائيًا ---------- */
+html body.xmas,html body.xmas.menu-subview,html body.menu-subview{
+  background-color:#FBF2E2!important;
+  background-image:linear-gradient(180deg,#FDF8EF 0%,#FBF2E2 45%,#F9EEDA 100%)!important}
+#vList>.search,.search,.search input{background:#FBF2E2!important}
+.search{box-shadow:0 5px 14px rgba(126,21,15,.10)!important}
+
+/* ---------- إلغاء البني الغامق (index.html سطور 957-999) ---------- */
+body:has(#vList:not([hidden])){background-color:#FBF2E2!important;
+  background-image:linear-gradient(180deg,#FDF8EF,#FBF2E2 45%,#F9EEDA)!important}
+#vList{background:transparent!important;color:var(--ink)!important}
+#vList .list{background:transparent!important;padding:12px 14px 30px!important}
+#vList .vhead{background:linear-gradient(180deg,#FFF9EE,#FBF2E2)!important;color:#7E150F!important}
+#vList>.search{background:#FBF2E2!important}
+
+/* ---------- شرائح الأقسام: أحمر الهوية بدل البني ---------- */
+#vList .chips button{background:#fff!important;color:#7E150F!important;border:1.5px solid #EBD79A!important;font-weight:900!important}
+#vList .chips button[aria-pressed="true"],#vList .chips button[aria-pressed=true]{
+  background:linear-gradient(180deg,#C01F22,#8E1F17)!important;color:#fff!important;border-color:#C9A227!important}
