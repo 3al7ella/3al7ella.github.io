@@ -352,6 +352,12 @@ footer{text-align:center;color:var(--mute);font-weight:700;font-size:13px;paddin
 .ctabar-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1}
 .ctabar-btn .ctan{background:var(--yel);color:#4A2614;border-radius:20px;min-width:22px;padding:0 6px;font-size:13px;line-height:21px;font-weight:900}
 body{padding-bottom:calc(76px + var(--ctah,66px) + env(safe-area-inset-bottom,0px))}
+/* عرض النهاردة: بوسرين جنب بعض على الديسكتوب وتحت بعض على الموبايل */
+.dayduo{display:grid;gap:10px;margin:0 auto 12px;max-width:860px}
+@media(min-width:760px){.dayduo{grid-template-columns:1fr 1fr;gap:14px}}
+.dayduo-card{display:block;border-radius:18px;overflow:hidden;box-shadow:var(--sh);line-height:0;background:#fff}
+.dayduo-card img{width:100%;height:auto;display:block}
+.dayhit{outline:3px solid var(--yel);outline-offset:3px;border-radius:20px}
 /* sheets */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(30,15,8,.5);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--cream);width:100%;max-width:560px;max-height:92vh;border-radius:26px 26px 0 0;display:flex;flex-direction:column;animation:up .25s ease}
@@ -1156,6 +1162,14 @@ body.menu-subview #vList>.search .clr{left:36px!important}
 </section>
 </div>
 <section class="tf" id="tfStrip" aria-labelledby="tfTitle">
+ <div class="dayduo" aria-label="عرض النهاردة">
+  <a class="dayduo-card" href="#c-mah" data-day-go="كرنب" aria-label="عرض النهاردة: كرنب مسلوق ٤ كيلو بـ٢٠٠ جنيه — افتح قسم المحاشي">
+   <img src="assets/offers/day-karanb-200.webp" alt="عرض النهاردة: كرنب مسلوق ٤ كيلو بـ٢٠٠ جنيه" width="760" height="950" loading="eager" decoding="async" fetchpriority="high">
+  </a>
+  <a class="dayduo-card" href="#c-mah" data-day-go="ورق عنب" aria-label="عرض النهاردة: ورق عنب مسلوق ٤ أطباق ربع كيلو بـ١٩٠ جنيه — افتح قسم المحاشي">
+   <img src="assets/offers/day-waraq-190.webp" alt="عرض النهاردة: ورق عنب مسلوق ٤ أطباق ربع كيلو بـ١٩٠ جنيه" width="760" height="950" loading="eager" decoding="async">
+  </a>
+ </div>
  <div class="tf-head">
   <h2 class="tf-title" id="tfTitle">عروض ع الحلة</h2>
   <p class="tf-intro">كل الفلايرات في زرار واحد — افتحهم واسحب بينهم</p>
@@ -6825,6 +6839,36 @@ if(VIEW==='cat')ensureProductSprite();
     var c=document.getElementById('cats');
     if(c){setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'start'});},80);}
   });
+})();
+</script>
+<script>
+/* عرض النهاردة: كل بوستر يفتح قسم المحاشي وينزل على الصنف بتاعه */
+(function(){
+  var links=document.querySelectorAll('[data-day-go]');
+  if(!links.length)return;
+  function findCard(q){
+    var cards=[].slice.call(document.querySelectorAll('#list .mrow, #list .fit, #list article, #list .mrow2'));
+    for(var i=0;i<cards.length;i++){if(cards[i].textContent.indexOf(q)>=0)return cards[i];}
+    return null;
+  }
+  function mark(hit){
+    if(!hit){try{scrollTo({top:0,behavior:'smooth'});}catch(e){}return;}
+    try{hit.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+    hit.classList.add('dayhit');setTimeout(function(){hit.classList.remove('dayhit');},1800);
+  }
+  function go(q){
+    try{openCat('mah');}catch(e){location.hash='#c-mah';return;}
+    setTimeout(function(){
+      var hit=findCard(q);
+      if(hit){mark(hit);return;}
+      var tiles=[].slice.call(document.querySelectorAll('.stile[data-sub]'));
+      var t=null;
+      for(var i=0;i<tiles.length;i++){if(tiles[i].textContent.indexOf('جاهز على الحشو')>=0){t=tiles[i];break;}}
+      if(t){t.click();setTimeout(function(){mark(findCard(q));},450);}
+      else{try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
+    },160);
+  }
+  links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.getAttribute('data-day-go'));});});
 })();
 </script>
 </body>
