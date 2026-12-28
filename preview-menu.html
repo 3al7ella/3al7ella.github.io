@@ -358,6 +358,10 @@ body{padding-bottom:calc(76px + var(--ctah,66px) + env(safe-area-inset-bottom,0p
 .dayduo-card{display:block;border-radius:18px;overflow:hidden;box-shadow:var(--sh);line-height:0;background:#fff}
 .dayduo-card img{width:100%;height:auto;display:block}
 .dayhit{outline:3px solid var(--yel);outline-offset:3px;border-radius:20px}
+/* بانر عرض اليوم — فلير واحد للعرضين (المكان اللي فوق البوسترين) */
+.dayflyer{margin:0 auto 12px;max-width:860px}
+.dayflyer-card{display:block;border-radius:20px;overflow:hidden;box-shadow:var(--sh);line-height:0;background:#fff;cursor:pointer}
+.dayflyer-card img{width:100%;height:auto;display:block}
 /* sheets */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(30,15,8,.5);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--cream);width:100%;max-width:560px;max-height:92vh;border-radius:26px 26px 0 0;display:flex;flex-direction:column;animation:up .25s ease}
@@ -1161,6 +1165,11 @@ body.menu-subview #vList>.search .clr{left:36px!important}
  <div class="ram-acts"><a class="ram-main" href="https://wa.me/201275165496?text=%D8%B1%D9%85%D8%B6%D8%A7%D9%86+%D8%AC%D8%A7%D9%86%D8%A7+%F0%9F%8C%99+%D8%B9%D8%A7%D9%8A%D8%B2+%D9%81%D9%8A+%D8%B1%D9%85%D8%B6%D8%A7%D9%86%3A+" target="_blank" rel="noopener">قولنا نفسك في إيه</a><a class="ram-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSc6sS3FyN3B_xhqH2ToYuVhhMxBb5PpKTXVJGzuOmbWt-TQ2Q/viewform" target="_blank" rel="noopener">اختار من القايمة</a></div>
 </section>
 </div>
+<section class="dayflyer" id="dayFlyer" aria-label="عرض النهاردة">
+ <a class="dayflyer-card" id="dayFlyerLink" href="#offers" aria-label="عرض النهاردة: كرنب مسلوق ٤ كيلو ٢٠٠ جنيه + ورق عنب ٤ أطباق ربع كيلو ١٩٠ جنيه — افتح العروض">
+  <img id="dayFlyerImg" src="assets/offers/day-combo.webp" alt="عرض النهاردة: كرنب مسلوق ٤ كيلو بـ٢٠٠ جنيه + ورق عنب مسلوق ٤ أطباق ربع كيلو بـ١٩٠ جنيه" width="1080" height="620" loading="eager" decoding="async" fetchpriority="high">
+ </a>
+</section>
 <section class="tf" id="tfStrip" aria-labelledby="tfTitle">
  <div class="dayduo" aria-label="عرض النهاردة">
   <a class="dayduo-card" href="#c-mah" data-day-go="كرنب" aria-label="عرض النهاردة: كرنب مسلوق ٤ كيلو بـ٢٠٠ جنيه — افتح قسم المحاشي">
@@ -6842,6 +6851,18 @@ if(VIEW==='cat')ensureProductSprite();
 })();
 </script>
 <script>
+/* بانر عرض اليوم (الفلير الواحد): الضغط يفتح العروض */
+(function(){
+  var a=document.getElementById('dayFlyerLink');
+  if(!a)return;
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var cta=document.getElementById('tfCta');
+    if(cta){try{cta.click();return;}catch(err){}}
+    var ts=document.getElementById('tfStrip');
+    if(ts){try{ts.scrollIntoView({behavior:'smooth',block:'start'});}catch(err){}}
+  });
+})();
 /* عرض النهاردة: كل بوستر يفتح قسم المحاشي وينزل على الصنف بتاعه */
 (function(){
   var links=document.querySelectorAll('[data-day-go]');
