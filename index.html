@@ -344,6 +344,14 @@ footer{text-align:center;color:var(--mute);font-weight:700;font-size:13px;paddin
 .nav .badge{position:absolute;top:-4px;left:calc(50% - 24px);background:var(--red);color:#fff;font-size:11px;font-weight:900;border-radius:20px;min-width:18px;padding:0 5px;line-height:18px;border:2px solid #4A2614}
 .nav .nwa{color:#7CE3A0}
 .nav .nmap{color:#FFC233}
+/* شريط «اطلب الآن» الثابت فوق الناف بار — بطلب حمدي (معاينة قبل النشر) */
+.ctabar{position:fixed;left:0;right:0;bottom:var(--navh,60px);z-index:40;padding:7px 10px 8px;background:linear-gradient(180deg,rgba(251,241,228,.98),#F6E5D0);border-top:1px solid #EBD3B6;box-shadow:0 -6px 16px rgba(74,38,20,.12);transition:transform .2s ease,opacity .2s ease}
+.ctabar.hide{transform:translateY(160%);opacity:0;pointer-events:none}
+.ctabar-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:16px;padding:12px 16px;font-family:inherit;font-weight:900;font-size:17px;color:#FFF7EC;background:linear-gradient(135deg,#E83904,#B3261A);box-shadow:0 6px 16px rgba(179,38,26,.30);cursor:pointer}
+.ctabar-btn:active{transform:translateY(1px)}
+.ctabar-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1}
+.ctabar-btn .ctan{background:var(--yel);color:#4A2614;border-radius:20px;min-width:22px;padding:0 6px;font-size:13px;line-height:21px;font-weight:900}
+body{padding-bottom:calc(76px + var(--ctah,66px) + env(safe-area-inset-bottom,0px))}
 /* sheets */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(30,15,8,.5);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--cream);width:100%;max-width:560px;max-height:92vh;border-radius:26px 26px 0 0;display:flex;flex-direction:column;animation:up .25s ease}
@@ -1408,6 +1416,14 @@ body.menu-subview #vList>.search .clr{left:36px!important}
  <a class="nwa" href="https://wa.me/201275165496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>واتساب</a>
  <a class="nmap" href="https://www.google.com/maps?cid=9591686363582871615" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>موقعنا</a>
 </nav>
+
+<div class="ctabar" id="ctaBar" aria-label="اطلب الآن">
+ <button type="button" class="ctabar-btn" id="ctaOrder">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+  <span>اطلب الآن</span>
+  <span class="ctan num" id="ctaN" hidden>0</span>
+ </button>
+</div>
 
 <div class="ov" id="sheet" hidden>
  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
@@ -6788,6 +6804,27 @@ if(VIEW==='cat')ensureProductSprite();
   var showFrom=new Date('2027-01-01T00:00:00+02:00');
   if(RAMADAN_ON&&new Date()>=showFrom){ b.hidden=false; b.style.display=''; }
   else { b.hidden=true; b.style.display='none'; }
+})();
+</script>
+<script>
+/* شريط «اطلب الآن» الثابت — معاينة قبل موافقة حمدي */
+(function(){
+  var bar=document.getElementById('ctaBar'),nav=document.querySelector('.nav'),btn=document.getElementById('ctaOrder'),sh=document.getElementById('sheet'),badge=document.getElementById('ctaN');
+  if(!bar||!nav||!btn||!sh)return;
+  function fit(){var nh=nav.offsetHeight||60,bh=bar.offsetHeight||64;document.documentElement.style.setProperty('--navh',nh+'px');document.documentElement.style.setProperty('--ctah',(bh+10)+'px');}
+  fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
+  function syncOpen(){bar.classList.toggle('hide',!sh.hidden);}
+  try{new MutationObserver(syncOpen).observe(sh,{attributes:true,attributeFilter:['hidden']});}catch(e){}
+  syncOpen();
+  function count(){var n=0;try{Object.keys(cart||{}).forEach(function(k){n+=(+cart[k]||0);});}catch(e){}if(badge){badge.textContent=n;badge.hidden=!n;}return n;}
+  count();setInterval(count,900);
+  btn.addEventListener('click',function(){
+    var has=false;try{has=Object.keys(cart||{}).length>0;}catch(e){}
+    if(has){try{openSheet();return;}catch(e){}}
+    try{goHome();}catch(e){}
+    var c=document.getElementById('cats');
+    if(c){setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'start'});},80);}
+  });
 })();
 </script>
 </body>
