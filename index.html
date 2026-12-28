@@ -352,12 +352,16 @@ footer{text-align:center;color:var(--mute);font-weight:700;font-size:13px;paddin
 .ctabar-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1}
 .ctabar-btn .ctan{background:var(--yel);color:#4A2614;border-radius:20px;min-width:22px;padding:0 6px;font-size:13px;line-height:21px;font-weight:900}
 body{padding-bottom:calc(76px + var(--ctah,66px) + env(safe-area-inset-bottom,0px))}
-/* عرض النهاردة: بوسرين جنب بعض على الديسكتوب وتحت بعض على الموبايل */
-.dayduo{display:grid;gap:10px;margin:0 auto 12px;max-width:860px}
-@media(min-width:760px){.dayduo{grid-template-columns:1fr 1fr;gap:14px}}
-.dayduo-card{display:block;border-radius:18px;overflow:hidden;box-shadow:var(--sh);line-height:0;background:#fff}
-.dayduo-card img{width:100%;height:auto;display:block}
-.dayhit{outline:3px solid var(--yel);outline-offset:3px;border-radius:20px}
+/* كارتين طلب صغيرين تحت فلير عرض اليوم */
+.dayorders{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 auto 14px;max-width:860px}
+.dayord{background:#fff;border:1px solid #F0DCC2;border-radius:16px;padding:9px;display:flex;flex-direction:column;gap:7px;box-shadow:0 4px 14px rgba(90,40,15,.10)}
+.dayord-top{display:flex;align-items:center;gap:7px;min-height:46px}
+.dayord-top img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#FBF1E4}
+.dayord-n{font-weight:900;font-size:13px;line-height:1.25}
+.dayord-p{color:var(--red);font-weight:900;font-size:16px;line-height:1.1;margin-top:2px}
+.dayord .step-wrap,.dayord .step{width:100%}
+.dayord .step button.add{width:100%;border-radius:12px;padding:9px 6px;font-size:13px;font-weight:900;white-space:nowrap}
+.dayord .step{justify-content:center;gap:6px}
 /* بانر عرض اليوم — فلير واحد للعرضين (المكان اللي فوق البوسترين) */
 .dayflyer{margin:0 auto 12px;max-width:860px}
 .dayflyer-card{display:block;border-radius:20px;overflow:hidden;box-shadow:var(--sh);line-height:0;background:#fff;cursor:pointer}
@@ -1170,16 +1174,9 @@ body.menu-subview #vList>.search .clr{left:36px!important}
   <img id="dayFlyerImg" src="assets/offers/day-combo.webp" alt="عرض النهاردة: كرنب مسلوق ٤ كيلو بـ٢٠٠ جنيه + ورق عنب مسلوق ٤ أطباق ربع كيلو بـ١٩٠ جنيه" width="1080" height="620" loading="eager" decoding="async" fetchpriority="high">
  </a>
 </section>
+<section class="dayorders" id="dayOrders" aria-label="اطلب عرض النهاردة"></section>
 <section class="tf" id="tfStrip" aria-labelledby="tfTitle">
- <div class="dayduo" aria-label="عرض النهاردة">
-  <a class="dayduo-card" href="#c-mah" data-day-go="كرنب" aria-label="عرض النهاردة: كرنب مسلوق ٤ كيلو بـ٢٠٠ جنيه — افتح قسم المحاشي">
-   <img src="assets/offers/day-karanb-200.webp" alt="عرض النهاردة: كرنب مسلوق ٤ كيلو بـ٢٠٠ جنيه" width="760" height="950" loading="eager" decoding="async" fetchpriority="high">
-  </a>
-  <a class="dayduo-card" href="#c-mah" data-day-go="ورق عنب" aria-label="عرض النهاردة: ورق عنب مسلوق ٤ أطباق ربع كيلو بـ١٩٠ جنيه — افتح قسم المحاشي">
-   <img src="assets/offers/day-waraq-190.webp" alt="عرض النهاردة: ورق عنب مسلوق ٤ أطباق ربع كيلو بـ١٩٠ جنيه" width="760" height="950" loading="eager" decoding="async">
-  </a>
- </div>
- <div class="tf-head">
+  <div class="tf-head">
   <h2 class="tf-title" id="tfTitle">عروض ع الحلة</h2>
   <p class="tf-intro">كل الفلايرات في زرار واحد — افتحهم واسحب بينهم</p>
  </div>
@@ -6863,33 +6860,31 @@ if(VIEW==='cat')ensureProductSprite();
     if(ts){try{ts.scrollIntoView({behavior:'smooth',block:'start'});}catch(err){}}
   });
 })();
-/* عرض النهاردة: كل بوستر يفتح قسم المحاشي وينزل على الصنف بتاعه */
+/* كارتين طلب تحت فلير عرض اليوم: كرنب ٤ كيلو ٢٠٠ · ورق عنب ٤ أطباق ١٩٠ */
 (function(){
-  var links=document.querySelectorAll('[data-day-go]');
-  if(!links.length)return;
-  function findCard(q){
-    var cards=[].slice.call(document.querySelectorAll('#list .mrow, #list .fit, #list article, #list .mrow2'));
-    for(var i=0;i<cards.length;i++){if(cards[i].textContent.indexOf(q)>=0)return cards[i];}
-    return null;
+  var BOX=document.getElementById('dayOrders');
+  if(!BOX)return;
+  var DAY=[
+    {id:'p311',name:'كرنب مسلوق ٤ كيلو',price:200,img:'f-cabbage.webp'},
+    {id:'p356',name:'ورق عنب مسلوق ٤ أطباق ربع كيلو',price:190,img:'f-grapepack.webp'}
+  ];
+  function reg(){
+    if(typeof byId==='undefined')return;
+    DAY.forEach(function(o){
+      byId[o.id]={id:o.id,name:o.name,price:o.price,unit:'عرض',section:'عروض التخزين',img:o.img,desc:'عرض النهاردة',before:0,isOffer:true};
+    });
   }
-  function mark(hit){
-    if(!hit){try{scrollTo({top:0,behavior:'smooth'});}catch(e){}return;}
-    try{hit.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
-    hit.classList.add('dayhit');setTimeout(function(){hit.classList.remove('dayhit');},1800);
+  function paint(){
+    if(typeof stepHTML!=='function')return;
+    BOX.innerHTML=DAY.map(function(o){
+      return '<article class="dayord"><div class="dayord-top"><img src="'+o.img+'" alt="'+o.name+'" width="44" height="44" loading="lazy" decoding="async">'
+        +'<div><div class="dayord-n">'+o.name+'</div><div class="dayord-p num">'+o.price+' ج</div></div></div>'
+        +stepHTML(o.id)+'</article>';
+    }).join('');
   }
-  function go(q){
-    try{openCat('mah');}catch(e){location.hash='#c-mah';return;}
-    setTimeout(function(){
-      var hit=findCard(q);
-      if(hit){mark(hit);return;}
-      var tiles=[].slice.call(document.querySelectorAll('.stile[data-sub]'));
-      var t=null;
-      for(var i=0;i<tiles.length;i++){if(tiles[i].textContent.indexOf('جاهز على الحشو')>=0){t=tiles[i];break;}}
-      if(t){t.click();setTimeout(function(){mark(findCard(q));},450);}
-      else{try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
-    },160);
-  }
-  links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.getAttribute('data-day-go'));});});
+  reg();paint();
+  if(typeof window.build==='function'){var _b=window.build;window.build=function(r){_b(r);reg();paint();};}
+  if(typeof window.refresh==='function'){var _r=window.refresh;window.refresh=function(){_r();paint();};}
 })();
 </script>
 </body>
