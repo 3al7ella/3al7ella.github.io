@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b94425"><title>ع الحلة | كالندر الأوردرات</title>
+<style>
+:root{--orange:#d85a2a;--red:#a93622;--cream:#fff8ed;--ink:#292522;--muted:#77716b;--line:#eee2d5;--navy:#23344d;--green:#237548;--amber:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3ed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--orange);color:#fff;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.top{background:linear-gradient(120deg,var(--red),var(--orange));color:#fff;padding:18px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:25px;font-weight:900}
+.sub{opacity:.88;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:#fff;color:var(--red);border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center;padding:9px 13px;border-radius:12px;font-weight:700;font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+.notice{padding:10px 12px;border-radius:10px;background:#fff3df;color:#704b16;margin:10px 0;font-size:13px}
+.auth{max-width:440px;margin:8vh auto}
+.auth h2{margin-top:0}
+.field{display:grid;gap:6px;margin:10px 0}
+.field label{font-size:13px;color:var(--muted)}
+input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit}
+
+/* شريط الشهر */
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.monthnav{width:42px;height:42px;padding:0;background:#fff;color:var(--navy);border:1px solid var(--line);font-size:22px;line-height:1;border-radius:12px;flex:0 0 auto}
+.monthlabel{font-size:19px;font-weight:900;text-align:center;flex:1}
+.monthsub{text-align:center;font-size:12px;color:var(--muted);margin-top:2px}
+.monthsel{max-width:190px;margin:10px auto 0;display:block;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.metric{padding:11px 9px;background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center;min-width:0}
+.metric small{color:var(--muted);font-size:11px;display:block}
+.metric strong{display:block;font-size:17px;margin-top:6px;font-weight:900}
+.metric.sales strong{color:var(--navy)}
+.metric.due strong{color:var(--amber)}
+
+/* الشبكة */
+.weekdays,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.weekdays{margin-bottom:5px}
+.weekdays span{text-align:center;font-size:10px;color:var(--muted);font-weight:700}
+.cal button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:0;color:var(--ink);min-height:70px;justify-content:flex-start;font-weight:400;overflow:hidden}
+.cal button.pad{background:transparent;border:0;pointer-events:none}
+.cal .dnum{font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.15}
+.cal .dc{font-size:10px;color:#c9c0b5;font-weight:800;line-height:1.2;white-space:nowrap}
+.cal .chip{font-size:10.5px;color:#fff;background:var(--navy);font-weight:800;line-height:1.3;border-radius:6px;padding:0 4px;white-space:nowrap;margin-top:2px}
+.cal .dt{font-size:10px;color:var(--orange);font-weight:800;line-height:1.2;white-space:nowrap;margin-top:3px}
+.cal button.empty{background:#fcfaf7}
+.cal button.empty .dnum{color:#b9b1a7}
+.cal button.has{border-color:#f0d9c6;background:#fffdfa}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--navy)}
+.cal button.sel{background:var(--cream);border-color:var(--orange);box-shadow:inset 0 0 0 2px var(--orange)}
+.legend{margin-top:9px;font-size:11px;color:var(--muted);text-align:center;line-height:1.7}
+.legend b{color:#fff;background:var(--navy);border-radius:6px;padding:1px 5px;font-weight:800}
+.legend i{color:var(--orange);font-style:normal;font-weight:800}
+
+/* يوم مفتوح */
+.dayhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dayhead b{font-size:16px}
+.olist{display:grid;gap:8px;margin-top:11px}
+.ocard{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff}
+.ocard.cancel{background:#fbf7f4;border-style:dashed;opacity:.85}
+.orow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.orow .nm{font-weight:800;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.orow .amt{font-weight:900;color:var(--navy);white-space:nowrap;font-size:14px}
+.ometa{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#f4efe7;color:#6b5b46;font-weight:700}
+.pill{font-size:11px;padding:3px 8px;border-radius:999px;font-weight:800}
+.pill.ok{background:#e8f3ec;color:var(--green)}
+.pill.part{background:#fdf2dc;color:var(--amber)}
+.pill.no{background:#fbe9e6;color:#b33a28}
+.pill.cancel{background:#efe9e3;color:#7c6a58}
+.oitems{margin-top:7px;font-size:12px;color:#5c554e;line-height:1.65}
+.oitems span{display:inline-block;margin-left:10px}
+.empty-day{color:var(--muted);font-size:13px;padding:14px 0;text-align:center}
+@media(min-width:760px){
+ .cal .dnum{font-size:12px}
+ .cal .chip{font-size:13px;padding:1px 7px}
+ .cal .dt{font-size:13px;margin-top:5px}
+ .cal button{min-height:82px;padding:7px 4px 8px}
+ .weekdays span{font-size:11px}
+}
+@media(max-width:650px){
+ .wrap{padding:10px}
+ .top{padding:16px;border-radius:16px}
+ .brand{font-size:22px}
+ .monthlabel{font-size:17px}
+ .metric strong{font-size:15px}
+ .metric small{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div><div class="brand">ع الحلة</div><div class="sub">كالندر الأوردرات — عرض فقط</div></div>
+ <div class="actions"><a class="ghost" href="accounts.html">الحسابات</a></div>
+</header>
+
+<section id="auth" class="panel auth hidden">
+ <h2>تسجيل الدخول</h2>
+ <p class="muted">الكالندر بيفتح بجلسة موقع الحسابات. سجّل دخولك بالبريد وكلمة المرور.</p>
+ <div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com"></div>
+ <div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+ <div class="actions"><button id="login">دخول</button></div>
+ <div id="authmsg" class="notice hidden"></div>
+</section>
+
+<main id="app" class="hidden">
+ <div class="panel">
+  <div class="monthbar">
+   <button class="monthnav" id="prevMonth" type="button" aria-label="الشهر السابق">›</button>
+   <div style="flex:1;min-width:0">
+    <div class="monthlabel" id="monthLabel">—</div>
+    <div class="monthsub" id="monthSub"></div>
+   </div>
+   <button class="monthnav" id="nextMonth" type="button" aria-label="الشهر التالي">‹</button>
+  </div>
+  <select class="monthsel" id="monthSel" aria-label="اختار الشهر"></select>
+  <div class="metrics">
+   <div class="metric"><small>أوردرات الشهر</small><strong id="mCount">٠</strong></div>
+   <div class="metric sales"><small>إجمالي الشهر</small><strong id="mTotal">٠ ج</strong></div>
+   <div class="metric due"><small>لسه متبقي</small><strong id="mDue">٠ ج</strong></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="weekdays" id="weekdays"></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend">الكحلي = <b>عدد الأوردرات</b> · البرتقالي = <i>إجمالي اليوم بالجنيه</i><br>دوس على أي يوم تشوف أوردراته</div>
+ </div>
+
+ <div class="panel hidden" id="dayPanel"></div>
+</main>
+
+<div id="msg" class="notice hidden"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL="https://jijwwqgukheviejogfdy.supabase.co";
+const SB_KEY="sb_publishable_MhOgUwlO03I2GrVH1TLWjg_3SMic1oW";
+const FN=SB_URL+"/functions/v1/alhella-import";
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,storageKey:"alhella-accounts-auth"}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>(Number(n)||0).toLocaleString("ar-EG",{maximumFractionDigits:2})+" ج";
+const num=n=>(Number(n)||0).toLocaleString("ar-EG",{maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+
+let orders=[],month=today().slice(0,7),selected=null,loading=false;
+
+async function api(payload){
+ const {data:{session:s}}=await sb.auth.getSession();
+ if(!s)throw Error("سجّل الدخول أولًا");
+ const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.access_token,"apikey":SB_KEY},body:JSON.stringify(payload)});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(j.error||j.message||("تعذر تحميل الأوردرات — خطأ "+r.status));
+ return j;
+}
+
+/* نفس قواعد صفحة الحسابات */
+function isCancelled(x){const s=String(x.status||x.orderStatus||"").trim().toLowerCase();return ["cancelled","canceled","ملغي","الغاء","إلغاء"].includes(s)}
+function isDelivered(x){const s=String(x.status||x.orderStatus||"").trim().toLowerCase();if(["delivered","completed","done","تم التوصيل","تم التسليم","مكتمل","تم"].includes(s))return true;const note=String(x.note||x.notes||x.details||"").normalize("NFD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").toLowerCase();return /(وصله|وصلها|وصلهم|تم التوصيل|تم التسليم|اتسلم|استلم العميل|استلمها العميل|وصل للعميل)/.test(note)}
+function statusLabel(x){if(isCancelled(x))return "ملغي";if(isDelivered(x))return "تم التوصيل";const s=String(x.status||x.orderStatus||"").trim().toLowerCase();if(["ready","جاهز","جاهزة"].includes(s))return "جاهز";if(["preparing","processing","in_progress","تجهيز","قيد التجهيز","جاري التجهيز"].includes(s))return "تحت التجهيز";return "جديد"}
+function deliveryModeOf(x){const mode=String(x.deliveryMode||x.fulfillment||"").trim().toLowerCase();if(["pickup","self_pickup","استلام","استلام من المطبخ","بدون توصيل"].includes(mode))return "pickup";if(["delivery","courier","توصيل","توصيل مجاني","مجاني (أوردر من الموقع)","free_delivery"].includes(mode))return "delivery";const note=[x.deliveryNote,x.details,x.note,x.notes].filter(Boolean).join(" ");if(/العميل\s*(?:هينزل|سينزل|نازل)\s*يستلم|هيستلم\s*(?:بنفسه|من\s*المطبخ)|بدون\s*توصيل|من\s*غير\s*توصيل|مش\s*محتاج\s*توصيل/.test(note))return "pickup";const fee=x.delivery;if(fee!==undefined&&fee!==null&&String(fee).trim()!==""&&Number(fee)>0)return "delivery";if(/شامل التوصيل|بالتوصيل|قيمة التوصيل|التوصيل غير مفصل|التوصيل غير مفصلة/.test(note))return "delivery";return "unknown"}
+function deliveryAreaOf(x){const area=String(x.deliveryArea||"").trim().toLowerCase();if(["outside","خارج الورديان"].includes(area))return "outside";if(["wardian","inside","داخل الورديان","الورديان"].includes(area))return "wardian";const a=String(x.address||"");if(/خارج\s*الورديان/.test(a))return "outside";if(/داخل\s*الورديان/.test(a)||a.includes("الورديان"))return "wardian";const text=[x.deliveryNote,x.details,x.note,x.notes].filter(Boolean).join(" ");if(/خارج\s*الورديان/.test(text))return "outside";if(/داخل\s*الورديان/.test(text))return "wardian";return "unknown"}
+function areaLabel(x){if(deliveryModeOf(x)==="pickup")return "استلام من المطبخ";const a=deliveryAreaOf(x);return a==="wardian"?"داخل الورديان":a==="outside"?"خارج الورديان":"منطقة غير محددة"}
+function collectedOf(x){const total=Math.max(0,Number(x.total)||0);const pa=(x.paidAmount!==undefined&&x.paidAmount!==null&&String(x.paidAmount).trim()!=="")?Number(x.paidAmount):null;if(pa!==null&&Number.isFinite(pa))return Math.min(total,Math.max(0,pa));return x.paid===true?total:0}
+function itemsText(x){const its=Array.isArray(x.items)?x.items:[];if(!its.length)return '<span class="muted">أصناف غير مسجلة</span>';return its.map(l=>'<span>'+esc(l.name||"صنف")+' × '+num(l.qty)+' '+esc(l.unit||"")+'</span>').join("")}
+
+function orderDate(x){return String(x.date||x.delivery_date||x.deliveryDate||"").slice(0,10)}
+function dayMap(){const m=new Map();orders.forEach(o=>{const d=orderDate(o);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const a=m.get(d)||{n:0,total:0,collected:0,all:[]};a.all.push(o);if(!isCancelled(o)){a.n++;a.total+=Number(o.total)||0;a.collected+=collectedOf(o)}m.set(d,a)});return m}
+
+function monthKeys(){const s=new Set(orders.map(o=>orderDate(o).slice(0,7)).filter(m=>/^\d{4}-\d{2}$/.test(m)));s.add(today().slice(0,7));s.add(month);return [...s].sort().reverse()}
+function monthName(m){const [y,mm]=m.split("-").map(Number);return new Date(y,mm-1,1).toLocaleDateString("ar-EG",{month:"long",year:"numeric"})}
+function dateName(d){const x=new Date(d+"T12:00:00");return x.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})}
+
+function render(){
+ const [y,mm]=month.split("-").map(Number);
+ const days=new Date(y,mm,0).getDate();
+ const map=dayMap();
+ const first=new Date(y,mm-1,1);
+ const offset=(first.getDay()+1)%7;
+ $("monthLabel").textContent=monthName(month);
+ const sel=$("monthSel");
+ sel.innerHTML=monthKeys().map(k=>'<option value="'+esc(k)+'"'+(k===month?" selected":"")+'>'+esc(monthName(k))+'</option>').join("");
+
+ let n=0,total=0,collected=0;
+ for(let d=1;d<=days;d++){const s=map.get(month+"-"+pad(d));if(s){n+=s.n;total+=s.total;collected+=s.collected}}
+ $("mCount").textContent=num(n);
+ $("mTotal").textContent=money(total);
+ $("mDue").textContent=money(Math.max(0,total-collected));
+ $("monthSub").textContent=n?("منها محصل "+money(collected)):"مفيش أوردرات مسجلة في الشهر ده";
+
+ const wd=["سبت","أحد","اثن","ثلا","أرب","خمي","جمع"];
+ $("weekdays").innerHTML=wd.map(w=>'<span>'+w+'</span>').join("");
+
+ let html="";
+ for(let i=0;i<offset;i++)html+='<button class="pad" type="button" tabindex="-1"></button>';
+ const t=today();
+ for(let d=1;d<=days;d++){
+  const date=month+"-"+pad(d), s=map.get(date);
+  const cls=["day",s&&s.n?"has":"empty",date===t?"today":"",date===selected?"sel":""].join(" ").trim();
+  html+='<button type="button" class="'+cls+'" data-date="'+date+'">'+
+   '<span class="dnum">'+num(d)+'</span>'+
+   (s&&s.n?'<span class="chip">'+num(s.n)+'</span><span class="dt">'+num(s.total)+'</span>':'<span class="dc">—</span>')+
+  '</button>';
+ }
+ $("cal").innerHTML=html;
+ $("cal").querySelectorAll("button[data-date]").forEach(b=>b.onclick=()=>{selected=b.dataset.date;render();renderDay();const p=$("dayPanel");if(p&&!p.classList.contains("hidden"))p.scrollIntoView({behavior:"smooth",block:"start"})});
+ renderDay();
+}
+
+function renderDay(){
+ const p=$("dayPanel");
+ if(!selected){p.classList.add("hidden");p.innerHTML="";return}
+ const rows=orders.filter(o=>orderDate(o)===selected).sort((a,b)=>(isCancelled(a)?1:0)-(isCancelled(b)?1:0)||String(a.customer||"").localeCompare(String(b.customer||""),"ar"));
+ const live=rows.filter(o=>!isCancelled(o));
+ const total=live.reduce((s,o)=>s+(Number(o.total)||0),0);
+ const collected=live.reduce((s,o)=>s+collectedOf(o),0);
+ p.classList.remove("hidden");
+ p.innerHTML='<div class="dayhead"><div><b>'+esc(dateName(selected))+'</b><div class="muted">'+(rows.length?(num(live.length)+' أوردر · '+money(total)+(collected<total?' · محصل '+money(collected)+' · متبقي '+money(total-collected):'')):'مفيش أوردرات')+'</div></div><button class="ghost" type="button" id="closeDay">إغلاق</button></div>'+
+  '<div class="olist">'+(rows.length?rows.map(o=>{
+    const c=isCancelled(o), tot=Math.max(0,Number(o.total)||0), col=collectedOf(o), due=Math.max(0,tot-col);
+    const pill=c?'<span class="pill cancel">ملغي</span>':due<=0?'<span class="pill ok">محصل</span>':col>0?'<span class="pill part">متبقي '+money(due)+'</span>':'<span class="pill no">غير محصل</span>';
+    return '<div class="ocard'+(c?" cancel":"")+'">'+
+      '<div class="orow"><span class="nm">'+esc(o.customer||"عميل")+'</span><span class="amt">'+money(tot)+'</span></div>'+
+      '<div class="ometa"><span class="tag">'+esc(areaLabel(o))+'</span>'+pill+'<span class="tag">'+esc(statusLabel(o))+'</span></div>'+
+      '<div class="oitems">'+itemsText(o)+'</div>'+
+    '</div>'}).join(""):'<div class="empty-day">مفيش أوردرات في اليوم ده</div>')+'</div>';
+ const cb=$("closeDay");if(cb)cb.onclick=()=>{selected=null;render()};
+}
+
+async function load(){
+ if(loading)return;loading=true;
+ try{
+  const j=await api({action:"list"});
+  orders=(j.records||[]).filter(r=>r.collection==="orders").map(r=>r.data||{});
+  render();
+ }catch(e){$("msg").textContent=e.message;$("msg").classList.remove("hidden")}
+ loading=false;
+}
+
+function showApp(s){$("auth").classList.add("hidden");$("app").classList.remove("hidden");load()}
+function showAuth(){$("app").classList.add("hidden");$("auth").classList.remove("hidden")}
+
+$("prevMonth").onclick=()=>{const [y,m]=month.split("-").map(Number);const d=new Date(y,m-2,1);month=d.getFullYear()+"-"+pad(d.getMonth()+1);selected=null;render()};
+$("nextMonth").onclick=()=>{const [y,m]=month.split("-").map(Number);const d=new Date(y,m,1);month=d.getFullYear()+"-"+pad(d.getMonth()+1);selected=null;render()};
+$("monthSel").onchange=e=>{month=e.target.value;selected=null;render()};
+
+$("login").onclick=async()=>{
+ const btn=$("login"),email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){$("authmsg").textContent="اكتب البريد وكلمة المرور";$("authmsg").classList.remove("hidden");return}
+ btn.disabled=true;btn.textContent="جارٍ التحقق...";
+ try{const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;showApp(data.session)}
+ catch(e){$("authmsg").textContent=/invalid login credentials/i.test(String(e.message))?"البريد الإلكتروني أو كلمة المرور غير صحيحة.":e.message;$("authmsg").classList.remove("hidden")}
+ finally{btn.disabled=false;btn.textContent="دخول"}
+};
+(async()=>{
+ const {data:{session}}=await sb.auth.getSession();
+ if(session)showApp(session);else showAuth();
+})();
+</script>
+</body>
+</html>
