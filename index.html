@@ -6924,5 +6924,109 @@ if(VIEW==='cat')ensureProductSprite();
   });
 })();
 </script>
+<style id="pmCss">
+/* ===== كروت أقسام المنيو (شكل بوسترات المحاشي/المتبلات المعتمدة) — مقفولة by default ===== */
+#cats.pmList{display:flex!important;flex-direction:column;gap:26px;padding:10px 0 0;grid-template-columns:none!important}
+#cats.pmList .pmSec{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pmCard{background:#FFF6E6;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(90,40,15,.14);position:relative;display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s ease,transform .12s ease}
+.pmCard.pmHasPh{aspect-ratio:4/5}
+.pmCard:active{transform:scale(.995)}
+.pmCard:focus-visible{outline:3px solid var(--pm);outline-offset:3px}
+.pmBand{background:var(--pm);padding:12px 16px 11px;position:relative;flex:none}
+.pmTx{text-align:right;padding:0 64px 0 16px}
+.pmTx b{display:block;color:#fff;font-size:26px;font-weight:900;line-height:1.1;letter-spacing:0}
+.pmTx span{display:block;color:#ffffffdb;font-size:12.5px;font-weight:800;margin-top:6px}
+.pmLogo{position:absolute;top:11px;right:13px;width:50px;height:50px;border-radius:50%;background:#fff;padding:4px;object-fit:contain;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.pmPh{margin:12px 7.5% 0;flex:1;min-height:0;display:flex}
+.pmPh img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;background:#efe6d5}
+.pmBody{padding:12px 16px 14px;text-align:center;flex:none}
+.pmHead{margin:0;color:#3B1B0B;font-weight:900;font-size:24px;line-height:1.2}
+.pmLine{margin:5px 0 0;color:var(--pm);font-weight:900;font-size:15.5px;line-height:1.5}
+.pmFoot{margin:8px 0 0;color:#C77A2A;font-weight:800;font-size:12.5px;line-height:1.5}
+.pmFoot b{color:#8A4B2A;font-weight:900}
+.pmCard.pmNoPh .pmBody{padding:18px 16px 20px}
+.pmMore{margin:9px 0 0;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--pm);font-weight:900;font-size:13.5px;line-height:1.4}
+.pmMore svg{width:16px;height:16px;display:block;transition:transform .18s ease}
+.pmSec.pmOpen .pmMore svg{transform:rotate(180deg)}
+.pmSec.pmOpen .pmCard{box-shadow:0 10px 26px rgba(90,40,15,.2)}
+.pmItems{padding-top:2px}
+#cats.pmList .pmItems[hidden]{display:none!important}
+</style>
+<script>
+/* كارت القسم مقفول by default — تدوس عليه يتفتح ويبان جواه اصناف القسم، وتدوس تاني يتقفل.
+   قسم واحد بس مفتوح في نفس الوقت، ومفيش قسم بيفتح لوحده. شغال باللمس على الموبايل وبالكيبورد. */
+(function(){
+  var LINE={meat:'ضاني · ريش · إنتركوت · مفروم · سجق · كبدة · كوارع',sweets:'كحك · بسكوت · قرص · غريبة · بيتي فور · كيك',veg:'خضار متنضف · تجهيزات المطبخ · جاهز للطبخ',prep:'شيش طاوة · بانيه · استربس · سجق · شاورما',mah:'محشي · ورق عنب · كرنب · كوسة · باذنجان · ممبار',meal:'وجبات بيتي · طواجن · صواني · رز معمر',tray:'بشاميل · نجرسكو · رقاق · جلاش',fruit:'فاكهة فريش · عصير ع الحلة'};
+  var COLOR={meat:'#7A1F1A',sweets:'#C0891B',veg:'#3E9B3A',prep:'#F26522',mah:'#B31217',meal:'#9E1016',tray:'#8A4B2A',fruit:'#26784B'};
+  function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function cardHTML(c){
+    var col=COLOR[c.key]||'#B31217';
+    var src=c.img||'';
+    var noPh=!src;
+    var ph=noPh?'':'<div class="pmPh"><img src="'+esc2(src)+'" alt="'+esc2(c.title)+'" width="900" height="1125" loading="eager" decoding="async" fetchpriority="high"></div>';
+    return '<article class="pmCard '+(noPh?'pmNoPh':'pmHasPh')+'" style="--pm:'+col+'" role="button" tabindex="0" aria-expanded="false" aria-controls="pmi-'+esc2(c.key)+'">'
+      +'<div class="pmBand"><img class="pmLogo" src="icon-512.webp" alt="" width="50" height="50" loading="lazy" decoding="async">'
+      +'<div class="pmTx"><b>'+esc2(c.title)+'</b><span>ع الحلة · أكل بيتي · إسكندرية</span></div></div>'
+      +ph
+      +'<div class="pmBody"><p class="pmHead">قسم '+esc2(c.title)+'</p>'
+      +'<p class="pmLine">'+esc2(LINE[c.key]||c.s1||'')+'</p>'
+      +'<p class="pmFoot">المنيو والطلب من الموقع · <b>3al7ella.github.io</b></p>'
+      +'<p class="pmMore"><span class="pmMoreTx">اصناف القسم</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></p></div>'
+      +'</article>';
+  }
+  var CACHE={};
+  function itemsHTML(key){
+    if(CACHE[key]!==undefined)return CACHE[key];
+    var c=null;try{c=catsLive().filter(function(x){return x.key===key})[0]}catch(e){}
+    var out='';
+    if(c){var seen={};(c.groups||[]).forEach(function(g){try{groupItems(g).forEach(function(p){if(!seen[p.id]){seen[p.id]=1;try{out+=itemHTML(p)}catch(e){}}})}catch(e){}})}
+    CACHE[key]=out;return out;
+  }
+  window.renderCats=function(){
+    var host=document.getElementById('cats');if(!host)return;
+    host.className='cats pmList';
+    host.innerHTML=catsLive().map(function(c){
+      return '<section class="pmSec" id="pm-'+esc2(c.key)+'">'+cardHTML(c)+'<div class="list pmItems" id="pmi-'+esc2(c.key)+'" hidden></div></section>';
+    }).join('');
+    var q=document.getElementById('quickCats');
+    if(q)q.innerHTML=QUICK_CATS.map(function(c){return '<button type="button" class="quick-cat" data-cat="'+c.key+'" data-sub="'+(c.sub===undefined?'':c.sub)+'" data-offer="'+(c.offer||'')+'" aria-label="'+c.title+'"><span>'+(c.icon||'🧺')+'</span><span>'+c.title+'</span></button>'}).join('');
+  };
+  function pmSet(sec,open){
+    var card=sec.querySelector('.pmCard'),items=sec.querySelector('.pmItems'),key=sec.id.replace(/^pm-/,'');
+    sec.classList.toggle('pmOpen',!!open);
+    if(card)card.setAttribute('aria-expanded',open?'true':'false');
+    if(items){if(open&&!items.innerHTML)items.innerHTML=itemsHTML(key);items.hidden=!open}
+    var t=card&&card.querySelector('.pmMoreTx');
+    if(t)t.textContent=open?'اقفل الاصناف':'اصناف القسم';
+  }
+  window.pmRefreshOpen=function(){
+    var sec=document.querySelector('#cats.pmList .pmSec.pmOpen');if(!sec)return;
+    var items=sec.querySelector('.pmItems');if(!items||items.hidden)return;
+    items.innerHTML=itemsHTML(sec.id.replace(/^pm-/,''));
+  };
+  var _rf=window.refresh;
+  if(typeof _rf==='function')window.refresh=function(){_rf();try{if(VIEW==='home')window.pmRefreshOpen()}catch(e){}};
+  document.addEventListener('click',function(e){
+    var card=e.target.closest?e.target.closest('#cats.pmList .pmCard'):null;
+    if(!card)return;
+    var sec=card.parentNode;if(!sec||!sec.classList||!sec.classList.contains('pmSec'))return;
+    e.preventDefault();
+    var open=!sec.classList.contains('pmOpen');
+    Array.prototype.forEach.call(document.querySelectorAll('#cats.pmList .pmSec.pmOpen'),function(s){if(s!==sec)pmSet(s,false)});
+    pmSet(sec,open);
+    if(open){
+      try{var c=catsLive().filter(function(x){return 'pm-'+x.key===sec.id})[0];if(c)T('open_category',{category:c.title})}catch(err){}
+      var nav=document.querySelector('.nav'),nh=nav?nav.offsetHeight:62;
+      try{window.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-nh-8),behavior:'smooth'})}catch(err){}
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
+    var card=e.target.closest?e.target.closest('#cats.pmList .pmCard'):null;
+    if(!card)return;
+    e.preventDefault();card.click();
+  });
+})();
+</script>
 </body>
  </html>
