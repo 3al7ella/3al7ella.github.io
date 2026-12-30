@@ -7027,6 +7027,7 @@ if(VIEW==='cat')ensureProductSprite();
     }).join('');
     var q=document.getElementById('quickCats');
     if(q)q.innerHTML=QUICK_CATS.map(function(c){return '<button type="button" class="quick-cat" data-cat="'+c.key+'" data-sub="'+(c.sub===undefined?'':c.sub)+'" data-offer="'+(c.offer||'')+'" aria-label="'+c.title+'"><span>'+(c.icon||'🧺')+'</span><span>'+c.title+'</span></button>'}).join('');
+    try{window.pmOpenFromHash()}catch(e){}
   };
   function pmSet(sec,open){
     var card=sec.querySelector('.pmCard'),items=sec.querySelector('.pmItems'),key=sec.id.replace(/^pm-/,'');
@@ -7041,6 +7042,43 @@ if(VIEW==='cat')ensureProductSprite();
     var items=sec.querySelector('.pmItems');if(!items||items.hidden)return;
     items.innerHTML=itemsHTML(sec.id.replace(/^pm-/,''));
   };
+  /* ===== لينك لكل قسم: #lahma · #mahshi · #maqour … ===== */
+  var KEY2SLUG={meat:'lahma',sweets:'helwiyat',veg:'khodar',prep:'masnaat',mah:'mahshi',qawer:'maqour',meal:'wagabat',tray:'sawani',fruit:'fakha'};
+  var SLUG2KEY={};
+  Object.keys(KEY2SLUG).forEach(function(k){SLUG2KEY[KEY2SLUG[k]]=k;SLUG2KEY[k]=k});
+  ['lohom','lahma-baladi'].forEach(function(a){SLUG2KEY[a]='meat'});
+  ['halawiyat','helw'].forEach(function(a){SLUG2KEY[a]='sweets'});
+  ['khodar-prepared'].forEach(function(a){SLUG2KEY[a]='veg'});
+  ['masnaat-farakh'].forEach(function(a){SLUG2KEY[a]='prep'});
+  ['mahshi-mashkal'].forEach(function(a){SLUG2KEY[a]='mah'});
+  ['maqour-khodar'].forEach(function(a){SLUG2KEY[a]='qawer'});
+  ['waghbat'].forEach(function(a){SLUG2KEY[a]='meal'});
+  ['sawany'].forEach(function(a){SLUG2KEY[a]='tray'});
+  ['fakhha'].forEach(function(a){SLUG2KEY[a]='fruit'});
+  function pmScrollTo(sec){
+    var nav=document.querySelector('.nav'),nh=nav?nav.offsetHeight:62;
+    setTimeout(function(){try{window.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-nh-8),behavior:'smooth'})}catch(e){}},60);
+  }
+  window.pmOpenFromHash=function(){
+    var h=(location.hash||'').replace(/^#/,'').toLowerCase();
+    if(!h)return false;
+    var key=SLUG2KEY[h];if(!key)return false;
+    var sec=document.getElementById('pm-'+key);if(!sec)return false;
+    if(!sec.classList.contains('pmOpen')){
+      Array.prototype.forEach.call(document.querySelectorAll('#cats.pmList .pmSec.pmOpen'),function(s){if(s!==sec)pmSet(s,false)});
+      pmSet(sec,true);
+    }
+    pmScrollTo(sec);
+    return true;
+  };
+  function pmSetHash(key){
+    try{history.replaceState(history.state,'','#'+(KEY2SLUG[key]||key))}catch(e){}
+  }
+  function pmClearHash(){
+    try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+  }
+  window.addEventListener('hashchange',function(){try{window.pmOpenFromHash()}catch(e){}});
+  window.addEventListener('load',function(){try{window.pmOpenFromHash()}catch(e){}});
   var _rf=window.refresh;
   if(typeof _rf==='function')window.refresh=function(){_rf();try{if(VIEW==='home')window.pmRefreshOpen()}catch(e){}};
   document.addEventListener('click',function(e){
@@ -7051,6 +7089,8 @@ if(VIEW==='cat')ensureProductSprite();
     var open=!sec.classList.contains('pmOpen');
     Array.prototype.forEach.call(document.querySelectorAll('#cats.pmList .pmSec.pmOpen'),function(s){if(s!==sec)pmSet(s,false)});
     pmSet(sec,open);
+    var skey=sec.id.replace(/^pm-/,'');
+    if(open){pmSetHash(skey)}else{pmClearHash()}
     if(open){
       try{var c=catsLive().filter(function(x){return 'pm-'+x.key===sec.id})[0];if(c)T('open_category',{category:c.title})}catch(err){}
       var nav=document.querySelector('.nav'),nh=nav?nav.offsetHeight:62;
