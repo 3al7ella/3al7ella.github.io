@@ -6974,16 +6974,22 @@ if(VIEW==='cat')ensureProductSprite();
       +'<p class="pmMore"><span class="pmMoreTx">اصناف القسم</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></p></div>'
       +'</article>';
   }
-  var CACHE={};
+  var PRODS={};
+  function prodsOf(key){
+    if(PRODS[key])return PRODS[key];
+    var c=null,out=[],seen={};
+    try{c=catsLive().filter(function(x){return x.key===key})[0]}catch(e){}
+    if(c){(c.groups||[]).forEach(function(g){try{groupItems(g).forEach(function(p){if(!seen[p.id]){seen[p.id]=1;out.push(p)}})}catch(e){}})}
+    PRODS[key]=out;return out;
+  }
   function itemsHTML(key){
-    if(CACHE[key]!==undefined)return CACHE[key];
-    var c=null;try{c=catsLive().filter(function(x){return x.key===key})[0]}catch(e){}
     var out='';
-    if(c){var seen={};(c.groups||[]).forEach(function(g){try{groupItems(g).forEach(function(p){if(!seen[p.id]){seen[p.id]=1;try{out+=itemHTML(p)}catch(e){}}})}catch(e){}})}
-    CACHE[key]=out;return out;
+    prodsOf(key).forEach(function(p){try{out+=itemHTML(p)}catch(e){}});
+    return out;
   }
   window.renderCats=function(){
     var host=document.getElementById('cats');if(!host)return;
+    PRODS={};
     host.className='cats pmList';
     host.innerHTML=catsLive().map(function(c){
       return '<section class="pmSec" id="pm-'+esc2(c.key)+'">'+cardHTML(c)+'<div class="list pmItems" id="pmi-'+esc2(c.key)+'" hidden></div></section>';
