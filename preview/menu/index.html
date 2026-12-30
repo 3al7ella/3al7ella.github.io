@@ -6929,18 +6929,21 @@ if(VIEW==='cat')ensureProductSprite();
 /* ===== معاينة: كروت أقسام المنيو (شكل بوسترات المحاشي والمتبلات المعتمدة) ===== */
 #cats.pmList{display:flex!important;flex-direction:column;gap:26px;padding:10px 0 0;grid-template-columns:none!important}
 #cats.pmList .pmSec{display:flex;flex-direction:column;gap:10px;min-width:0}
-.pmCard{background:#FFF6E6;border-radius:22px;overflow:hidden;border:1px solid #F1E2CA;box-shadow:0 8px 22px rgba(90,40,15,.13);position:relative}
-.pmBand{background:var(--pm);display:flex;align-items:center;gap:12px;padding:13px 15px}
-.pmTx{flex:1;min-width:0;text-align:right}
-.pmTx b{display:block;color:#fff;font-size:25px;font-weight:900;line-height:1.15;letter-spacing:0}
-.pmTx span{display:block;color:#ffffffde;font-size:12.5px;font-weight:800;margin-top:4px}
-.pmLogo{width:46px;height:46px;border-radius:50%;background:#fff;padding:3px;flex:none;object-fit:contain;box-shadow:0 3px 10px rgba(0,0,0,.18)}
-.pmPh{padding:12px 12px 0}
-.pmPh img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:#efe6d5}
-.pmBody{padding:13px 16px 15px;text-align:center}
-.pmLine{margin:0;color:var(--pm);font-weight:900;font-size:17px;line-height:1.6}
-.pmCard.pmNoPh{padding-bottom:4px}
-.pmCard.pmNoPh .pmBody{padding:24px 16px 28px}
+.pmCard{background:#FFF6E6;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(90,40,15,.14);position:relative;display:flex;flex-direction:column}
+.pmCard.pmHasPh{aspect-ratio:4/5}
+.pmBand{background:var(--pm);padding:14px 16px 13px;position:relative;flex:none}
+.pmTx{text-align:center;padding:0 54px}
+.pmTx b{display:block;color:#fff;font-size:26px;font-weight:900;line-height:1.1;letter-spacing:0}
+.pmTx span{display:block;color:#ffffffdb;font-size:12.5px;font-weight:800;margin-top:6px}
+.pmLogo{position:absolute;top:11px;left:13px;width:50px;height:50px;border-radius:50%;background:#fff;padding:4px;object-fit:contain;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.pmPh{margin:14px 8.5% 0;flex:1;min-height:0;display:flex}
+.pmPh img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;background:#efe6d5}
+.pmBody{padding:13px 16px 16px;text-align:center;flex:none}
+.pmHead{margin:0;color:#3B1B0B;font-weight:900;font-size:24px;line-height:1.2}
+.pmLine{margin:6px 0 0;color:var(--pm);font-weight:900;font-size:16px;line-height:1.55}
+.pmFoot{margin:10px 0 0;color:#C77A2A;font-weight:800;font-size:12.5px;line-height:1.5}
+.pmFoot b{color:#8A4B2A;font-weight:900}
+.pmCard.pmNoPh .pmBody{padding:18px 16px 20px}
 .pmItems{padding-top:2px}
 </style>
 <script>
@@ -6954,12 +6957,14 @@ if(VIEW==='cat')ensureProductSprite();
     var col=COLOR[c.key]||'#B31217';
     var src=IMG[c.key]||'';
     var noPh=!src;
-    var ph=noPh?'':'<div class="pmPh"><img src="'+esc2(src)+'" alt="'+esc2(c.title)+'" width="900" height="675" loading="eager" decoding="async" fetchpriority="high"></div>';
-    return '<article class="pmCard'+(noPh?' pmNoPh':'')+'" style="--pm:'+col+'">'
-      +'<div class="pmBand"><div class="pmTx"><b>'+esc2(c.title)+'</b><span>ع الحلة · أكل بيتي · إسكندرية</span></div>'
-      +'<img class="pmLogo" src="icon-512.webp" alt="" width="46" height="46" loading="lazy" decoding="async"></div>'
+    var ph=noPh?'':'<div class="pmPh"><img src="'+esc2(src)+'" alt="'+esc2(c.title)+'" width="900" height="1125" loading="eager" decoding="async" fetchpriority="high"></div>';
+    return '<article class="pmCard '+(noPh?'pmNoPh':'pmHasPh')+'" style="--pm:'+col+'">'
+      +'<div class="pmBand"><img class="pmLogo" src="icon-512.webp" alt="" width="50" height="50" loading="lazy" decoding="async">'
+      +'<div class="pmTx"><b>'+esc2(c.title)+'</b><span>ع الحلة · أكل بيتي · إسكندرية</span></div></div>'
       +ph
-      +'<div class="pmBody"><p class="pmLine">'+esc2(LINE[c.key]||c.s1||'')+'</p></div>'
+      +'<div class="pmBody"><p class="pmHead">قسم '+esc2(c.title)+'</p>'
+      +'<p class="pmLine">'+esc2(LINE[c.key]||c.s1||'')+'</p>'
+      +'<p class="pmFoot">المنيو والطلب من الموقع · <b>3al7ella.github.io</b></p></div>'
       +'</article>';
   }
   function itemsFor(c){
