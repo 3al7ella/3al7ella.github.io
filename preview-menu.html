@@ -6925,32 +6925,62 @@ if(VIEW==='cat')ensureProductSprite();
 })();
 </script>
 <style id="pmCss">
-/* ===== كروت أقسام المنيو (شكل بوسترات المحاشي/المتبلات المعتمدة) — مقفولة by default ===== */
-#cats.pmList{display:flex!important;flex-direction:column;gap:26px;padding:10px 0 0;grid-template-columns:none!important}
-#cats.pmList .pmSec{display:flex;flex-direction:column;gap:10px;min-width:0}
-.pmCard{background:#FFF6E6;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(90,40,15,.14);position:relative;display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s ease,transform .12s ease}
-.pmCard.pmHasPh{aspect-ratio:4/5}
+/* ===== كروت أقسام المنيو (شكل بوسترات المحاشي/المتبلات المعتمدة) =====
+   مقفولة by default · كارتين في الصف على الموبايل · والقسم المفتوح بياخد العرض كله ويبان زي الكارت الكبير */
+#cats.pmList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 0 0;align-items:stretch;grid-template-rows:none!important}
+#cats.pmList .pmSec{display:flex;flex-direction:column;gap:8px;min-width:0}
+#cats.pmList .pmSec.pmOpen{grid-column:1/-1}
+.pmCard{background:#FFF6E6;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(90,40,15,.14);position:relative;display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s ease,transform .12s ease}
 .pmCard:active{transform:scale(.995)}
 .pmCard:focus-visible{outline:3px solid var(--pm);outline-offset:3px}
-.pmBand{background:var(--pm);padding:12px 16px 11px;position:relative;flex:none}
-.pmTx{text-align:right;padding:0 64px 0 16px}
-.pmTx b{display:block;color:#fff;font-size:26px;font-weight:900;line-height:1.1;letter-spacing:0}
-.pmTx span{display:block;color:#ffffffdb;font-size:12.5px;font-weight:800;margin-top:6px}
-.pmLogo{position:absolute;top:11px;right:13px;width:50px;height:50px;border-radius:50%;background:#fff;padding:4px;object-fit:contain;box-shadow:0 3px 10px rgba(0,0,0,.2)}
-.pmPh{margin:12px 7.5% 0;flex:1;min-height:0;display:flex}
-.pmPh img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;background:#efe6d5}
-.pmBody{padding:12px 16px 14px;text-align:center;flex:none}
-.pmHead{margin:0;color:#3B1B0B;font-weight:900;font-size:24px;line-height:1.2}
-.pmLine{margin:5px 0 0;color:var(--pm);font-weight:900;font-size:15.5px;line-height:1.5}
-.pmFoot{margin:8px 0 0;color:#C77A2A;font-weight:800;font-size:12.5px;line-height:1.5}
+.pmBand{background:var(--pm);padding:8px 9px 7px;position:relative;flex:none}
+.pmTx{text-align:right;padding:0 36px 0 6px}
+.pmTx b{display:block;color:#fff;font-size:14.5px;font-weight:900;line-height:1.15;letter-spacing:0}
+.pmTx span{display:block;color:#ffffffdb;font-size:7.5px;font-weight:800;margin-top:3px;line-height:1.25}
+.pmLogo{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;box-shadow:0 2px 7px rgba(0,0,0,.2)}
+.pmPh{margin:8px 6% 0;flex:1 1 auto;display:flex;aspect-ratio:4/3;min-height:0}
+.pmPh img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;background:#efe6d5}
+.pmBody{padding:7px 8px 9px;text-align:center;flex:none}
+.pmHead{margin:0;color:#3B1B0B;font-weight:900;font-size:12.5px;line-height:1.25}
+.pmLine{margin:3px 0 0;color:var(--pm);font-weight:900;font-size:9px;line-height:1.45}
+.pmFoot{margin:4px 0 0;color:#C77A2A;font-weight:800;font-size:7.5px;line-height:1.4}
 .pmFoot b{color:#8A4B2A;font-weight:900}
-.pmCard.pmNoPh .pmBody{padding:18px 16px 20px}
-.pmMore{margin:9px 0 0;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--pm);font-weight:900;font-size:13.5px;line-height:1.4}
-.pmMore svg{width:16px;height:16px;display:block;transition:transform .18s ease}
+.pmMore{margin:4px 0 0;display:flex;align-items:center;justify-content:center;gap:3px;color:var(--pm);font-weight:900;font-size:9px;line-height:1.4}
+.pmMore svg{width:11px;height:11px;display:block;transition:transform .18s ease}
 .pmSec.pmOpen .pmMore svg{transform:rotate(180deg)}
-.pmSec.pmOpen .pmCard{box-shadow:0 10px 26px rgba(90,40,15,.2)}
-.pmItems{padding-top:2px}
+/* القسم المفتوح: كارت كبير بالعرض الكامل بنفس شكل اللي اتنشر (٤:٥) */
+#cats.pmList .pmSec.pmOpen .pmCard{border-radius:20px;aspect-ratio:4/5;box-shadow:0 10px 26px rgba(90,40,15,.2)}
+#cats.pmList .pmSec.pmOpen .pmBand{padding:12px 16px 11px}
+#cats.pmList .pmSec.pmOpen .pmTx{padding:0 64px 0 16px}
+#cats.pmList .pmSec.pmOpen .pmTx b{font-size:26px;line-height:1.1}
+#cats.pmList .pmSec.pmOpen .pmTx span{font-size:12.5px;margin-top:6px}
+#cats.pmList .pmSec.pmOpen .pmLogo{width:50px;height:50px;top:11px;right:13px;padding:4px}
+#cats.pmList .pmSec.pmOpen .pmPh{margin:12px 7.5% 0;aspect-ratio:auto;flex:1;min-height:0}
+#cats.pmList .pmSec.pmOpen .pmPh img{border-radius:18px}
+#cats.pmList .pmSec.pmOpen .pmBody{padding:12px 16px 14px}
+#cats.pmList .pmSec.pmOpen .pmHead{font-size:24px;line-height:1.2}
+#cats.pmList .pmSec.pmOpen .pmLine{font-size:15.5px;line-height:1.5;margin-top:5px}
+#cats.pmList .pmSec.pmOpen .pmFoot{font-size:12.5px;line-height:1.5;margin-top:8px}
+#cats.pmList .pmSec.pmOpen .pmMore{font-size:13.5px;gap:6px;margin-top:9px}
+#cats.pmList .pmSec.pmOpen .pmMore svg{width:16px;height:16px}
 #cats.pmList .pmItems[hidden]{display:none!important}
+/* شاشات أوسع: كروت أكبر شوية في نفس الصفين */
+@media(min-width:700px){
+  #cats.pmList{gap:16px}
+  .pmCard{border-radius:18px}
+  .pmBand{padding:11px 13px 10px}
+  .pmTx{padding:0 50px 0 10px}
+  .pmTx b{font-size:20px}
+  .pmTx span{font-size:10px;margin-top:4px}
+  .pmLogo{width:40px;height:40px;top:9px;right:9px;padding:3px}
+  .pmPh{margin:10px 6% 0}
+  .pmBody{padding:9px 11px 12px}
+  .pmHead{font-size:18px}
+  .pmLine{font-size:12px;margin-top:4px}
+  .pmFoot{font-size:10px;margin-top:6px}
+  .pmMore{font-size:12px;gap:5px;margin-top:7px}
+  .pmMore svg{width:14px;height:14px}
+}
 </style>
 <script>
 /* كارت القسم مقفول by default — تدوس عليه يتفتح ويبان جواه اصناف القسم، وتدوس تاني يتقفل.
