@@ -6977,6 +6977,8 @@ if(VIEW==='cat')ensureProductSprite();
     var q=document.getElementById('quickCats');
     if(q) q.innerHTML=QUICK_CATS.map(function(c){return '<button type="button" class="quick-cat" data-cat="'+c.key+'" data-sub="'+(c.sub===undefined?'':c.sub)+'" data-offer="'+(c.offer||'')+'" aria-label="'+c.title+'"><span>'+(c.icon||'🧺')+'</span><span>'+c.title+'</span></button>'}).join('');
   };
+  /* المعاينة مش بتبعت أوردر ولا بتستهلك كود خصم */
+  window.sendOrder=function(){try{toast('دي صفحة معاينة — الطلب مش بيتبعت')}catch(e){}return};
   try{renderCats()}catch(e){}
   window.addEventListener('load',function(){try{renderCats()}catch(e){}});
 })();
