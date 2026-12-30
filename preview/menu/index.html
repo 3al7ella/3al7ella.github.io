@@ -6937,12 +6937,10 @@ if(VIEW==='cat')ensureProductSprite();
 .pmLogo{width:46px;height:46px;border-radius:50%;background:#fff;padding:3px;flex:none;object-fit:contain;box-shadow:0 3px 10px rgba(0,0,0,.18)}
 .pmPh{padding:12px 12px 0}
 .pmPh img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:#efe6d5}
-.pmBody{padding:12px 16px 18px;text-align:center}
-.pmBody h3{margin:0;font-size:23px;font-weight:900;color:#3A1F0E}
-.pmLine{margin:7px 0 0;color:var(--pm);font-weight:900;font-size:14.5px;line-height:1.6}
+.pmBody{padding:13px 16px 15px;text-align:center}
+.pmLine{margin:0;color:var(--pm);font-weight:900;font-size:17px;line-height:1.6}
 .pmCard.pmNoPh{padding-bottom:4px}
-.pmCard.pmNoPh .pmBody{padding:26px 16px 30px}
-.pmCard.pmNoPh .pmBody h3{font-size:25px}
+.pmCard.pmNoPh .pmBody{padding:24px 16px 28px}
 .pmItems{padding-top:2px}
 </style>
 <script>
@@ -6950,15 +6948,18 @@ if(VIEW==='cat')ensureProductSprite();
   var LINE={meat:'ضاني · ريش · إنتركوت · مفروم · سجق · كبدة · كوارع',sweets:'كحك · بسكوت · قرص · غريبة · بيتي فور · كيك',veg:'خضار متنضف · تجهيزات المطبخ · جاهز للطبخ',prep:'شيش طاوة · بانيه · استربس · سجق · شاورما',mah:'محشي · ورق عنب · كرنب · كوسة · باذنجان · ممبار',meal:'وجبات بيتي · طواجن · صواني · رز معمر',tray:'بشاميل · نجرسكو · رقاق · جلاش',fruit:'فاكهة فريش · عصير ع الحلة'};
   var COLOR={meat:'#7A1F1A',sweets:'#C0891B',veg:'#3E9B3A',prep:'#F26522',mah:'#B31217',meal:'#9E1016',tray:'#8A4B2A',fruit:'#26784B'};
   function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  /* صور من أرشيف مطبخنا الحقيقي بس — مفيش ستوك ولا صور فيها إيد/أشخاص */
+  var IMG={meat:'assets/menu/hamdy-meat.webp',sweets:'assets/sweets/chocolate-cover.webp',prep:'assets/menu/hamdy-shish.webp',mah:'assets/menu/hamdy-1123-mahshi-trays.webp',meal:'assets/menu/hamdy-roast-chicken-20261226.webp',tray:'assets/menu/hamdy-bechamel.webp'};
   function cardHTML(c){
     var col=COLOR[c.key]||'#B31217';
-    var noPh=(c.key==='veg');
-    var ph=noPh?'':'<div class="pmPh"><img src="'+esc2(c.img)+'" alt="'+esc2(c.title)+'" loading="lazy" decoding="async"></div>';
+    var src=IMG[c.key]||'';
+    var noPh=!src;
+    var ph=noPh?'':'<div class="pmPh"><img src="'+esc2(src)+'" alt="'+esc2(c.title)+'" loading="lazy" decoding="async"></div>';
     return '<article class="pmCard'+(noPh?' pmNoPh':'')+'" style="--pm:'+col+'">'
       +'<div class="pmBand"><div class="pmTx"><b>'+esc2(c.title)+'</b><span>ع الحلة · أكل بيتي · إسكندرية</span></div>'
       +'<img class="pmLogo" src="icon-512.webp" alt="" width="46" height="46" loading="lazy" decoding="async"></div>'
       +ph
-      +'<div class="pmBody"><h3>قسم '+esc2(c.title)+'</h3><p class="pmLine">'+esc2(LINE[c.key]||c.s1||'')+'</p></div>'
+      +'<div class="pmBody"><p class="pmLine">'+esc2(LINE[c.key]||c.s1||'')+'</p></div>'
       +'</article>';
   }
   function itemsFor(c){
