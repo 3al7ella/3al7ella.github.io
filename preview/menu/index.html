@@ -6952,7 +6952,7 @@ if(VIEW==='cat')ensureProductSprite();
   var COLOR={meat:'#7A1F1A',sweets:'#C0891B',veg:'#3E9B3A',prep:'#F26522',mah:'#B31217',meal:'#9E1016',tray:'#8A4B2A',fruit:'#26784B'};
   function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* صور من أرشيف مطبخنا الحقيقي بس — مفيش ستوك ولا صور فيها إيد/أشخاص */
-  var IMG={meat:'assets/menu/hamdy-mombar-cooked.webp',sweets:'assets/sweets/chocolate-cover.webp',prep:'assets/menu/hamdy-shish.webp',mah:'assets/menu/hamdy-1123-mahshi-trays.webp',meal:'assets/menu/hamdy-roast-chicken-20261226.webp',tray:'assets/menu/hamdy-bechamel.webp'};
+  var IMG={meat:'assets/meat/card-meat.webp',sweets:'assets/sweets/chocolate-cover.webp',veg:'c-veg.webp',prep:'c-prep.webp',mah:'c-mah.webp',meal:'c-meal.webp',tray:'assets/menu/hamdy-bechamel.webp',fruit:'assets/menu/8668726-2e820f22.webp'};
   function cardHTML(c){
     var col=COLOR[c.key]||'#B31217';
     var src=IMG[c.key]||'';
