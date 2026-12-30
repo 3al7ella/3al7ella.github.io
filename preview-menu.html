@@ -6925,12 +6925,19 @@ if(VIEW==='cat')ensureProductSprite();
   });
 })();
 </script>
+<div id="pmView" hidden role="dialog" aria-modal="true" aria-label="قسم من المنيو">
+ <div class="pmvHead">
+  <button type="button" class="pmvBack" id="pmvBack" aria-label="رجوع للمنيو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg> رجوع</button>
+  <div class="pmvTt"><b id="pmvTitle">القسم</b><span id="pmvSub">اصناف القسم</span></div>
+  <button type="button" class="pmvCart" id="pmvCart" aria-label="سلة الطلبات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 11h11L21 7H6"/></svg><b id="pmvCartN"></b></button>
+ </div>
+ <div class="pmvScroll" id="pmvScroll"><div class="list" id="pmvList"></div></div>
+</div>
 <style id="pmCss">
 /* ===== كروت أقسام المنيو (شكل بوسترات المحاشي/المتبلات المعتمدة) =====
-   مقفولة by default · كارتين في الصف على الموبايل · والقسم المفتوح بياخد العرض كله ويبان زي الكارت الكبير */
+   ٩ كروت مقفولة زي ما هي · الدوس على كارت يفتح شاشة القسم لوحدها · رجوع يرجّع للجريد في نفس مكان السكرول */
 #cats.pmList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 0 0;align-items:stretch;grid-template-rows:none!important}
-#cats.pmList .pmSec{display:flex;flex-direction:column;gap:8px;min-width:0}
-#cats.pmList .pmSec.pmOpen{grid-column:1/-1}
+#cats.pmList .pmSec{display:flex;flex-direction:column;min-width:0}
 .pmCard{background:#FFF6E6;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(90,40,15,.14);position:relative;display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s ease,transform .12s ease}
 .pmCard:active{transform:scale(.995)}
 .pmCard:focus-visible{outline:3px solid var(--pm);outline-offset:3px}
@@ -6947,25 +6954,7 @@ if(VIEW==='cat')ensureProductSprite();
 .pmFoot{margin:4px 0 0;color:#C77A2A;font-weight:800;font-size:7.5px;line-height:1.4}
 .pmFoot b{color:#8A4B2A;font-weight:900}
 .pmMore{margin:4px 0 0;display:flex;align-items:center;justify-content:center;gap:3px;color:var(--pm);font-weight:900;font-size:9px;line-height:1.4}
-.pmMore svg{width:11px;height:11px;display:block;transition:transform .18s ease}
-.pmSec.pmOpen .pmMore svg{transform:rotate(180deg)}
-/* القسم المفتوح: كارت كبير بالعرض الكامل بنفس شكل اللي اتنشر (٤:٥) */
-#cats.pmList .pmSec.pmOpen .pmCard{border-radius:20px;aspect-ratio:4/5;box-shadow:0 10px 26px rgba(90,40,15,.2)}
-#cats.pmList .pmSec.pmOpen .pmBand{padding:12px 16px 11px}
-#cats.pmList .pmSec.pmOpen .pmTx{padding:0 64px 0 16px}
-#cats.pmList .pmSec.pmOpen .pmTx b{font-size:26px;line-height:1.1}
-#cats.pmList .pmSec.pmOpen .pmTx span{font-size:12.5px;margin-top:6px}
-#cats.pmList .pmSec.pmOpen .pmLogo{width:50px;height:50px;top:11px;right:13px;padding:4px}
-#cats.pmList .pmSec.pmOpen .pmPh{margin:12px 7.5% 0;aspect-ratio:auto;flex:1;min-height:0}
-#cats.pmList .pmSec.pmOpen .pmPh img{border-radius:18px}
-#cats.pmList .pmSec.pmOpen .pmBody{padding:12px 16px 14px}
-#cats.pmList .pmSec.pmOpen .pmHead{font-size:24px;line-height:1.2}
-#cats.pmList .pmSec.pmOpen .pmLine{font-size:15.5px;line-height:1.5;margin-top:5px}
-#cats.pmList .pmSec.pmOpen .pmFoot{font-size:12.5px;line-height:1.5;margin-top:8px}
-#cats.pmList .pmSec.pmOpen .pmMore{font-size:13.5px;gap:6px;margin-top:9px}
-#cats.pmList .pmSec.pmOpen .pmMore svg{width:16px;height:16px}
-#cats.pmList .pmItems[hidden]{display:none!important}
-/* شاشات أوسع: كروت أكبر شوية في نفس الصفين */
+.pmMore svg{width:11px;height:11px;display:block;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:700px){
   #cats.pmList{gap:16px}
   .pmCard{border-radius:18px}
@@ -6982,27 +6971,60 @@ if(VIEW==='cat')ensureProductSprite();
   .pmMore{font-size:12px;gap:5px;margin-top:7px}
   .pmMore svg{width:14px;height:14px}
 }
+/* ===== شاشة القسم لوحدها ===== */
+body.pmvLock{overflow:hidden}
+#pmView{position:fixed;inset:0;z-index:45;background:#FFF9F0;display:flex;flex-direction:column;font-family:Cairo,system-ui,sans-serif}
+#pmView[hidden]{display:none!important}
+.pmvHead{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--pmc,#B31217);color:#fff;box-shadow:0 6px 16px rgba(74,38,20,.2);position:relative;z-index:2}
+.pmvBack{flex:none;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:13px;background:#ffffff2e;color:#fff;font:900 14px/1 Cairo,system-ui,sans-serif;padding:10px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pmvBack svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.pmvBack:active{transform:scale(.97)}
+.pmvTt{flex:1;min-width:0;text-align:right}
+.pmvTt b{display:block;color:#fff;font-size:20px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmvTt span{display:block;color:#ffffffd6;font-size:12px;font-weight:800;line-height:1.4;margin-top:2px}
+.pmvCart{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:13px;background:#fff;color:var(--pmc,#B31217);font:900 14px/1 Cairo,system-ui,sans-serif;padding:10px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.16)}
+.pmvCart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pmvCart b{font-size:13px}
+.pmvScroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.pmvScroll .list{padding-top:12px}
+body.pmvLock .nav,body.pmvLock .ctabar{display:none!important}
+@media(min-width:760px){
+  .pmvHead{padding-inline:max(14px,calc((100% - 760px)/2))}
+  .pmvScroll .list{max-width:760px;margin:0 auto}
+  .pmvTt b{font-size:22px}
+}
 </style>
 <script>
-/* كارت القسم مقفول by default — تدوس عليه يتفتح ويبان جواه اصناف القسم، وتدوس تاني يتقفل.
-   قسم واحد بس مفتوح في نفس الوقت، ومفيش قسم بيفتح لوحده. شغال باللمس على الموبايل وبالكيبورد. */
+/* كارت القسم بيفتح شاشة لوحده: هيدر ثابت (رجوع + اسم القسم + اصناف القسم + السلة) والأصناف تحته. */
 (function(){
   var LINE={meat:'ضاني · ريش · إنتركوت · مفروم · سجق · كبدة · كوارع',sweets:'كحك · بسكوت · قرص · غريبة · بيتي فور · كيك',veg:'خضار متنضف · تجهيزات المطبخ · جاهز للطبخ',prep:'شيش طاوة · بانيه · استربس · سجق · شاورما',mah:'محشي · ورق عنب · كرنب · كوسة · باذنجان · ممبار',meal:'وجبات بيتي · طواجن · صواني · رز معمر',tray:'بشاميل · نجرسكو · رقاق · جلاش',fruit:'فاكهة فريش · عصير ع الحلة',qawer:'كوسة · باذنجان · فلفل · بطاطس · جاهز على الحشو'};
   var COLOR={meat:'#7A1F1A',sweets:'#C0891B',veg:'#3E9B3A',prep:'#F26522',mah:'#B31217',meal:'#9E1016',tray:'#8A4B2A',fruit:'#26784B',qawer:'#3E9B3A'};
+  var KEY2SLUG={meat:'lahma',sweets:'helwiyat',veg:'khodar',prep:'masnaat',mah:'mahshi',qawer:'maqour',meal:'wagabat',tray:'sawani',fruit:'fakha'};
+  var SLUG2KEY={};
+  Object.keys(KEY2SLUG).forEach(function(k){SLUG2KEY[KEY2SLUG[k]]=k;SLUG2KEY[k]=k});
+  ['lohom','lahm'].forEach(function(a){SLUG2KEY[a]='meat'});
+  ['halawiyat','helw'].forEach(function(a){SLUG2KEY[a]='sweets'});
+  ['khodar-prepared'].forEach(function(a){SLUG2KEY[a]='veg'});
+  ['masnaat-farakh'].forEach(function(a){SLUG2KEY[a]='prep'});
+  ['mahshi-mashkal'].forEach(function(a){SLUG2KEY[a]='mah'});
+  ['maqour-khodar'].forEach(function(a){SLUG2KEY[a]='qawer'});
+  ['waghbat'].forEach(function(a){SLUG2KEY[a]='meal'});
+  ['sawany'].forEach(function(a){SLUG2KEY[a]='tray'});
+  ['fakhha'].forEach(function(a){SLUG2KEY[a]='fruit'});
   function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function cardHTML(c){
     var col=COLOR[c.key]||'#B31217';
     var src=c.img||'';
     var noPh=!src;
     var ph=noPh?'':'<div class="pmPh"><img src="'+esc2(src)+'" alt="'+esc2(c.title)+'" width="900" height="1125" loading="eager" decoding="async" fetchpriority="high"></div>';
-    return '<article class="pmCard '+(noPh?'pmNoPh':'pmHasPh')+'" style="--pm:'+col+'" role="button" tabindex="0" aria-expanded="false" aria-controls="pmi-'+esc2(c.key)+'">'
+    return '<article class="pmCard '+(noPh?'pmNoPh':'pmHasPh')+'" style="--pm:'+col+'" role="button" tabindex="0" aria-haspopup="dialog">'
       +'<div class="pmBand"><img class="pmLogo" src="icon-512.webp" alt="" width="50" height="50" loading="lazy" decoding="async">'
       +'<div class="pmTx"><b>'+esc2(c.title)+'</b><span>ع الحلة · أكل بيتي · إسكندرية</span></div></div>'
       +ph
       +'<div class="pmBody"><p class="pmHead">قسم '+esc2(c.title)+'</p>'
       +'<p class="pmLine">'+esc2(LINE[c.key]||c.s1||'')+'</p>'
       +'<p class="pmFoot">المنيو والطلب من الموقع · <b>3al7ella.github.io</b></p>'
-      +'<p class="pmMore"><span class="pmMoreTx">اصناف القسم</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></p></div>'
+      +'<p class="pmMore"><span>اصناف القسم</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></p></div>'
       +'</article>';
   }
   var PRODS={};
@@ -7023,86 +7045,116 @@ if(VIEW==='cat')ensureProductSprite();
     PRODS={};
     host.className='cats pmList';
     host.innerHTML=catsLive().map(function(c){
-      return '<section class="pmSec" id="pm-'+esc2(c.key)+'">'+cardHTML(c)+'<div class="list pmItems" id="pmi-'+esc2(c.key)+'" hidden></div></section>';
+      return '<section class="pmSec" id="pm-'+esc2(c.key)+'">'+cardHTML(c)+'</section>';
     }).join('');
     var q=document.getElementById('quickCats');
     if(q)q.innerHTML=QUICK_CATS.map(function(c){return '<button type="button" class="quick-cat" data-cat="'+c.key+'" data-sub="'+(c.sub===undefined?'':c.sub)+'" data-offer="'+(c.offer||'')+'" aria-label="'+c.title+'"><span>'+(c.icon||'🧺')+'</span><span>'+c.title+'</span></button>'}).join('');
     try{window.pmOpenFromHash()}catch(e){}
   };
-  function pmSet(sec,open){
-    var card=sec.querySelector('.pmCard'),items=sec.querySelector('.pmItems'),key=sec.id.replace(/^pm-/,'');
-    sec.classList.toggle('pmOpen',!!open);
-    if(card)card.setAttribute('aria-expanded',open?'true':'false');
-    if(items){if(open&&!items.innerHTML)items.innerHTML=itemsHTML(key);items.hidden=!open}
-    var t=card&&card.querySelector('.pmMoreTx');
-    if(t)t.textContent=open?'اقفل الاصناف':'اصناف القسم';
+  /* ---------- شاشة القسم ---------- */
+  var gridY=0,curKey='',pushed=false;
+  function el(id){return document.getElementById(id)}
+  function cartCount(){var n=0;try{Object.keys(cart||{}).forEach(function(k){n+=(+cart[k]||0)})}catch(e){}return n}
+  function paintCart(){var b=el('pmvCartN');if(b)b.textContent=cartCount()>0?String(Math.round(cartCount()*100)/100):'';}
+  function fill(key){
+    var c=null;try{c=catsLive().filter(function(x){return x.key===key})[0]}catch(e){}
+    if(!c)return false;
+    var v=el('pmView');if(!v)return false;
+    v.style.setProperty('--pmc',COLOR[key]||'#B31217');
+    el('pmvTitle').textContent=c.title;
+    var ps=prodsOf(key);
+    el('pmvSub').textContent='اصناف القسم · '+ps.length+(ps.length>10||ps.length<3?' صنف':' أصناف');
+    el('pmvList').innerHTML=itemsHTML(key);
+    paintCart();
+    curKey=key;
+    return true;
   }
-  window.pmRefreshOpen=function(){
-    var sec=document.querySelector('#cats.pmList .pmSec.pmOpen');if(!sec)return;
-    var items=sec.querySelector('.pmItems');if(!items||items.hidden)return;
-    items.innerHTML=itemsHTML(sec.id.replace(/^pm-/,''));
-  };
-  /* ===== لينك لكل قسم: #lahma · #mahshi · #maqour … ===== */
-  var KEY2SLUG={meat:'lahma',sweets:'helwiyat',veg:'khodar',prep:'masnaat',mah:'mahshi',qawer:'maqour',meal:'wagabat',tray:'sawani',fruit:'fakha'};
-  var SLUG2KEY={};
-  Object.keys(KEY2SLUG).forEach(function(k){SLUG2KEY[KEY2SLUG[k]]=k;SLUG2KEY[k]=k});
-  ['lohom','lahma-baladi'].forEach(function(a){SLUG2KEY[a]='meat'});
-  ['halawiyat','helw'].forEach(function(a){SLUG2KEY[a]='sweets'});
-  ['khodar-prepared'].forEach(function(a){SLUG2KEY[a]='veg'});
-  ['masnaat-farakh'].forEach(function(a){SLUG2KEY[a]='prep'});
-  ['mahshi-mashkal'].forEach(function(a){SLUG2KEY[a]='mah'});
-  ['maqour-khodar'].forEach(function(a){SLUG2KEY[a]='qawer'});
-  ['waghbat'].forEach(function(a){SLUG2KEY[a]='meal'});
-  ['sawany'].forEach(function(a){SLUG2KEY[a]='tray'});
-  ['fakhha'].forEach(function(a){SLUG2KEY[a]='fruit'});
-  function pmScrollTo(sec){
-    var nav=document.querySelector('.nav'),nh=nav?nav.offsetHeight:62;
-    setTimeout(function(){try{window.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-nh-8),behavior:'smooth'})}catch(e){}},60);
+  function open(key,opt){
+    opt=opt||{};
+    var v0=el('pmView');
+    if(v0&&!v0.hidden&&curKey===key&&!opt.force){
+      if(opt.push&&!pushed){pushed=true;try{history.pushState({pmv:key},'','#'+(KEY2SLUG[key]||key))}catch(e){}}
+      return true;
+    }
+    if(!fill(key))return false;
+    var v=el('pmView');
+    if(v.hidden){gridY=window.scrollY;v.hidden=false;document.body.classList.add('pmvLock')}
+    el('pmvScroll').scrollTop=0;
+    if(opt.push){pushed=true;try{history.pushState({pmv:key},'','#'+(KEY2SLUG[key]||key))}catch(e){}}
+    else{try{history.replaceState(history.state,'','#'+(KEY2SLUG[key]||key))}catch(e){}}
+    return true;
+  }
+  function close(){
+    var v=el('pmView');if(!v||v.hidden)return;
+    v.hidden=true;document.body.classList.remove('pmvLock');curKey='';
+    try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+    pushed=false;
+    window.scrollTo(0,gridY);
   }
   window.pmOpenFromHash=function(){
     var h=(location.hash||'').replace(/^#/,'').toLowerCase();
     if(!h)return false;
     var key=SLUG2KEY[h];if(!key)return false;
-    var sec=document.getElementById('pm-'+key);if(!sec)return false;
-    if(!sec.classList.contains('pmOpen')){
-      Array.prototype.forEach.call(document.querySelectorAll('#cats.pmList .pmSec.pmOpen'),function(s){if(s!==sec)pmSet(s,false)});
-      pmSet(sec,true);
-    }
-    pmScrollTo(sec);
-    return true;
+    return open(key,{push:false});
   };
-  function pmSetHash(key){
-    try{history.replaceState(history.state,'','#'+(KEY2SLUG[key]||key))}catch(e){}
-  }
-  function pmClearHash(){
-    try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
-  }
-  window.addEventListener('hashchange',function(){try{window.pmOpenFromHash()}catch(e){}});
-  window.addEventListener('load',function(){try{window.pmOpenFromHash()}catch(e){}});
+  window.pmRefreshView=function(){
+    var v=el('pmView');
+    if(!v||v.hidden||!curKey)return;
+    var sc=el('pmvScroll'),top=sc.scrollTop;
+    el('pmvList').innerHTML=itemsHTML(curKey);
+    sc.scrollTop=top;
+    paintCart();
+  };
   var _rf=window.refresh;
-  if(typeof _rf==='function')window.refresh=function(){_rf();try{if(VIEW==='home')window.pmRefreshOpen()}catch(e){}};
+  if(typeof _rf==='function')window.refresh=function(){_rf();try{window.pmRefreshView()}catch(e){}};
   document.addEventListener('click',function(e){
     var card=e.target.closest?e.target.closest('#cats.pmList .pmCard'):null;
     if(!card)return;
-    var sec=card.parentNode;if(!sec||!sec.classList||!sec.classList.contains('pmSec'))return;
+    var sec=card.parentNode;if(!sec||!sec.id)return;
     e.preventDefault();
-    var open=!sec.classList.contains('pmOpen');
-    Array.prototype.forEach.call(document.querySelectorAll('#cats.pmList .pmSec.pmOpen'),function(s){if(s!==sec)pmSet(s,false)});
-    pmSet(sec,open);
-    var skey=sec.id.replace(/^pm-/,'');
-    if(open){pmSetHash(skey)}else{pmClearHash()}
-    if(open){
-      try{var c=catsLive().filter(function(x){return 'pm-'+x.key===sec.id})[0];if(c)T('open_category',{category:c.title})}catch(err){}
-      var nav=document.querySelector('.nav'),nh=nav?nav.offsetHeight:62;
-      try{window.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-nh-8),behavior:'smooth'})}catch(err){}
-    }
+    var key=sec.id.replace(/^pm-/,'');
+    try{var c=catsLive().filter(function(x){return x.key===key})[0];if(c)T('open_category',{category:c.title})}catch(err){}
+    open(key,{push:true});
   });
   document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      var v=el('pmView');
+      if(v&&!v.hidden){if(pushed){try{history.back();return}catch(err){}}close()}
+      return;
+    }
     if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
     var card=e.target.closest?e.target.closest('#cats.pmList .pmCard'):null;
     if(!card)return;
     e.preventDefault();card.click();
   });
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('#pmvBack')){
+      e.preventDefault();
+      if(pushed){try{history.back();return}catch(err){}}
+      close();return;
+    }
+    if(e.target.closest&&e.target.closest('#pmvCart')){
+      e.preventDefault();
+      try{if(typeof openSheet==='function')openSheet()}catch(err){}
+    }
+  });
+  window.addEventListener('popstate',function(){
+    try{
+      var h=(location.hash||'').replace(/^#/,'').toLowerCase();
+      if(h&&SLUG2KEY[h]){open(SLUG2KEY[h],{push:false});return}
+      var v=el('pmView');
+      if(v&&!v.hidden)close();
+    }catch(e){}
+  });
+  window.addEventListener('hashchange',function(){
+    try{
+      var h=(location.hash||'').replace(/^#/,'').toLowerCase();
+      var v=el('pmView');
+      if(!h){if(v&&!v.hidden)close();return}
+      if(SLUG2KEY[h])window.pmOpenFromHash();
+    }catch(e){}
+  });
+  window.addEventListener('load',function(){try{window.pmOpenFromHash()}catch(e){}});
 })();
 </script>
 </body>
