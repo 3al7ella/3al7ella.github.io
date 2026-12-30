@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ع الحلة · عرض كيلو المحشي المشكل</title>
+<meta name="theme-color" content="#C01F22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C01F22; --red2:#7E150F; --red3:#9E1712;
+  --gold:#C9A227; --gold-l:#EBD79A;
+  --cream:#FBF2E2; --cream2:#F5E6C9;
+  --ink:#3A1A12; --muted:#7a6357;
+  --ok:#1f7a4d;
+  --r:18px;
+  --shadow:0 8px 24px rgba(58,26,18,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--cream); color:var(--ink);
+  font-size:16px; line-height:1.75;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:96px;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px}
+.num{font-variant-numeric:tabular-nums}
+
+/* preview ribbon */
+.ribbon{
+  background:#3A1A12;color:#F7E7C6;font-size:12px;font-weight:700;
+  text-align:center;padding:6px 10px;letter-spacing:.2px;
+}
+.ribbon span{opacity:.85;font-weight:600}
+
+/* top bar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--red);color:#fff;
+  border-bottom:2px solid var(--gold);
+}
+.topbar .in{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 14px;max-width:520px;margin:0 auto;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain}
+.topbar .meta{font-size:12px;line-height:1.3;text-align:left;opacity:.95}
+.topbar .meta b{display:block;font-size:12.5px}
+
+/* hero */
+.hero{padding:16px 0 0}
+.hero-img{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1px solid #eadfce}
+.hero-img img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.hero-img .badge{
+  position:absolute;top:10px;inset-inline-start:10px;
+  background:var(--gold);color:#3A1A12;font-weight:800;font-size:12.5px;
+  padding:5px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.18)
+}
+.hero h1{
+  font-size:25px;line-height:1.4;margin:14px 0 4px;font-weight:800;color:var(--red2)
+}
+.pricerow{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.pricerow b{font-size:40px;line-height:1.1;font-weight:800;color:var(--red)}
+.pricerow span{font-size:15px;font-weight:700;color:#5b4034}
+.hero p.lead{margin:0 0 12px;color:#5b4034;font-size:15.5px}
+.ticks{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.ticks li{
+  display:flex;gap:9px;align-items:flex-start;
+  background:#fff;border:1px solid #eadfce;border-radius:14px;
+  padding:9px 12px;font-size:14.5px;font-weight:600;box-shadow:0 2px 8px rgba(58,26,18,.05)
+}
+.ticks li i{font-style:normal;font-size:17px;line-height:1.4}
+.ticks li b{color:var(--red2)}
+
+/* section */
+section{padding:18px 0 0}
+.h2{
+  display:flex;align-items:center;gap:8px;
+  font-size:19px;font-weight:800;color:var(--red2);margin:0 0 12px
+}
+.h2:after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* offer / price card */
+.card{
+  background:#fff;border:1px solid #eadfce;border-radius:var(--r);
+  box-shadow:var(--shadow);padding:14px
+}
+.card + .card{margin-top:12px}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.qty .lbl{font-weight:700;font-size:15px}
+.qty .lbl small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+.stepper{display:flex;align-items:center;gap:0;border:1.5px solid #e3d6c2;border-radius:12px;overflow:hidden;background:#fff}
+.stepper button{
+  width:46px;height:46px;border:0;background:var(--cream2);color:var(--red2);
+  font-size:22px;font-weight:800;cursor:pointer;line-height:1
+}
+.stepper button:active{background:var(--gold-l)}
+.stepper .val{
+  min-width:56px;height:46px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:18px;color:var(--ink);background:#fff
+}
+
+.lines{border-top:1px dashed #e6d9c5;padding-top:10px;margin:0}
+.lines .row{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:4px 0;color:#4c352b}
+.lines .row b{font-weight:700;color:var(--ink)}
+.lines .row.small{font-size:12.5px;color:var(--muted)}
+.total{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:10px;padding:12px 14px;border-radius:14px;
+  background:linear-gradient(135deg,var(--red2),var(--red));color:#fff
+}
+.total span{font-size:14px;font-weight:700;opacity:.95}
+.total b{font-size:24px;font-weight:800;letter-spacing:.3px}
+.total b small{font-size:13px;font-weight:700;opacity:.9}
+.cod{
+  margin-top:10px;background:#EAF6EE;border:1px solid #bfe3cd;color:#14563a;
+  border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center
+}
+.cod i{font-style:normal;font-size:18px}
+
+/* why */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.why{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:11px 12px;box-shadow:0 2px 8px rgba(58,26,18,.05)}
+.why b{display:block;font-size:14px;color:var(--red2);margin-bottom:2px}
+.why span{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* photos */
+.shots{display:grid;gap:10px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid #eadfce;background:#fff;box-shadow:var(--shadow)}
+.shot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.shot figcaption{font-size:12.5px;font-weight:700;color:#5b4034;padding:8px 12px;background:#fff}
+
+/* form */
+.sum{
+  display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;
+  background:var(--cream2);border:1px solid #e6d6b8;border-radius:14px;padding:11px 13px;margin-bottom:14px
+}
+.sum .k{color:#5b4034;font-weight:600}
+.sum .v{font-weight:800;color:var(--ink);text-align:left}
+.sum .grand{grid-column:1/-1;border-top:1px dashed #d9c69f;margin-top:6px;padding-top:8px;display:flex;justify-content:space-between;align-items:center}
+.sum .grand .v{font-size:20px;color:var(--red2)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:5px;color:#4c352b}
+.field input,.field select{
+  width:100%;height:50px;border:1.5px solid #e0d2bd;border-radius:13px;
+  padding:0 13px;font:inherit;font-size:15.5px;background:#fff;color:var(--ink)
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.err{color:#B3261E;font-size:12.5px;font-weight:700;margin-top:4px;display:none}
+.field.bad input,.field.bad select{border-color:#B3261E}
+.field.bad .err{display:block}
+
+.pay{
+  border:1px solid #e6d6b8;border-radius:14px;background:#FFFBF3;padding:11px 13px;margin:4px 0 14px
+}
+.pay .pt{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:var(--red2)}
+.pay .cod-line{font-size:14px;font-weight:800;color:#14563a;margin:4px 0 8px}
+.pay .alt{font-size:12.5px;color:#5b4034;line-height:1.85;border-top:1px dashed #e0cfa8;padding-top:8px}
+.pay .alt b{color:var(--ink)}
+.pay .alt .n{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.3px;direction:ltr;unicode-bidi:embed;display:inline-block}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:56px;border:0;border-radius:15px;
+  background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;
+  font:inherit;font-size:18px;font-weight:800;cursor:pointer;
+  box-shadow:0 10px 22px rgba(192,31,34,.28)
+}
+.btn:active{transform:translateY(1px)}
+.btn small{font-size:12.5px;font-weight:700;opacity:.92}
+.note-under{font-size:12px;color:var(--muted);text-align:center;margin:9px 0 0}
+
+/* confirm */
+.ok{
+  display:none;background:#fff;border:1px solid #bfe3cd;border-radius:var(--r);
+  box-shadow:var(--shadow);padding:18px 16px;text-align:center
+}
+.ok.show{display:block}
+.ok .tick{
+  width:62px;height:62px;border-radius:50%;background:#EAF6EE;color:var(--ok);
+  display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px
+}
+.ok h3{margin:0 0 6px;font-size:20px;color:var(--ok)}
+.ok p{margin:0 0 10px;font-size:14.5px;color:#3f2b22}
+.ok .box{background:var(--cream2);border-radius:14px;padding:11px 13px;text-align:start;font-size:14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0}
+.ok .box .v{font-weight:800;text-align:left}
+.ok .rem{background:#EAF6EE;border:1px solid #bfe3cd;color:#14563a;border-radius:14px;padding:10px 12px;font-weight:800;font-size:14px}
+.ok .prev{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* sticky cta */
+.sticky{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;
+  background:rgba(251,242,226,.97);backdrop-filter:blur(8px);
+  border-top:1px solid #e6d6b8;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 18px rgba(58,26,18,.08)
+}
+.sticky .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.sticky .p{font-size:12px;color:var(--muted);font-weight:700;line-height:1.3;white-space:nowrap}
+.sticky .p b{display:block;font-size:17px;color:var(--red2)}
+.sticky .btn{min-height:50px;font-size:16px;flex:1}
+.sticky .btn small{display:none}
+
+footer{margin:22px 0 8px;text-align:center;font-size:12px;color:var(--muted);line-height:1.9}
+footer b{color:var(--red2)}
+@media (min-width:560px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+  .shots{grid-template-columns:1fr 1fr}
+  .shots .shot:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">معاينة تصميم · <span>مش صفحة منشورة ومش أوردر حقيقي</span></div>
+
+<div class="topbar">
+  <div class="in">
+    <div class="brand"><img src="../icon-512.webp" alt="لوجو ع الحلة"> ع الحلة</div>
+    <div class="meta"><b>إسكندرية فقط</b>توصيل تاني يوم الطلب</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-img">
+      <img src="../assets/menu/hamdy-1125-mahshi-banner.webp" alt="صواني محشي بيتي: كرنب، ورق عنب، كوسة، باذنجان وفلفل" width="720" height="499">
+      <span class="badge">عرض واحد بس</span>
+    </div>
+    <h1 id="offerName">كيلو المحشي المشكل</h1>
+    <div class="pricerow"><b class="num" id="offerPrice">١٤٠</b><span id="offerUnit">جنيه / الكيلو · التوصيل ٦٠ ج</span></div>
+    <p class="lead" id="offerLead">محشي بيتلف بإيدينا: كرنب، ورق عنب، كوسة، باذنجان وفلفل — مستوي وجاهز على السفرة.</p>
+    <ul class="ticks">
+      <li><i>💵</i><div><b>الدفع كاش عند الاستلام</b> — بتستلم وتشوف المحشي وبعدين تحاسب.</div></li>
+      <li><i>🚚</i><div><b>توصيل تاني يوم</b> لكل مناطق إسكندرية · ٦٠ ج</div></li>
+      <li><i>🍲</i><div><b>محشي بيتي</b> — مفيش مجمّد ومفيش خلطات جاهزة.</div></li>
+    </ul>
+  </div>
+
+  <section id="offer">
+    <div class="h2">السعر والإجمالي</div>
+    <div class="card">
+        <div class="qty">
+        <div class="lbl">الكمية <small>الكيلو بـ <span id="qSmall">١٤٠</span> ج</small></div>
+        <div class="stepper">
+          <button type="button" id="plus" aria-label="أكتر">+</button>
+          <span class="val num" id="qtyVal">١</span>
+          <button type="button" id="minus" aria-label="أقل">−</button>
+        </div>
+      </div>
+      <div class="lines">
+        <div class="row"><span><span id="lineName">المحشي المشكل</span> <span class="num" id="kgTxt">١</span> كيلو × <span class="num" id="unitTxt">١٤٠</span> ج</span><b><span class="num" id="subTxt">١٤٠</span> ج</b></div>
+        <div class="row"><span>التوصيل داخل إسكندرية</span><b id="delTxt">٦٠ ج</b></div>
+        <div class="row small"><span>التوصيل مجاني لو الإجمالي ١٠٠٠ ج أو أكتر</span><span></span></div>
+      </div>
+      <div class="total"><span>الإجمالي عند الاستلام</span><b><span class="num" id="totTxt">١٧٠</span> <small>ج</small></b></div>
+      <div class="cod"><i>💵</i><div>الدفع <b>كاش عند الاستلام</b> — مفيش أي دفع مقدّم.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="h2">ليه تطلب من ع الحلة</div>
+    <div class="grid2">
+      <div class="why"><b>مطبخ بيتي</b><span>بنلف المحشي بإيدينا كل يوم، مش خط إنتاج.</span></div>
+      <div class="why"><b>كاش عند الاستلام</b><span>تشوف الأوردر الأول، وبعدين تحاسب المندوب.</span></div>
+      <div class="why"><b>تغليف محكم</b><span>بوكسات مقفولة، تطلع على السفرة أو تتسوى على طول.</span></div>
+      <div class="why"><b>توصيل تاني يوم</b><span>بنوصل لكل مناطق إسكندرية.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="h2">صور حقيقية من المطبخ</div>
+    <div class="shots">
+      <figure class="shot" style="margin:0">
+        <img src="../assets/menu/hamdy-1123-mahshi-trays.webp" alt="صواني محشي متلفة في مطبخ ع الحلة" width="492" height="960" loading="lazy">
+        <figcaption>كرنب وورق عنب وكوسة وباذنجان — متلفين ولسه طالعين من إيدنا</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="../assets/menu/hamdy-1123-mahshi-mix.webp" alt="بوكسات محشي معبأة وجاهزة للتسليم" width="720" height="998" loading="lazy">
+        <figcaption>التغليف قبل التسليم</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="h2">اطلب في ٣٠ ثانية</div>
+
+    <div class="card" id="formCard">
+      <div class="sum">
+        <div class="k">العرض</div><div class="v" id="sumName">كيلو محشي مشكل مستوي</div>
+        <div class="k">الكمية</div><div class="v"><span class="num" id="sumKg">١</span> كيلو</div>
+        <div class="k">السعر</div><div class="v"><span class="num" id="sumSub">١١٠</span> ج</div>
+        <div class="k">التوصيل</div><div class="v" id="sumDel">٦٠ ج</div>
+        <div class="grand"><span class="k">الإجمالي عند الاستلام</span><span class="v"><span class="num" id="sumTot">١٧٠</span> ج</span></div>
+      </div>
+
+      <form id="of" novalidate>
+        <div class="field" id="fName">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="اسمك إيه؟">
+          <div class="err">اكتب اسمك</div>
+        </div>
+        <div class="field" id="fPhone">
+          <label for="phone">التليفون</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+          <div class="err">اكتب رقم موبايل مصري صح (١١ رقم)</div>
+        </div>
+        <div class="field" id="fArea">
+          <label for="area">المنطقة</label>
+          <select id="area" name="area">
+            <option value="">اختار منطقتك</option>
+            <option>العجمي</option><option>البيطاش</option><option>الهانوفيل</option>
+            <option>شاطئ النخيل</option><option>الورديان</option><option>القباري</option>
+            <option>المنشية</option><option>محرم بك</option><option>سموحة</option>
+            <option>سيدي بشر</option><option>ميامي</option><option>المندرة</option>
+            <option>العصافرة</option><option>الحضرة</option><option>سبورتنج</option>
+            <option>كليوباترا</option><option>العوايد</option><option>المعمورة</option>
+            <option>العامرية</option><option>الأنفوشي</option>
+          </select>
+          <div class="err">اختار المنطقة</div>
+        </div>
+        <div class="field" id="fAddr">
+          <label for="addr">العنوان مختصر</label>
+          <input id="addr" name="addr" type="text" autocomplete="street-address" placeholder="شارع + رقم عمارة + دور">
+          <div class="err">اكتب عنوان مختصر</div>
+        </div>
+
+        <div class="pay">
+          <div class="pt">💵 طريقة الدفع</div>
+          <div class="cod-line">كاش عند الاستلام — الأساسي</div>
+          <div class="alt">
+            وكمان لو تحب: <b>محفظة ع الحلة</b> <span class="n">01275165496</span><br>
+            أو <b>إنستاباي</b> <span class="n">hamdymohamed12@instapay</span>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">أكد الطلب — كاش عند الاستلام</button>
+        <p class="note-under">مفيش دفع مقدّم · بنكلمك نأكد الميعاد قبل التوصيل</p>
+      </form>
+    </div>
+
+    <div class="ok" id="ok">
+      <div class="tick">✓</div>
+      <h3>تم استلام طلبك</h3>
+      <p>هنكلمك على <b id="okPhone">—</b> نأكد الميعاد. الدفع <b>كاش عند الاستلام</b>.</p>
+      <div class="box">
+        <div>الاسم</div><div class="v" id="okName">—</div>
+        <div>المنطقة</div><div class="v" id="okArea">—</div>
+        <div>العنوان</div><div class="v" id="okAddr">—</div>
+        <div>الكمية</div><div class="v"><span id="okKg">١</span> كيلو</div>
+        <div>التوصيل</div><div class="v" id="okDel">٦٠ ج</div>
+        <div>الإجمالي كاش عند الاستلام</div><div class="v" id="okTot">١٧٠ ج</div>
+      </div>
+      <div class="rem">💵 فكّر: الدفع كاش عند الاستلام — مفيش تحويل مقدّم.</div>
+      <p class="prev">دي معاينة تصميم — مفيش أوردر اتبعت لأي حد.</p>
+    </div>
+  </section>
+
+  <footer>
+    <b>ع الحلة</b> · أكل بيتي في إسكندرية · 01275165496<br>
+    صفحة معاينة لعرض واحد — مش منشورة ومش مربوطة بأي إعلان.
+  </footer>
+</div>
+
+<div class="sticky">
+  <div class="in">
+    <div class="p">الإجمالي<b><span class="num" id="barTot">١٧٠</span> ج</b></div>
+    <button class="btn" id="barBtn" type="button">اطلب دلوقتي</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   إعداد العرض — عدّل هنا بس لو عايز تبدّل العرض
+   (السعر والوحدة والاسم من الموقع الحالي)
+   ============================================================ */
+var OFFER = {
+  id: 'p048',
+  name: 'محشي مشكل مستوي',      // اسم العرض زي ما يظهر
+  short: 'المحشي المشكل',        // الاسم في سطر الحساب
+  unit: 'كيلو',
+  price: 140,                    // سعر الكيلو من المنيو الحي
+  lead: 'محشي بيتلف بإيدينا: كرنب، ورق عنب، كوسة، باذنجان وفلفل — مستوي وجاهز على السفرة.'
+};
+
+(function(){
+  var UNIT = OFFER.price, DELIV = 60, FREE_FROM = 1000, MAX = 10;
+  var qtyVal = document.getElementById('qtyVal');
+  var q = 1;
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function money(n){ return ar(n); }
+
+  // سطّر النصوص من إعداد العرض (تعديل واحد بس)
+  (function sync(){
+    document.getElementById('offerName').textContent = 'كيلو ' + OFFER.name;
+    document.getElementById('offerPrice').textContent = ar(OFFER.price);
+    document.getElementById('offerUnit').textContent = 'جنيه / ' + OFFER.unit + ' · التوصيل ٦٠ ج';
+    document.getElementById('offerLead').textContent = OFFER.lead;
+    document.getElementById('lineName').textContent = OFFER.short;
+    document.getElementById('unitTxt').textContent = ar(OFFER.price);
+    document.getElementById('qSmall').textContent = ar(OFFER.price);
+    document.getElementById('sumName').textContent = OFFER.unit + ' ' + OFFER.name;
+    document.title = 'ع الحلة · ' + OFFER.unit + ' ' + OFFER.name + ' بـ ' + ar(OFFER.price) + ' ج';
+  })();
+
+  function calc(){
+    q = Math.max(1, Math.min(MAX, parseInt(q, 10) || 1));
+    qtyVal.textContent = ar(q);
+    var sub = q * UNIT;
+    var del = sub >= FREE_FROM ? 0 : DELIV;
+    var tot = sub + del;
+    document.getElementById('kgTxt').textContent = ar(q);
+    document.getElementById('subTxt').textContent = money(sub);
+    document.getElementById('delTxt').textContent = del ? money(del) + ' ج' : 'مجاني';
+    document.getElementById('totTxt').textContent = money(tot);
+    document.getElementById('sumKg').textContent = ar(q);
+    document.getElementById('sumSub').textContent = money(sub);
+    document.getElementById('sumDel').textContent = del ? money(del) + ' ج' : 'مجاني';
+    document.getElementById('sumTot').textContent = money(tot);
+    document.getElementById('barTot').textContent = money(tot);
+    return {q:q, sub:sub, del:del, tot:tot};
+  }
+
+  document.getElementById('plus').addEventListener('click', function(){ q = Math.min(MAX, q+1); calc(); });
+  document.getElementById('minus').addEventListener('click', function(){ q = Math.max(1, q-1); calc(); });
+  calc();
+
+  document.getElementById('barBtn').addEventListener('click', function(){
+    document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, 400);
+  });
+
+  function bad(id, on){ document.getElementById(id).classList.toggle('bad', !!on); }
+
+  document.getElementById('of').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.replace(/\s|-/g,'');
+    var area = document.getElementById('area').value;
+    var addr = document.getElementById('addr').value.trim();
+    var okName = name.length >= 2;
+    var okPhone = /^01[0125][0-9]{8}$/.test(phone);
+    var okArea = !!area;
+    var okAddr = addr.length >= 5;
+    bad('fName', !okName); bad('fPhone', !okPhone); bad('fArea', !okArea); bad('fAddr', !okAddr);
+    if(!(okName && okPhone && okArea && okAddr)){
+      var first = document.querySelector('.field.bad');
+      if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    var c = calc();
+    document.getElementById('okName').textContent = name;
+    document.getElementById('okPhone').textContent = phone;
+    document.getElementById('okArea').textContent = area;
+    document.getElementById('okAddr').textContent = addr;
+    document.getElementById('okKg').textContent = ar(c.q);
+    document.getElementById('okDel').textContent = c.del ? money(c.del) + ' ج' : 'مجاني';
+    document.getElementById('okTot').textContent = money(c.tot) + ' ج';
+    document.getElementById('formCard').style.display = 'none';
+    var ok = document.getElementById('ok');
+    ok.classList.add('show');
+    ok.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
