@@ -6949,12 +6949,12 @@ if(VIEW==='cat')ensureProductSprite();
   var COLOR={meat:'#7A1F1A',sweets:'#C0891B',veg:'#3E9B3A',prep:'#F26522',mah:'#B31217',meal:'#9E1016',tray:'#8A4B2A',fruit:'#26784B'};
   function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* صور من أرشيف مطبخنا الحقيقي بس — مفيش ستوك ولا صور فيها إيد/أشخاص */
-  var IMG={meat:'assets/menu/hamdy-meat.webp',sweets:'assets/sweets/chocolate-cover.webp',prep:'assets/menu/hamdy-shish.webp',mah:'assets/menu/hamdy-1123-mahshi-trays.webp',meal:'assets/menu/hamdy-roast-chicken-20261226.webp',tray:'assets/menu/hamdy-bechamel.webp'};
+  var IMG={meat:'assets/menu/hamdy-mombar-cooked.webp',sweets:'assets/sweets/chocolate-cover.webp',prep:'assets/menu/hamdy-shish.webp',mah:'assets/menu/hamdy-1123-mahshi-trays.webp',meal:'assets/menu/hamdy-roast-chicken-20261226.webp',tray:'assets/menu/hamdy-bechamel.webp'};
   function cardHTML(c){
     var col=COLOR[c.key]||'#B31217';
     var src=IMG[c.key]||'';
     var noPh=!src;
-    var ph=noPh?'':'<div class="pmPh"><img src="'+esc2(src)+'" alt="'+esc2(c.title)+'" loading="lazy" decoding="async"></div>';
+    var ph=noPh?'':'<div class="pmPh"><img src="'+esc2(src)+'" alt="'+esc2(c.title)+'" width="900" height="675" loading="eager" decoding="async" fetchpriority="high"></div>';
     return '<article class="pmCard'+(noPh?' pmNoPh':'')+'" style="--pm:'+col+'">'
       +'<div class="pmBand"><div class="pmTx"><b>'+esc2(c.title)+'</b><span>ع الحلة · أكل بيتي · إسكندرية</span></div>'
       +'<img class="pmLogo" src="icon-512.webp" alt="" width="46" height="46" loading="lazy" decoding="async"></div>'
