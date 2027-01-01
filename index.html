@@ -1091,6 +1091,50 @@ body.menu-subview #vList>.search .clr{left:36px!important}
 .ny27{background:#7a1410;line-height:0}
 .ny27 img{display:block;width:100%;height:auto}
 </style>
+<style id="ramCal-css">
+/* كленدر رمضان — شريط ٣٠ يوم + لوحة اليوم */
+.ram-cal{position:relative;z-index:3;margin:14px 0 4px;font-family:Cairo,system-ui,sans-serif}
+.duo>.ram{min-width:0}
+.ram-cal{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.ram-cal[hidden]{display:none}
+.rc-note{margin:0 0 10px;font-size:12.5px;font-weight:800;color:#8a5a34;background:#fff6e6;border:1px dashed #e2c9a4;border-radius:12px;padding:9px 11px;text-align:center}
+.rc-strip{display:flex;gap:8px;overflow-x:auto;max-width:100%;box-sizing:border-box;padding:2px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.rc-strip::-webkit-scrollbar{height:5px}
+.rc-strip::-webkit-scrollbar-thumb{background:#d9c3a3;border-radius:99px}
+.rc-day-btn{flex:none;scroll-snap-align:start;min-width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:14px;border:1.5px solid #e6d3b8;background:#fffaf1;color:#5c3a22;cursor:pointer;font:inherit;line-height:1.2}
+.rc-day-btn b{font-size:13px;font-weight:900}
+.rc-day-btn small{font-size:10px;color:#96735a;font-weight:700}
+.rc-day-btn.sel{background:#b5161e;border-color:#b5161e;color:#fff;box-shadow:0 6px 14px rgba(181,22,30,.28)}
+.rc-day-btn.sel small{color:#ffd9c9}
+.rc-day-btn.today{box-shadow:0 0 0 2px #f2b21a inset}
+.rc-day-btn.off{opacity:.45}
+.rc-day-btn.soon{opacity:.7;border-style:dashed}
+.rc-day{background:#fffaf1;border:1px solid #ecd9bd;border-radius:18px;padding:12px;box-shadow:0 8px 20px -14px rgba(90,40,15,.5)}
+.rc-img{width:100%;height:150px;object-fit:cover;border-radius:14px;margin-bottom:10px;background:#f2e3cc}
+.rc-day h4{margin:0 0 4px;font-size:16px;font-weight:900;color:#5a2a08}
+.rc-d{margin:0 0 10px;font-size:12.5px;color:#7a6455;line-height:1.6}
+.rc-closed{margin:0 0 10px;font-size:12.5px;font-weight:900;color:#b3261e;background:#fdecea;border-radius:10px;padding:7px 10px}
+.rc-sizes{display:flex;flex-direction:column;gap:7px}
+.rc-sz{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #eeddc6;border-radius:13px;padding:8px 10px}
+.rc-sz.rc-suh{background:#f7f1ff;border-color:#e2d5f5}
+.rc-szl{flex:1;display:flex;flex-direction:column;font-size:13.5px;font-weight:900;color:#4a2412;line-height:1.25}
+.rc-szl small{font-size:10.5px;font-weight:700;color:#96735a}
+.rc-szp{font-size:14px;font-weight:900;color:#b5161e;white-space:nowrap}
+.rc-szp.soon{font-size:11px;font-weight:800;color:#a08a75}
+.rc-off{font-size:11px;font-weight:900;color:#a08a75;background:#f3ece2;border-radius:9px;padding:5px 8px}
+.rc-add{border:0;border-radius:11px;background:#b5161e;color:#fff;font:800 12.5px Cairo,sans-serif;padding:8px 12px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(181,22,30,.6)}
+.rc-add.on{background:#2f7a3e}
+.rc-add:active{transform:scale(.97)}
+.rc-grp{margin-top:11px;border-top:1px dashed #e6d3b8;padding-top:9px}
+.rc-grp b{display:block;font-size:12.5px;font-weight:900;color:#5a2a08;margin-bottom:6px}
+.rc-ad{display:flex;align-items:center;gap:8px;padding:5px 0}
+.rc-adn{flex:1;display:flex;flex-direction:column;font-size:12.5px;font-weight:800;color:#4a2412}
+.rc-adn small{font-size:10px;font-weight:700;color:#96735a}
+.rc-adp{font-size:12.5px;font-weight:900;color:#b5161e;white-space:nowrap}
+.rc-adp.soon{font-size:11px;color:#a08a75}
+.rc-empty{font-size:13px;font-weight:800;color:#8a5a34;background:#fff6e6;border:1px dashed #e2c9a4;border-radius:14px;padding:16px;text-align:center}
+@media(max-width:600px){.rc-img{height:120px}.rc-day{padding:10px}.rc-day-btn{min-width:68px}}
+</style>
 </head>
 <div class="ny27" id="ny27"><img src="assets/ny2027-banner.jpg" alt="سنة جديدة سعيدة — ع الحلة تتمنى لكم سنة جديدة معمورة بالخير" width="1800" height="600" fetchpriority="high" decoding="async"></div>
 <script>/* كوفر رأس السنة: بيتشال أوتوماتيك ١٢ بالليل ٢/١ (2027-01-02T00:00+02:00) والموقع بيرجع زي ما كان */!function(){var el=document.getElementById('ny27');if(el&&Date.now()>=1798840800000){el.parentNode.removeChild(el);}}();</script>
@@ -1127,6 +1171,7 @@ body.menu-subview #vList>.search .clr{left:36px!important}
  <p class="ram-sub">الباكدج نص كيلو للطبق اللي نفسك فيه، وكحك وبسكوت العيد بسمنة بلدي أو مستورد.</p>
  <ul class="ram-chips"><li>كنافة</li><li>قطايف</li><li>زلبيّة</li><li>كحك العيد</li><li>بسكوت العيد</li><li>رقاق باللحمة</li><li>حواوشي</li><li>سجق إسكندري</li><li>شاورما فراخ</li><li>كفتة</li><li>ممبار</li><li>بشاميل</li><li>جولاش</li></ul>
  <p class="ram-note">باقي أسعار منيو رمضان بتتظبط وهتنزل على المنيو</p>
+ <div id="ramCal" class="ram-cal" aria-live="polite" hidden></div>
 
  <div class="ram-offer">
   <img class="ram-offer-img" src="ram-sufra-465.webp" alt="عرض خاص: سفرة رمضان كاملة بـ465 جنيه — فرخة محشية فريك، سمبوسك لحمة عصاج، عصير عناب، وقلقاس بالسلق هدية" width="900" height="900" loading="lazy" decoding="async">
@@ -1415,6 +1460,7 @@ body.menu-subview #vList>.search .clr{left:36px!important}
 
 <div class="toast" id="toast" hidden></div>
 
+<script src="ramadan-calendar.js?v=20270101"></script>
 <script>
 const ROWS=[
  [
@@ -6575,7 +6621,7 @@ function refresh(){if(VIEW==='home'){renderRail();showAgain()}else renderList();
 /* ---------- start ---------- */
 const SRC=(location.search.match(/[?&]src=([\w-]+)/)||[])[1]||'';if(SRC)T('visit_source',{source:SRC});
 let STARTED=false;
-function start(rows){window.__BASE=rows;const first=!STARTED;STARTED=true;build(applyOv(rows));clean();try{GIFTS=GIFTS.filter(g=>byId[pidOf(g.id)]);saveGift()}catch(_){}save();
+function start(rows){window.__BASE=rows;const first=!STARTED;STARTED=true;build(applyOv(rows));try{if(window.RAMADAN_UI)RAMADAN_UI.register()}catch(_){}clean();try{GIFTS=GIFTS.filter(g=>byId[pidOf(g.id)]);saveGift()}catch(_){}save();
  if(first){const h=location.hash;const m=h.match(/^#c-(\w+)/);if(m&&ALL_CATS.find(c=>c.key===m[1])){CUR=m[1];{const cc=CATS.find(c=>c.key===CUR);SUB=cc&&cc.tiles?-1:0}show('cat');history.replaceState({v:'cat',k:CUR,s:SUB},'')}else if(m&&/^(sweets|helwiyat|halawiyat|helw)$/.test(m[1])){history.replaceState({v:'home'},'','')}else if(h==='#reviews'){show('reviews');history.replaceState({v:'reviews'},'')}else if(/^#offers/.test(h)){const fm=h.match(/^#offers-(\w+)/);if(fm&&FOLDERS.find(x=>x.k===fm[1]))FOLD=fm[1];show('offers');history.replaceState({v:'offers',f:FOLD},'')}else{show('home');history.replaceState({v:'home'},'')}}
  else{if(VIEW==='home')renderHome();else renderList()}
  bar();if(!$('sheet').hidden&&STEP===1)drawSheet();if(first)setTimeout(doReorder,60)}
